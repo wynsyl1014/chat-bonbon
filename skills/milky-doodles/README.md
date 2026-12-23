@@ -22,11 +22,11 @@
 
 | 主题 | 可以观察什么 |
 | --- | --- |
-| [啵啵海](examples/bobo-sea/README.md) | 小海豹扒住气泡，换行后爪子仍然一样大。 |
 | [小鸭下课啦](examples/duck-class/README.md) | 戴眼镜的鸭鸭缩成一个小挂件，眼睛和镜框仍然能分开看。 |
+| [啵啵海](examples/bobo-sea/README.md) | 小海豹扒住气泡，换行后爪子仍然一样大。 |
 | [瓜子邮局](examples/guazi-post/README.md) | 一封藏在腮帮子里的信，串起表情、气泡和壁纸。 |
 
-![三套表情合看](references/stickers.png)
+![从上到下是鸭鸭老师、小海豹和仓鼠邮差的表情](references/stickers.png)
 
 ## 自己动笔
 
