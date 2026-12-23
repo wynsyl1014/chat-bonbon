@@ -3,6 +3,25 @@
 <p align="center"><b>聊天糖果盒</b>　给聊天窗口挑一颗糖。</p>
 <p align="center">手绘气泡、壁纸、表情和小控件，可以整套带走，也可以只挑一件。</p>
 
+## 06　[黑白印花 · Monochrome Prints](themes/monochrome-prints/)
+
+围巾织短了，两只小羊就再靠近一点。便当里明明只装了两颗饭团，怎么还有一颗会举手？
+
+<p align="center">
+  <a href="themes/monochrome-prints/examples/monochrome-prints.png"><img src="themes/monochrome-prints/examples/monochrome-prints.png" width="660" alt="黑白印花 · 左边是羊毛花边里的两只小羊，右边是藏在格纹便当盒里的小熊猫"></a>
+</p>
+
+**[黑白印花 · 双套下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.6.0/monochrome-prints.zip)**　｜　**[棉花布印与黑白印花 · 五套合集](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.6.0/chat-themes.zip)**
+
+| 挑一套 | 聊天页 | 素材册 | 壁纸 |
+| --- | --- | --- | --- |
+| 再近一点 · 羊毛花边 | [一团和小扣](themes/monochrome-prints/examples/woolly/png/chat.png) | [34 件](themes/monochrome-prints/examples/woolly/png/collection.png) | [花边与缎带](themes/monochrome-prints/examples/woolly/png/wallpaper.png) |
+| 饭团点名 · 芝麻野餐 | [糯米和芝麻](themes/monochrome-prints/examples/panda-bento/png/聊天.png) | [36 件](themes/monochrome-prints/examples/panda-bento/png/素材册.png) | [格纹野餐布](themes/monochrome-prints/examples/panda-bento/png/壁纸.png) |
+
+解压后打开最外层的 `index.html`。翻开小羊的素材册挑一枚按键，或点熊猫表情，看看十二种对话结尾。每件素材都有 SVG 和 PNG，另附[绘制源码](themes/monochrome-prints/source/)。
+
+五套合集还收进了[棉花布印](skills/cotton-prints/)的《晾月亮》《奶油耳朵》《枫糖书店》，连同画笔、Skill 和五只小动物一起带走。
+
 ## 05　[耳朵软糖 · 果冻硅胶](bubbles/jelly/)
 
 小猫发了一个「。」。等了一会儿，小熊回了两个「。。」。
