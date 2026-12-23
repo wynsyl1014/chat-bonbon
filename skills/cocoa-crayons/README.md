@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="examples/cocoa-bear/"><img width="32%" src="examples/cocoa-bear/chat-preview.png" alt="点心电台，可可小熊把麦克风凑到可颂边上"></a>
-  <a href="examples/lemon-town/"><img width="32%" src="examples/lemon-town/chat-preview.png" alt="柠檬镇，汽水把小狗的一只耳朵酸得竖了起来"></a>
   <a href="examples/sea-breeze/"><img width="32%" src="examples/sea-breeze/chat-preview.png" alt="海风杂货铺，歪头的小企鹅把寄居蟹装进了海风瓶"></a>
+  <a href="examples/lemon-town/"><img width="32%" src="examples/lemon-town/chat-preview.png" alt="柠檬镇，汽水把小狗的一只耳朵酸得竖了起来"></a>
 </p>
 
 ## 先画一只
@@ -25,12 +25,12 @@
 | 主题 | 点开听什么 | 想学这一笔 |
 | --- | --- | --- |
 | [点心电台](examples/cocoa-bear/) | 可颂咔嚓响，试音就吃掉了三个。 | [可颂、蓝莓布丁和橘子冰沙](examples/cocoa-bear/source/bakery.mjs)怎样用小块亮色衬出拿铁色的小熊。 |
-| [柠檬镇](examples/lemon-town/) | 汽水开瓶，小蜜蜂开始数耳朵。 | [小狗的耳朵](examples/lemon-town/source/art.mjs)怎样从五分酸变成十分酸。 |
 | [海风杂货铺](examples/sea-breeze/) | 海浪里有四声敲玻璃，副店长在里面。 | [幼企鹅](examples/sea-breeze/source/art.mjs)歪头时，两块白脸颊和小黑嘴怎样一起转。 |
+| [柠檬镇](examples/lemon-town/) | 汽水开瓶，小蜜蜂开始数耳朵。 | [小狗的耳朵](examples/lemon-town/source/art.mjs)怎样从五分酸变成十分酸。 |
 
 每套有 12 张表情、2 张头像、6 件气泡素材、9 件控件和 2 张壁纸，共 31 件独立 SVG。表情、头像和壁纸另附 PNG。
 
-![点心电台、柠檬镇和海风杂货铺的三十六枚表情](references/stickers.png)
+![点心电台、海风杂货铺和柠檬镇的三十六枚表情](references/stickers.png)
 
 ## 自己动笔
 

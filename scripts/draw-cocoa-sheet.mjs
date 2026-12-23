@@ -19,8 +19,8 @@ function panel(title, paper, edge, drawings) {
 }
 const body = [
   panel('点心电台','#fff8ef','#e8b6a4',stickers.map(([,paint])=>paint())),
-  panel(lemon.title,lemon.style.paper,'#e5c05d',lemon.stickers.map(([,art])=>art)),
-  panel(sea.title,sea.style.paper,'#90cbdc',sea.stickers.map(([,art])=>art))
+  panel(sea.title,sea.style.paper,'#90cbdc',sea.stickers.map(([,art])=>art)),
+  panel(lemon.title,lemon.style.paper,'#e5c05d',lemon.stickers.map(([,art])=>art))
 ].map((content,i)=>group(content,0,i*band)).join('')
 
 const root = new URL('../skills/cocoa-crayons/',import.meta.url)

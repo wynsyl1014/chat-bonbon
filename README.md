@@ -11,15 +11,15 @@
 
 <p align="center">
   <a href="skills/cocoa-crayons/examples/cocoa-bear/"><img width="32%" src="skills/cocoa-crayons/examples/cocoa-bear/chat-preview.png" alt="点心电台，可可小熊把麦克风凑到可颂边上"></a>
-  <a href="skills/cocoa-crayons/examples/lemon-town/"><img width="32%" src="skills/cocoa-crayons/examples/lemon-town/chat-preview.png" alt="柠檬镇，汽水把小狗的一只耳朵酸得竖了起来"></a>
   <a href="skills/cocoa-crayons/examples/sea-breeze/"><img width="32%" src="skills/cocoa-crayons/examples/sea-breeze/chat-preview.png" alt="海风杂货铺，歪头的小企鹅把寄居蟹装进了海风瓶"></a>
+  <a href="skills/cocoa-crayons/examples/lemon-town/"><img width="32%" src="skills/cocoa-crayons/examples/lemon-town/chat-preview.png" alt="柠檬镇，汽水把小狗的一只耳朵酸得竖了起来"></a>
 </p>
 
 | 选一套 | 打开听听 | 单独下载 |
 | --- | --- | --- |
 | [点心电台](skills/cocoa-crayons/examples/cocoa-bear/) | 今天点播刚出炉的可颂。录了两秒，小熊已经吃了三个。 | [小熊 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.0/cocoa-bear.zip) |
-| [柠檬镇](skills/cocoa-crayons/examples/lemon-town/) | 汽水一开，小狗竖起一只耳朵。十分酸才竖两只。 | [小狗 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.0/lemon-town.zip) |
 | [海风杂货铺](skills/cocoa-crayons/examples/sea-breeze/) | 小企鹅给你装了一瓶海风。听，谁在瓶子里敲玻璃？ | [企鹅 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.0/sea-breeze.zip) |
+| [柠檬镇](skills/cocoa-crayons/examples/lemon-town/) | 汽水一开，小狗竖起一只耳朵。十分酸才竖两只。 | [小狗 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.0/lemon-town.zip) |
 
 解压后打开各套的 `index.html`，点声音消息试听，右上角翻素材册。每套有 31 件独立 SVG，另附透明表情、头像和壁纸 PNG。试聊与声音合成都在本地完成。
 
