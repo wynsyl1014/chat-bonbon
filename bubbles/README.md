@@ -1,6 +1,21 @@
 # 气泡实验室 · Bubble Lab
 
-[果冻硅胶](jelly/)　·　[成品气泡](#成品气泡)　·　[小动物散步](stroll/)　·　[材质册](materials/)　·　[调色间](palettes/)　·　[装饰盒](decorations/)
+[动态气泡](stroll/)　·　[果冻硅胶](jelly/)　·　[成品气泡](#成品气泡)　·　[材质册](materials/)　·　[调色间](palettes/)　·　[装饰盒](decorations/)
+
+## [动态气泡](stroll/)
+
+**小动物散步**　[三只小猫一起下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.7.0/bonbon-stroll.zip)　·　[三只一起看](stroll/)
+
+<p align="center"><a href="stroll/knit-cat/"><img src="stroll/knit-cat/knit-cat.gif" width="49%" alt="绒帽小猫原地走"></a> <a href="stroll/pout-cat/"><img src="stroll/pout-cat/pout-cat.gif" width="49%" alt="灰白猫揣手生闷气"></a></p>
+<p align="center"><a href="stroll/black-cat/"><img src="stroll/black-cat/black-cat.gif" width="580" alt="小黑猫扑光点、踩星星、打瞌睡"></a></p>
+
+| 选一只 | 动作 | 单独下载 |
+| --- | --- | --- |
+| [绒帽小猫](stroll/knit-cat/) | 原地踏步，白绒球慢半拍摆回来 | [白猫 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.7.0/bonbon-knit-cat.zip) |
+| [才没有生气](stroll/pout-cat/) | 坐下生闷气，拍两下尾巴再偷瞄 | [灰白猫 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.7.0/bonbon-pout-cat.zip) |
+| [小黑猫不睡觉](stroll/black-cat/) | [扑光点](stroll/black-cat/light.gif)、[踩星星](stroll/black-cat/stars.gif)、[打瞌睡](stroll/black-cat/sleep.gif) | [黑猫 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.7.0/bonbon-black-cat.zip) |
+
+解压后打开 `index.html`，点一只小猫试聊。每只都能暂停、慢放和换字。白猫还带了一个[独立网页组件](stroll/knit-cat/knit-cat.js)。
 
 ## [果冻硅胶 · 耳朵软糖](jelly/)
 
@@ -26,14 +41,6 @@
 | 青苹果乐园 `apple` | 先看到苹果上的牙印，再看到小狗 | [左](pairs/apple/left.svg) · [右](pairs/apple/right.svg) | [青苹果乐园 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bonbon-apple.zip) |
 | 小猫发呆 `cat` | 一条思绪跑到句尾，趴成了一只猫 | [左](pairs/cat/left.svg) · [右](pairs/cat/right.svg) | [小猫发呆 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bonbon-cat.zip) |
 | [初雪被窝](pairs/snow/) `snow` | 窗台落了雪，句尾团出一只小兔 | [左](pairs/snow/left.svg) · [右](pairs/snow/right.svg) | [初雪被窝 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.1/bonbon-snow.zip) |
-
-## [小动物散步 · 动态气泡](stroll/)
-
-<p align="center"><a href="stroll/"><img src="stroll/knit-cat.gif" width="580" alt="绒帽小猫原地走路，帽子上的白绒球跟着轻晃"></a></p>
-
-**绒帽小猫**　[离线试聊](stroll/index.html)　·　[网页组件](stroll/knit-cat.js)　·　[用法](stroll/)
-
-下载 `stroll` 文件夹后打开 `index.html`，也能只取一个脚本。动态款单独收录，v0.3.1 下载包里是下方组件对应的六对静态气泡。
 
 ## 给网页换一对
 

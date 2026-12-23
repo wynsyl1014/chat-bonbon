@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小黑猫不睡觉 · 气泡实验室</title>
+<style>
+* {box-sizing:border-box}
+:root {color-scheme:light;font:14px/1.4 ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:#27262c;--sky:#f3f3f2;--gold:#ffdf92;--ink:#161616}
+body {margin:0;min-height:100dvh;display:grid;place-items:center;background:#efece5;
+  background-image:radial-gradient(#a99e882b 1px,transparent 1px);background-size:16px 16px}
+main {width:min(100vw,436px);border-radius:27px;box-shadow:0 20px 60px #53483b1c,0 2px 8px #53483b09;overflow:hidden;background:#fffefa}
+svg {display:block;stroke-linecap:round;stroke-linejoin:round}
+button,input {appearance:none;font:inherit;background:none;border:0;padding:0;color:inherit;min-width:0}
+button {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible {outline:2px solid #cb9646;outline-offset:2px}
+button:active {transform:scale(.96)}
+header,h1,.message,nav,footer,form {display:flex;align-items:center}
+header {padding:13px 17px 8px 14px;gap:8px}
+h1 {margin:0 auto 0 0;gap:6px;font-size:17px;letter-spacing:.03em;font-weight:620}
+h1 svg {width:38px}
+header button {display:grid;place-items:center;height:34px;width:34px;font-size:12px;border-radius:50%;background:#f4f1eb}
+header button svg {width:17px}
+#slow[aria-pressed=true] {background:var(--gold)}
+#play {color:#fffefa;background:var(--ink)}
+#play[aria-label="暂停"] .resume,#play[aria-label="播放"] .pause {display:none}
+nav {padding:2px 14px 12px;gap:6px;color:#736d65;font-size:13px}
+nav button {flex:1;height:33px;border-radius:18px;white-space:nowrap}
+nav button[aria-pressed=true] {background:#262626;color:#fff;font-weight:600}
+#chat {background:var(--sky);padding:29px 16px 24px;max-height:min(62dvh,520px);
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdb7ac80 transparent}
+.message {gap:19px;flex-direction:row-reverse}
+.message+.message {margin-top:34px}
+.avatar {width:34px;flex:none;overflow:hidden;border-radius:50%;background:#fffdf6}
+.bubble {position:relative;width:fit-content;min-width:48px;max-width:min(246px,calc(100% - 87px));
+  padding:3px 12px 3px 20px;color:#fff;font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;
+  line-break:strict;overflow-wrap:anywhere}
+.words {position:relative;display:block;min-height:20px;white-space:pre-wrap}
+.cat {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+footer {gap:10px;padding:11px 14px max(11px,env(safe-area-inset-bottom))}
+form {min-width:0;flex:1;gap:9px}
+input {background:#f3f1ed;height:38px;border-radius:19px;padding:7px 14px;flex:1}
+input::placeholder {color:#898378}
+#send {background:var(--ink);color:white;border-radius:19px;height:38px;padding:0 17px;font-size:13px}
+#send:disabled {background:#eeebe4;color:#918b81;cursor:default}
+#next {width:38px;position:relative}
+#next svg {width:100%}
+#next::after {content:"";position:absolute;bottom:2px;right:0;border:4px solid transparent;border-top-color:#655c4e}
+#next[hidden] {display:none}
+@media(min-width:650px) and (min-height:760px) {main {zoom:1.25}}
+@media(min-width:850px) and (min-height:920px) {main {zoom:1.5}}
+@media(max-width:460px) {
+  body {display:block;background:var(--sky)}
+  main {border-radius:0;box-shadow:none;width:100%;height:100dvh;display:flex;flex-direction:column}
+  header {padding-top:max(13px,env(safe-area-inset-top))}
+  #chat {flex:1;max-height:none}
+  input {font-size:16px}
+}
+@media(max-width:350px) {
+  header {gap:5px;padding-inline:10px}
+  h1 {font-size:16px}
+  nav {gap:2px;padding-inline:8px}
+  #chat,footer {padding-inline:10px}
+}
+</style>
+</head>
+<body>
+<!-- 头像、消息、页眉共用一套耳朵和五官。 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="sun">
+      <stop stop-color="#fff9b3"/><stop offset=".34" stop-color="#ffd360" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ffbd36" stop-opacity="0"/>
+    </radialGradient>
+    <path id="sparkle" d="M0-3.2Q.56-.55 2.8 0Q.63.6 0 3.2Q-.62.57-2.8 0Q-.58-.48 0-3.2" fill="currentColor"/>
+    <path id="star" d="M-.86-3.95Q.03-5.45.97-3.95L2-2.18L4.16-1.8Q5.9-1.55 4.57-.12L3.14 1.34L3.32 3.38Q3.48 5.14 1.94 4.44L.04 3.57L-1.95 4.46Q-3.56 5.12-3.31 3.19L-3.08 1.35L-4.55-.09Q-5.84-1.54-4.09-1.83L-1.94-2.17Z" fill="#ffda75" stroke="#e5a747" stroke-width=".76"/>
+    <!-- 轮廓里的碎毛跟着头动，脸上只留两粒白豆。 -->
+    <path id="head" fill="var(--ink)" d="M-15.07 .2Q-15.08-2.44-14.36-3.21L-15.34-3.08Q-15.21-4.1-13.55-5.15
+      Q-11-9.19-5.37-9.87L-6-10.72Q-3.06-10.38-2.49-10.98L-3.62-11.98Q-1.6-12.32-.26-10.98
+      Q1.03-12.88 3.62-12.44L2.32-11.11Q5.75-11.64 7.9-9.72Q12.62-8.25 14.35-3.5L15.31-4.27
+      Q15.79-2.67 14.91-1.57L16.46-1.91Q16.41-.1 15.16.91Q16.28 1 16.88 2.06L15.47 2.31
+      Q16.3 3.81 15.81 4.63L14.73 4Q14.72 6.12 12.56 7.65L13.8 7.83Q12.3 9.64 10.35 9.77
+      Q8.27 11.34 5.81 11.34L6.11 12.01Q3.66 11.72 2.87 11.95Q.06 12.68-3.59 11.93
+      Q-6.38 12.14-7.29 11.64L-6.67 11.09Q-10.34 10.6-11.31 9.17Q-12.93 8.96-13.92 8.16
+      L-12.97 7.66Q-14.78 6.41-14.89 4.62L-15.87 5.17Q-16.57 4.16-15.72 2.52
+      Q-17.16 2.21-17.1.85L-15.72 1.27Q-16.7-.22-16.26-1.23Z"/>
+    <path id="ear" fill="var(--ink)" d="M-4.81.46Q-5.8-8.64-4.31-10.23Q-3.25-11.63-1.35-10.85
+      Q2.9-9.02 6.5-4.3L6 0Z"/>
+    <ellipse id="bean" rx="1.53" ry="1.93" fill="#fff"/>
+    <g id="kitten">
+      <use href="#ear" transform="translate(-9 -3) rotate(-8)"/>
+      <use href="#ear" transform="translate(9 -3) scale(-1 1) rotate(-4)"/>
+      <use href="#head"/>
+      <use href="#bean" x="-6.02" y="1.65"/>
+      <use href="#bean" x="4.66" y="1.4"/>
+    </g>
+    <path id="paw" fill="var(--ink)" d="M-4.8-3Q-4.86-6.48-.32-6.42Q4.64-6.13 4.89-2.3
+      C5.41 2.06 3.9 5.28-.31 5.25Q-5.33 5.38-4.8-3Z"/>
+    <g id="light">
+      <circle r="7.4" fill="url(#sun)"/>
+      <circle r="2.48" fill="#ffd568" stroke="#e7a933" stroke-width=".65"/>
+      <circle r="1.34" fill="#fffde7"/>
+    </g>
+    <g id="sleep">
+      <circle r="5" fill="#d9edfa" fill-opacity=".78" stroke="#a0bfd0" stroke-width=".68"/>
+      <path d="M-3.21-.88Q-2.59-2.8-.87-3.03" fill="none" stroke="white" stroke-width="1.1"/>
+      <circle cx="2.62" cy="1.7" r=".65" fill="white"/>
+    </g>
+  </defs>
+</svg>
+<main>
+  <header>
+    <h1><svg viewBox="-20 -19 42 38" aria-hidden="true"><use href="#kitten" transform="rotate(-10)"/></svg>小黑猫不睡觉</h1>
+    <button id="again" title="重播" aria-label="重播"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v5h5M3 8a7.4 7.4 0 1 1 .4 5"/></svg></button>
+    <button id="slow" aria-pressed="false">慢放</button>
+    <button id="play" title="暂停" aria-label="暂停">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path class="pause" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/><path class="resume" d="M3 1 15 8 3 15Z"/></svg>
+    </button>
+  </header>
+  <nav aria-label="看动作">
+    <button data-scene="mix">一起看</button><button data-scene="light">扑光点</button>
+    <button data-scene="stars">踩星星</button><button data-scene="sleep">打瞌睡</button>
+  </nav>
+  <section id="chat" role="log" aria-label="消息"></section>
+  <footer>
+    <button id="next"><svg viewBox="-21 -19 42 38" aria-hidden="true"><use href="#kitten"/><use id="prop" x="13" y="12"/></svg></button>
+    <form>
+      <input aria-label="试写消息" placeholder="输入消息" maxlength="240" autocomplete="off" enterkeyhint="send">
+      <button id="send" disabled>发送</button>
+    </form>
+  </footer>
+</main>
+
+<template id="letter">
+  <div class="message">
+    <svg class="avatar" viewBox="-20 -19 40 40" aria-hidden="true">
+      <g fill="var(--ink)" transform="translate(-1.5 2.1)">
+        <path d="M-10 1Q-13.41 6.7-12.6 9.27L-13.21 9.11Q-12.67 14-8.56 14Q-8.9 16.29-6.06 16.44Q-3 16.84-2.12 15H1Q2.21 17.47 5.55 16.6Q7.53 16 7.39 14.77Q13.6 13.13 12.62 8.74L11.94 9.23Q11.81 5.08 9 1"/>
+        <path d="M7 12Q18 13 16 4" fill="none" stroke="var(--ink)" stroke-width="4.7"/>
+        <use href="#kitten" transform="translate(0 -3.45) rotate(11) scale(.92)"/>
+      </g>
+    </svg>
+    <div class="bubble">
+      <svg class="cat" aria-hidden="true">
+        <path data-part="tail" fill="none" stroke="var(--ink)" stroke-width="7.6"/>
+        <path data-part="fluff" class="for-sleep" fill="var(--ink)"
+          d="M-3 9Q-6 7-6 4L-7.2 4.44L-6.43 1.1L-7.41 1.43Q-7.29-2.2-5.75-3.3
+            L-6.8-3.75Q-5.79-6.2-3.93-6.6L-4-7.79L-1.4-7.35Q3.85-8.23 5.5-4.2L6.5-4.5
+            Q7.43-2 6.54-.66L7.73-1.02L6.36 2.77L7.33 3.23Q6.85 6.87 2.69 8.57Z"/>
+        <use href="#paw" data-part="hindFar"/><use href="#paw" data-part="hind"/>
+        <path data-part="leg" fill="none" stroke="var(--ink)" stroke-width="8.7"/>
+        <use href="#paw" data-part="foreFar"/><use href="#paw" data-part="fore"/>
+        <path data-part="body" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.1"/>
+        <g data-part="head">
+          <use data-part="earL" href="#ear"/><use data-part="earR" href="#ear"/>
+          <g data-part="face">
+            <g data-part="eyes">
+              <use data-part="left" href="#bean"/><use data-part="right" href="#bean"/>
+            </g>
+            <path data-part="lids" fill="none" stroke="white" stroke-width="1.14"/>
+            <ellipse data-part="yawn" class="for-sleep" rx="1.89" ry="2.59" fill="#ffb8b1"/>
+          </g>
+        </g>
+        <g data-part="pillow" class="for-sleep" stroke="#fff" stroke-opacity=".55" stroke-width=".59">
+          <use href="#paw" transform="translate(-4.3 0) rotate(9) scale(.91 .61)"/>
+          <use href="#paw" transform="translate(4.3 .35) rotate(-9) scale(.95 .64)"/>
+        </g>
+        <g class="for-light">
+          <use data-part="glow" href="#light"/>
+          <use data-part="dust" href="#sparkle" color="#efaf39"/>
+          <path data-part="clap" d="M-9 3l-3 2M-7 5l-1 3M8 4l2.5 2M6 5l.7 3" fill="none" stroke="#e9ac3d" stroke-width="1.4"/>
+        </g>
+        <g class="for-stars">
+          <g data-part="starA"><use href="#star"/><use href="#sparkle" x="-6" y="4.5" color="#f3b443"/></g>
+          <g data-part="starB"><use href="#star"/><use href="#sparkle" x="5.7" y="4.5" color="#e9ab32"/></g>
+          <path data-part="press" fill="none" stroke="#dea040" stroke-width="1.28" d="M-5 0l-1.4 1.9M0 1v2.35M5 0l1.4 1.9"/>
+          <g data-part="purr" fill="none" stroke="#817d78" stroke-width="1.02">
+            <path d="M-2.7 1Q-4-1-3-3M-6 1Q-7-2-6-3"/>
+          </g>
+        </g>
+        <g class="for-sleep">
+          <use data-part="snot" href="#sleep"/>
+          <g data-part="burst" stroke="#88b3cc" stroke-width="1.25" fill="none">
+            <path d="M-5 1l-3 1M-4-3l-2-2M0-5l.3-3M-3 4l-1.6 2.5M3 4l1.9 2"/>
+          </g>
+          <path data-part="startle" d="M-4-1l-4-4M.2-3l-.7-5M4-2l2.6-4" fill="none" stroke="#e7a339" stroke-width="1.68"/>
+        </g>
+      </svg>
+      <span class="words"></span>
+    </div>
+  </div>
+</template>
+
+<script>
+const chat = document.querySelector('#chat');
+const play = document.querySelector('#play');
+const slow = document.querySelector('#slow');
+const next = document.querySelector('#next');
+const input = document.querySelector('input');
+const send = document.querySelector('#send');
+const stories = {
+  mix: [['light','睡了吗'], ['stars','我听见厨房有动静'], ['sleep','去看了一眼，猫在用爪子捞我杯子里的冰块']],
+  light: [['light','你看它'], ['light','我都把手表收起来了，它还在墙上找那个光点']],
+  stars: [['stars','等我一下'], ['stars','猫在我腿上踩奶，我这条裤子估计又要起球了']],
+  sleep: [['sleep','没睡'], ['sleep','刚才躺着回你消息，手机一下砸到我脸上了']]
+};
+const actions = ['light','stars','sleep'];
+const props = ['light','star','sleep'];
+const cats = new Map();
+const visible = new Set();
+const cycle = 7200;
+const tau = 2*Math.PI;
+let scene = 'mix', choice = 0, clock = 0, rate = 1;
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function ease(a,b,t) {
+  const x = Math.max(0,Math.min(1,(t-a)/(b-a)));
+  return x*x*(3-2*x);
+}
+function pulse(t,a,b,c,d) { return ease(a,b,t) - ease(c,d,t); }
+function mix(x,y,k) { return x + k*(y-x); }
+function path(node,d) { node.setAttribute('d',d); }
+function place(node,x,y,angle=0,sx=1,sy=sx) {
+  node.setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(${sx} ${sy})`);
+}
+function pop(node,x,y,k,angle=0) {
+  node.style.opacity = Math.min(1,k*3);
+  place(node,x,y,angle,k);
+}
+
+// 一轮正好六个步态周期。每只猫可以分别收起前后腿，胸口和腰背跟着落地。
+function foot(node,phase,x,y,front,walk,dx,dy,squash) {
+  const p = phase%1, contact = front ? .57 : .68;
+  const swing = Math.max(0,(p-contact)/(1-contact));
+  const travel = p<contact ? 2*p/contact-1 : Math.cos(Math.PI*swing);
+  const lift = Math.sin(Math.PI*swing)**1.4 * walk;
+  place(node,x+dx+(front?3.62:1.55)*travel*walk,y+dy-(front?3.87:1.83)*lift,
+    (front?18:7)*lift*travel,1+.18*squash,1-.21*squash);
+}
+function body(cat,m) {
+  const {w,h,n} = cat;
+  const {step,walk,hips,chest,arch,shift,reach,join,raise,knead,fold} = m;
+  const bob = delay => Math.cos(2*tau*(step-delay))*walk;
+  const f = chest+.62*bob(.07), b = hips+.57*bob(.21);
+  const top = Math.min(12,w*.19);
+  const bottom = h+.42*bob(.12)+fold*3.5+Math.abs(knead)*.8;
+  const rear = h+.42*bob(.2)+fold*3.1+Math.max(0,hips)*.73;
+  const end = w+shift;
+  const curve = arch+.61*(1-bob(.12));
+  // 耳根、额头和脸颊就是气泡左上角。脸动时，两端的切线仍顺着边框。
+  const {x,y,tilt} = m;
+  const angle = tilt*Math.PI/180;
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const point = (u,v) => `${x+c*u-s*v} ${y+s*u+c*v}`;
+  const chin = Math.min(bottom-10,y+13.9);
+  const shoulder = Math.min(x+17.8,end-top-4);
+  const span = end-top-shoulder;
+  path(n.body,`M${shoulder} ${f}
+    C${shoulder+span*.33} ${f-curve} ${shoulder+span*.67} ${b-curve} ${end-top} ${b}
+    Q${end} ${b} ${end} ${b+top} V${rear-10}
+    Q${end} ${rear} ${end-10} ${rear}
+    C${w*.67} ${rear} ${w*.31} ${bottom} 10 ${bottom}
+    Q0 ${bottom} 0 ${bottom-10}V${chin}
+    C0 ${chin-4} ${point(-12.91,7.58)} ${point(-13.04,4.28)}
+    Q${point(-14.25,4.2)} ${point(-14.84,2.97)}L${point(-13.31,2.94)}
+    Q${point(-14.87,2.11)} ${point(-14.62,.84)}L${point(-13.19,1.46)}
+    Q${point(-13.2,-6.93)} ${point(-3.3,-7.36)}
+    L${point(-4.1,-8.26)}Q${point(-2.47,-8.45)} ${point(-1.3,-7.52)}
+    Q${point(-.55,-8.88)} ${point(1.92,-8.96)}L${point(1.09,-7.57)}
+    Q${point(11.1,-7.7)} ${point(12.52,-3.17)}
+    C${point(13.69,-.51)} ${shoulder-3.7} ${f} ${shoulder} ${f}Z`);
+  foot(n.hindFar,step+.83,w-13.5,h-.85,false,walk,shift,.52*hips-4*fold,fold);
+  foot(n.hind,step+.33,w-6.1,h+.05,false,walk,shift-3*fold,.2*hips-3*fold,fold);
+  const pressL = Math.max(0,knead), pressR = Math.max(0,-knead);
+  foot(n.foreFar,step+.5,16.54,h-.55,true,walk,-reach-join,2.22*pressR-4.2*pressL-raise-fold*3,pressR+fold);
+  foot(n.fore,step,5.84,h+.28,true,walk,-reach+join+4*fold,2.22*pressL-4.2*pressR-raise-fold*3,pressL+fold);
+  path(n.leg,`M8 ${h-9}Q6 ${h-4} ${5.84-reach+join} ${h-raise-fold*2}`);
+  n.leg.style.opacity = ease(0,3,reach);
+  tail(n,m,end,b);
+}
+
+// 尾根埋在背线最末端，转向时先动根部，尾梢迟半拍。
+function tail(n,m,end,b) {
+  const {step,walk,wag,curl,fluff} = m;
+  const wave = Math.sin(tau*(step-.14))*walk;
+  const flex = wave*1.76+wag;
+  const tx = mix(2.1+flex,-14,curl), ty = mix(-10.3+wave,-3,curl);
+  const jointX = mix(7.33+.32*flex,-3,curl);
+  const jointY = mix(-2.88,-5.8,curl);
+  place(n.tail,end,b);
+  path(n.tail,`M-8 7C3.8 7 ${mix(7.31+.42*flex,5,curl)} ${mix(2.62,-5.2,curl)} ${jointX} ${jointY}
+    C${mix(7.36+.31*flex,-7,curl)} ${mix(ty-1,-6.09,curl)}
+      ${mix(tx+2.28,-8.72,curl)} ${mix(ty-3.77,-.97,curl)} ${tx} ${ty}`);
+  if (n.fluff) pop(n.fluff,end+tx+1,b+ty+2,fluff,flex*3-19);
+}
+function expression(n,m) {
+  const {x,y,tilt,ear,close,gazeX,gazeY,surprise,smile} = m;
+  place(n.head,x,y,tilt);
+  place(n.earL,-7.9,-2,-8+ear,.84,.85);
+  place(n.earR,7.74,-2,4-ear*.8,-.84,.85);
+  place(n.face,-1.34+gazeX*1.65,.83+gazeY*1.25,0,.92);
+  place(n.eyes,0,0,0,1,(1-close));
+  const size = 1+.34*surprise;
+  place(n.left,-5.34,.12,0,size);
+  place(n.right,5.34,-.12,0,size);
+  const arc = mix(1.25,-2.02,smile);
+  path(n.lids,`M-7.1 0q1.82 ${arc} 3.58 0M3.54 0q1.82 ${arc} 3.58 0`);
+  n.lids.style.opacity = ease(.65,.92,close);
+}
+
+// 合爪后，光点从脚边绕到耳朵外面。小猫还在看自己的爪子，慢半拍才抬头。
+function light({n,h},m,t) {
+  const crouch = pulse(t,1,1.66,2.5,2.79);
+  const wiggle = pulse(t,1.42,1.63,2.34,2.54)*Math.sin((t-1.54)*tau*2.2);
+  const leap = pulse(t,2.43,2.65,2.66,2.82);
+  const caught = pulse(t,2.52,2.81,3.68,4.35);
+  const impact = pulse(t,2.74,2.83,2.88,3.1);
+  const watch = pulse(t,3.45,4.06,4.42,4.87);
+  const listen = pulse(t,4.29,4.92,5.88,6.54);
+  const shake = pulse(t,5.86,5.97,6.26,6.43)*Math.sin((t-5.84)*tau*4);
+  m.walk = 1-pulse(t,.88,1.36,6.21,6.91);
+  m.ear = -20*crouch-27*impact+12*listen;
+  m.chest = 1.64*crouch-1.3*leap+1.94*impact;
+  m.hips = -3.9*crouch+1.34*wiggle+1.2*caught;
+  m.arch = 1.7*crouch+2*leap-1.2*impact;
+  m.shift = wiggle*2.25-2*caught;
+  m.wag = 3.6*wiggle-4.5*leap+2.4*Math.sin(t*tau)*caught+1.6*shake;
+  m.reach = 14*caught;
+  m.join = 1.59*pulse(t,2.67,2.81,3.49,3.86);
+  m.raise = leap*6-1.83*impact;
+  m.x += .45*crouch-2.28*caught-.81*watch+shake*.95;
+  m.y += 2.46*crouch-1.57*leap+3.49*caught+1.1*impact+watch-.74*listen;
+  m.tilt += -5*crouch+6*watch-7.5*listen+6*shake;
+  m.close = pulse(t,2.67,2.79,3.06,3.27)+pulse(t,5.94,6.01,6.28,6.43);
+  m.surprise = .68*crouch+.88*listen;
+  const angle = tau*t/7.2;
+  const down = ease(.52,2.33,t), approach = ease(1.53,2.51,t);
+  const escape = ease(3.39,4.07,t), rise = ease(3.87,4.98,t), fly = ease(5.84,6.87,t);
+  const startX = -14+2.8*Math.sin(angle*4), startY = -3+6*Math.sin(angle*3)+1.2*Math.sin(angle*6);
+  const x = mix(mix(startX,-3.45,approach)-escape*14+5.33*rise,startX,fly);
+  const y = mix(mix(startY,h+1,down)-escape*8-rise*(h+6)+rise*1.2*Math.sin(angle*6),startY,fly);
+  const notice = ease(3.84,4.5,t);
+  m.gazeX = Math.max(-1,Math.min(1,(x-m.x)/14))*Math.min(1,1-escape+notice);
+  m.gazeY = mix(Math.min(1,(y-m.y)/11),-1,notice*(1-fly));
+  const size = 1+.11*Math.sin(angle*9);
+  const seen = 1-pulse(t,2.72,2.82,3.42,3.69);
+  pop(n.glow,x,y,seen*size);
+  pop(n.dust,x-4.4,y+4.7,seen*(.55+.32*Math.cos(angle*9)));
+  pop(n.clap,-3.5,h+1,pulse(t,2.76,2.84,2.95,3.14));
+}
+
+// 踩奶时两只前爪交换承重，一只伸扁，另一只抬起来。小星星从压下去的爪尖弹出。
+function stars({n,h},m,t) {
+  const kneel = pulse(t,.76,1.34,5.85,6.64);
+  const p = (t-1.35)/1.13;
+  const sway = Math.cos(tau*p), press = Math.sin(tau*p);
+  m.walk = 1-kneel;
+  m.knead = press*kneel;
+  m.hips = 1.62*kneel;
+  m.chest = kneel*(.9-.91*Math.cos(2*tau*p));
+  m.arch = (2.51+1.63*sway)*kneel;
+  m.curl = .05*kneel;
+  m.wag = -3.5*sway*kneel;
+  m.x += .97*sway*kneel;
+  m.y += (.89-.68*Math.cos(2*tau*(p-.05)))*kneel;
+  m.tilt += (-4-4.5*press)*kneel;
+  m.ear = (3.42*sway-11)*kneel;
+  m.gazeY = kneel;
+  m.smile = kneel;
+  m.close = pulse(t,1.27,1.71,5.22,5.87);
+  const stamp = Math.abs(press);
+  pop(n.press,press>0?5.1:16,h+(press>0?7.1:6.7),kneel*ease(.67,.99,stamp));
+  pop(n.purr,m.x-14,m.y-4,kneel*(.68-.24*Math.cos(2*tau*p)),m.tilt);
+
+  function float(node,offset,left) {
+    const raw = p-offset, f = raw-Math.floor(raw);
+    const opacity = pulse(f,0,.16,.65,.98)*pulse(t,1.42,1.58,5.64,6.55);
+    const x = (left?5:16)-(left?26:30)*ease(0,.72,f);
+    const y = h+7+(left?2:4)*Math.sin(Math.PI*f)-(left?29:17)*f*f;
+    pop(node,x,y,opacity*(left ? .98 : .74),mix(-26,34,f)*(left?1:-1));
+  }
+  float(n.starA,.19,true);
+  float(n.starB,.69,false);
+}
+
+function sleep({n},m,t) {
+  const tired = pulse(t,.53,1.48,5.03,5.27);
+  const stretch = pulse(t,.97,1.67,1.96,2.64);
+  const yawn = pulse(t,1.14,1.68,1.96,2.37);
+  const nap = pulse(t,2.07,2.76,4.99,5.32);
+  const doze = pulse(t,2.25,2.63,4.97,5.27);
+  const snap = pulse(t,5,5.2,5.23,5.51);
+  const bounce = pulse(t,5.33,5.53,5.6,5.88);
+  const awake = pulse(t,4.99,5.18,5.84,6.42);
+  const breath = Math.cos(tau*(t-2.88)/1.03);
+  m.walk = 1-pulse(t,.68,1.42,5.91,6.77);
+  m.chest = 1.3*stretch+1.44*nap-2.93*snap;
+  m.hips = -4.19*stretch+1.72*nap-2*snap;
+  m.arch = -1.42*stretch+(2.42-.95*breath)*nap+4.2*snap;
+  m.fold = nap;
+  m.reach = 9.42*stretch;
+  m.raise = -1.27*stretch;
+  m.curl = pulse(t,1.81,2.78,5.02,5.34);
+  m.wag = -3.21*stretch+3.45*awake*Math.sin((t-5.1)*tau*3);
+  m.fluff = awake;
+  m.x -= 1.21*stretch+1.87*nap;
+  m.y += tired*1.26-1.71*yawn+(4.01+.45*breath)*nap-2.66*snap+1.1*bounce;
+  m.ear = -21*nap-11.21*yawn+8*awake;
+  m.tilt += 6*yawn-6.5*nap-4.44*snap+4*bounce;
+  m.close = pulse(t,.77,1.17,5,5.14)+pulse(t,5.77,5.87,5.9,6.05);
+  m.surprise = awake;
+  m.gazeX = -.62*awake;
+  m.gazeY = -yawn*.67;
+  place(n.yawn,0,3.1,0,yawn,yawn);
+  pop(n.pillow,m.x-.92,m.y+9.3,doze,-5);
+  const size = pulse(t,2.62,3.21,4.96,5.04)*(1.08+.36*breath+.36*ease(4.18,4.98,t));
+  pop(n.snot,m.x-1.7-5.74*size,m.y+4.2+4.8*size,size*.92);
+  pop(n.burst,-2.3,16.8,pulse(t,4.97,5.11,5.16,5.39)*1.41,8);
+  pop(n.startle,m.x,m.y-11.25,pulse(t,5.07,5.19,5.47,5.76),-10);
+}
+
+const choreograph = {light,stars,sleep};
+function pose(cat) {
+  const t = ((clock-cat.start)%cycle)/1000, step = t/1.2;
+  const rock = Math.sin(tau*step);
+  const m = {
+    step,walk:1,chest:0,hips:0,arch:0,shift:0,reach:0,join:0,raise:0,knead:0,fold:0,wag:0,curl:0,
+    x:9.85,y:-.25,tilt:0,ear:0,close:0,smile:0,surprise:0,gazeX:0,gazeY:0
+  };
+  choreograph[cat.action](cat,m,t);
+  m.x += .64*rock*m.walk;
+  m.y += .52*Math.cos(2*tau*(step-.1))*m.walk;
+  m.tilt += 5.8*rock*m.walk;
+  body(cat,m);
+  expression(cat.n,m);
+}
+
+function fit(box) {
+  const cat = cats.get(box);
+  cat.w = box.offsetWidth;
+  cat.h = box.offsetHeight;
+  pose(cat);
+}
+const resize = new ResizeObserver(entries => {
+  for (const {target} of entries) if (cats.has(target)) fit(target);
+});
+const onScreen = new IntersectionObserver(entries => {
+  for (const {target,isIntersecting} of entries) {
+    if (isIntersecting && cats.has(target)) visible.add(target);
+    else visible.delete(target);
+  }
+},{root:chat,rootMargin:'30px'});
+
+function addMessage([action,words]) {
+  const row = document.querySelector('#letter').content.firstElementChild.cloneNode(true);
+  row.querySelector('.words').textContent = words;
+  const box = row.querySelector('.bubble');
+  const cat = box.querySelector('.cat');
+  for (const other of actions) {
+    if (other!==action) cat.querySelectorAll(`.for-${other}`).forEach(node => node.remove());
+  }
+  const n = {};
+  for (const part of cat.querySelectorAll('[data-part]')) n[part.dataset.part] = part;
+  cats.set(box,{action,n,start:clock});
+  chat.append(row);
+  fit(box);
+  resize.observe(box);
+  onScreen.observe(box);
+}
+function selectAction(i) {
+  choice = i%actions.length;
+  document.querySelector('#prop').setAttribute('href','#'+props[choice]);
+  const label = document.querySelector(`[data-scene="${actions[choice]}"]`).textContent;
+  next.title = '下一只 · '+label+'，点按切换动作';
+  next.setAttribute('aria-label',next.title);
+}
+function restart() {
+  let i = 0;
+  for (const cat of cats.values()) {
+    cat.start = clock - (scene==='mix' ? [0,1200,2880][i%3] : i*480);
+    pose(cat);
+    i++;
+  }
+}
+function show(name) {
+  scene = name;
+  onScreen.disconnect();
+  resize.disconnect();
+  visible.clear();
+  cats.clear();
+  chat.replaceChildren();
+  document.querySelectorAll('nav button').forEach(button => {
+    button.setAttribute('aria-pressed',button.dataset.scene===name);
+  });
+  next.hidden = name!=='mix';
+  stories[name].forEach(addMessage);
+  restart();
+  chat.scrollTop = 0;
+}
+for (const button of document.querySelectorAll('nav button')) {
+  button.onclick = () => show(button.dataset.scene);
+}
+next.onclick = () => selectAction(choice+1);
+input.oninput = () => { send.disabled = !input.value.trim(); };
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  const words = input.value.trim();
+  if (!words) return;
+  const message = [scene==='mix'?actions[choice]:scene,words];
+  stories[scene].push(message);
+  addMessage(message);
+  if (scene==='mix') selectAction(choice+1);
+  input.value = '';
+  send.disabled = true;
+  chat.scrollTop = chat.scrollHeight;
+};
+
+let frame, previous;
+function tick(now) {
+  clock += Math.min(now-previous,64)*rate;
+  previous = now;
+  for (const box of visible) pose(cats.get(box));
+  frame = requestAnimationFrame(tick);
+}
+function playback() {
+  cancelAnimationFrame(frame);
+  play.title = playing ? '暂停' : '播放';
+  play.setAttribute('aria-label',play.title);
+  if (playing && !document.hidden) {
+    previous = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+}
+play.onclick = () => {
+  playing = !playing;
+  playback();
+};
+document.querySelector('#again').onclick = () => {
+  restart();
+  playing = true;
+  playback();
+};
+slow.onclick = () => {
+  rate = rate===1 ? .32 : 1;
+  slow.setAttribute('aria-pressed',rate<1);
+};
+document.addEventListener('visibilitychange',playback);
+selectAction(0);
+show(scene);
+playback();
+</script>
+</body>
+</html>

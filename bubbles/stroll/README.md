@@ -1,28 +1,25 @@
-# 小动物散步 · 动态气泡
+# 动态气泡 · 小动物散步
 
-## 01　绒帽小猫
+耳朵长在消息的左上角，四只小脚在下沿倒腾。写得越长，猫也跟着变长。
 
-<p align="center"><img src="knit-cat.gif" width="580" alt="白猫戴一顶浅蓝绒帽，四只脚交替迈步。小猫的身体随消息长短伸展。"></p>
+**[整组下载 · 三只猫的离线试聊、动图与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.7.0/bonbon-stroll.zip)**　｜　[回到气泡实验室](https://github.com/wynsyl1014/chat-bonbon/tree/main/bubbles)
 
-打开 [index.html](index.html) 离线试聊。点「预览」看图里的一长一短两句话，也可以自己输入消息，暂停或慢放。试写内容只留在页面里。
+解压后打开最外层的 `index.html`，点一只小猫就能试聊。用浏览器返回键再挑一只。消息只留在当前页面。打开系统的「减少动态效果」时，点播放开始。
 
-## 用到自己的网页
+## [绒帽小猫](knit-cat/)
 
-把 [knit-cat.js](knit-cat.js) 放到网页旁边，引入一次就能用。浅杏色的小猫朝右，浅蓝色的小猫朝左。
+<p align="center"><a href="knit-cat/"><img src="knit-cat/knit-cat.gif" width="580" alt="白猫原地走，浅蓝绒帽的毛球跟着脑袋轻晃"></a></p>
 
-```html
-<script src="knit-cat.js"></script>
-<div style="display:grid;gap:24px;padding:24px">
-  <stroll-cat avatar>你到哪儿了？</stroll-cat>
-  <stroll-cat avatar side="right">我到楼下了</stroll-cat>
-</div>
-```
+[白猫单独下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.7.0/bonbon-knit-cat.zip)　·　[网页组件](knit-cat/knit-cat.js)　·　[给自己的网页换上绒帽](knit-cat/)
 
-- 有自己的头像时，去掉 `avatar` 就只剩气泡。给元素的 `textContent` 赋值可以随时换字。
-- 猫耳、帽尖和脚会探出正文框。示例预留了 24 像素的行间距。窗口变窄时，正文自己换行，四只脚跟着最下面一行走。
-- 用 `speed` 控制步速。设为 `0` 暂停，`1` 恢复，`0.32` 是试聊里的慢放。系统开启减少动态效果时，初始为暂停。
-- 组件只依赖浏览器自带的 Web Components、SVG、ResizeObserver 和 IntersectionObserver。动图只用于展示。
+## [才没有生气](pout-cat/)
 
-外形和步态参考了 QQ 的小动物聊天气泡。白猫、绒帽、头像与动画均用 SVG 和 JavaScript 重新绘制。
+<p align="center"><a href="pout-cat/"><img src="pout-cat/pout-cat.gif" width="580" alt="灰白小猫坐下来生闷气，尾巴绕到前面拍了两下"></a></p>
 
-[回到气泡实验室](https://github.com/wynsyl1014/chat-bonbon/tree/main/bubbles)
+[灰白猫单独下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.7.0/bonbon-pout-cat.zip)　·　[换一句对白](pout-cat/)
+
+## [小黑猫不睡觉](black-cat/)
+
+<p align="center"><a href="black-cat/"><img src="black-cat/black-cat.gif" width="580" alt="黑猫扑光点、踩星星、打瞌睡，尾巴突然炸毛"></a></p>
+
+[黑猫单独下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.7.0/bonbon-black-cat.zip)　·　[扑光点](black-cat/light.gif)　·　[踩星星](black-cat/stars.gif)　·　[打瞌睡](black-cat/sleep.gif)
