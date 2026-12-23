@@ -1,8 +1,8 @@
 # 气泡实验室 · Bubble Lab
 
-[成品气泡](./)　·　[材质册](materials/)　·　[调色间](palettes/)　·　[装饰盒](decorations/)
+[成品气泡](#成品气泡)　·　[小动物散步](stroll/)　·　[材质册](materials/)　·　[调色间](palettes/)　·　[装饰盒](decorations/)
 
-**[整盒下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bubble-lab.zip)**　解压后打开 `index.html`。选「连着聊」看下一句，点「试写」换上自己的对白。点色卡复制色值，点放大镜拿当前组合的 HTML。试写内容只留在当前页面。
+**[整盒下载 · v0.3.0 静态款](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bubble-lab.zip)**　解压后打开 `index.html`。选「连着聊」看下一句，点「试写」换上自己的对白。点色卡复制色值，点放大镜拿当前组合的 HTML。试写内容只留在当前页面。
 
 ![五对奶色铅笔聊天气泡和各自的六色卡](previews/pairs.png)
 
@@ -17,6 +17,14 @@
 | 奶芙甜屋 `roof` | 屋檐缺了一口，另一头留下三粒饼干屑 | [左](pairs/roof/left.svg) · [右](pairs/roof/right.svg) | [奶芙甜屋 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bonbon-roof.zip) |
 | 青苹果乐园 `apple` | 先看到苹果上的牙印，再看到小狗 | [左](pairs/apple/left.svg) · [右](pairs/apple/right.svg) | [青苹果乐园 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bonbon-apple.zip) |
 | 小猫发呆 `cat` | 一条思绪跑到句尾，趴成了一只猫 | [左](pairs/cat/left.svg) · [右](pairs/cat/right.svg) | [小猫发呆 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bonbon-cat.zip) |
+
+## [小动物散步 · 动态气泡](stroll/)
+
+<p align="center"><a href="stroll/"><img src="stroll/knit-cat.gif" width="580" alt="绒帽小猫原地走路，帽子上的白绒球跟着轻晃"></a></p>
+
+**绒帽小猫**　[离线试聊](stroll/index.html)　·　[网页组件](stroll/knit-cat.js)　·　[用法](stroll/)
+
+下载 `stroll` 文件夹后打开 `index.html`，也能只取一个脚本。动态款单独收录，v0.3.0 下载包里是下方组件对应的五对静态气泡。
 
 ## 给网页换一对
 

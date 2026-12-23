@@ -1,4 +1,4 @@
-"""将气泡实验室、五套单品和装饰盒分别打包到 dist/。"""
+"""将气泡实验室、五套静态单品、小动物散步和装饰盒分别打包到 dist/。"""
 import json
 from html import escape
 from pathlib import Path
@@ -33,6 +33,10 @@ with pack("bubble-lab") as box, pack("bonbon-decorations") as stickers:
             rel = Path("skills") / group["root"] / file
             box.write(root / rel, "bubble-lab/" + str(rel))
             stickers.write(root / rel, f"bonbon-decorations/{group['name']}/{name}.svg")
+
+with pack("bonbon-stroll") as bundle:
+    for name in ["index.html", "knit-cat.js", "knit-cat.gif", "README.md"]:
+        bundle.write(lab / "stroll" / name, "bonbon-stroll/" + name)
 
 for theme in themes:
     key = theme["id"]
