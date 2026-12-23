@@ -5,11 +5,20 @@
 
 ## 03　[气泡实验室 · Bubble Lab](bubbles/)
 
-两颗糖挨在一起，会说什么悄悄话？拆开糖纸，换上自己的对白。
+小熊还没睡醒，两颗糖已经聊开了。小猫趴在句尾，想说的话一眨眼就不见了。
 
-[![兔兔糖纸，粉格糖纸和两只挨在一起的小兔](bubbles/previews/cover.png)](bubbles/)
+<p align="center">
+  <a href="bubbles/">
+    <picture>
+      <source media="(max-width: 630px)" srcset="bubbles/previews/cover-mobile.png">
+      <img src="bubbles/previews/cover.png" width="725" alt="冬眠熊、兔兔糖纸和小猫发呆，三组左右对白与六色色卡">
+    </picture>
+  </a>
+</p>
 
-**[整盒下载 · 离线试写与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bubble-lab.zip)**　｜　[五对成品](bubbles/)　｜　[五款材质](bubbles/materials/)　｜　[八盘配色](bubbles/palettes/)　｜　[三十六件小装饰](bubbles/decorations/)
+<p align="center"><a href="bubbles/"><strong>拆开全部 5 套气泡 →</strong></a></p>
+
+**[整盒下载 · 离线试写与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bubble-lab.zip)**　｜　[五款材质](bubbles/materials/)　｜　[八盘配色](bubbles/palettes/)　｜　[三十六件小装饰](bubbles/decorations/)
 
 解压后打开 `index.html`，挑一对试写，点放大镜复制 HTML。也可以只拿 [bonbon.js](bubbles/bonbon.js)，照着[四句对话](bubbles/example.html)给自己的网页换气泡。
 
