@@ -59,6 +59,11 @@ output:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%
 @media(max-width:352px){#write svg{display:none}nav>*{font-size:12px}h1 svg{width:38px}.dots button{width:18px}}
 [hidden]{display:none!important}
 a{color:#96596c;text-decoration:none}a:hover{text-decoration:underline}
+.soft-ears{display:flex;align-items:center;gap:4px;background:linear-gradient(115deg,#eaf1f7,#f7edf1);border-radius:15px;padding:8px 12px;margin-bottom:10px;color:#685d72;font-size:13px}
+.soft-ears img{width:41px;margin-right:-11px;align-self:end}
+.soft-ears b{margin-left:14px}
+.soft-ears span{font-size:12px;margin-left:auto}
+@media(max-width:350px){.soft-ears img{width:34px}.soft-ears{padding-inline:8px}}
 #tabs{display:flex;padding:4px;border-radius:15px;background:#f1ebe6;margin-bottom:14px}
 #tabs button{flex:1;padding:8px 0;font-size:13px;border-radius:12px;color:#7e6865}
 #tabs [aria-pressed=true]{color:#954c62;background:#fff;box-shadow:0 2px 4px #87626a1b;font-weight:600}

@@ -1,12 +1,20 @@
 # 气泡实验室 · Bubble Lab
 
-[成品气泡](./)　·　[材质册](materials/)　·　[调色间](palettes/)　·　[装饰盒](decorations/)
+[果冻硅胶](jelly/)　·　[成品气泡](#成品气泡)　·　[材质册](materials/)　·　[调色间](palettes/)　·　[装饰盒](decorations/)
 
-**[整盒下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.1/bubble-lab.zip)**　解压后打开 `index.html`。选「连着聊」看下一句，点「试写」换上自己的对白。点色卡复制色值，点放大镜拿当前组合的 HTML。试写内容只留在当前页面。
+## [果冻硅胶 · 耳朵软糖](jelly/)
 
-![六对成品气泡和各自的六色卡](previews/pairs.png)
+<p align="center"><a href="jelly/"><img src="jelly/dots.png" width="630" alt="九款耳朵软糖，每一颗都装了句号"></a></p>
+
+猫耳、兔耳、熊耳，配奶白、海盐蓝和柔桃粉。底下的小脸可以换，兔兔还带了一颗心。₍ᐢ..ᐢ₎♡
+
+**[九款独立下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.5.0/bonbon-jelly.zip)**　·　[试聊与用法](jelly/)　·　[网页样式](jelly/jelly.css)　·　[透明素材](jelly/assets/)
 
 ## 成品气泡
+
+**[六对气泡下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.1/bubble-lab.zip)**　解压后打开 `index.html`。选「连着聊」看下一句，点「试写」换上自己的对白。点色卡复制色值，点放大镜拿当前组合的 HTML。试写内容只留在当前页面。
+
+![六对成品气泡和各自的六色卡](previews/pairs.png)
 
 [初雪被窝](pairs/snow/)用奶霜绘制，另五对用奶色铅笔。单套包里有一页可改字的对话、网页组件和两张透明无字 SVG。
 
