@@ -3,6 +3,16 @@
 <p align="center"><b>聊天糖果盒</b>　给聊天窗口挑一颗糖。</p>
 <p align="center">手绘气泡、壁纸、表情和小控件，可以整套带走，也可以只挑一件。</p>
 
+## 03　[气泡实验室 · Bubble Lab](bubbles/)
+
+两颗糖挨在一起，会说什么悄悄话？拆开糖纸，换上自己的对白。
+
+[![兔兔糖纸，粉格糖纸和两只挨在一起的小兔](bubbles/previews/cover.png)](bubbles/)
+
+**[整盒下载 · 离线试写与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bubble-lab.zip)**　｜　[五对成品](bubbles/)　｜　[五款材质](bubbles/materials/)　｜　[八盘配色](bubbles/palettes/)　｜　[三十六件小装饰](bubbles/decorations/)
+
+解压后打开 `index.html`，挑一对试写，点放大镜复制 HTML。也可以只拿 [bonbon.js](bubbles/bonbon.js)，照着[四句对话](bubbles/example.html)给自己的网页换气泡。
+
 ## 02　可可蜡笔 · Cocoa Crayons
 
 三间小店，三段可以点来听的声音。用[可可色 SVG 蜡笔](skills/cocoa-crayons/assets/crayon.mjs)勾出毛绒绒的边，再给甜点、贝壳和汽水涂上各自的颜色。

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>气泡实验室 · 聊天糖果盒</title>
+<link rel="stylesheet" href="gallery.css">
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><g id="pen" stroke="#665C61">
+    <path stroke-width="2.2" fill="#FFEDD0" d="M-27 1L-13-7L18-7Q26 0 18 7L-13 7Z"/>
+    <path stroke-width="2.1" fill="#F7C5D1" d="M-13-7L16-7L16 7L-13 7L-10 3L-13 0L-10-3Z"/>
+    <path stroke-width="2.1" fill="#BDDBED" d="M13-7L22-7C31-7 31 7 22 7L13 7Z"/>
+    <path stroke-width="2.1" fill="#FFFEF8" d="M11-7L16-7L16 7L11 7Z"/>
+    <path d="M-27 1L-21-2L-21 3Z" fill="#665C61"/>
+    <path d="M-7-3H7" stroke="#FFFEF8" stroke-width="2"/>
+  </g></svg>
+<main>
+  <header>
+    <h1>
+      <svg viewBox="0 0 68 55" fill="none" aria-hidden="true">
+        <path d="M3 36C-1 30 7 30 7 34C14 26 15 37 7 40Q12 44 20 41Q35 36 38 41C40 46 14 48 16 39" stroke="#ce8493" stroke-width="1.7"/>
+        <use href="#pen" transform="translate(36 22) rotate(-43)"/>
+        <path d="M22 5Q22 12 27 12Q22 13 22 19Q21 13 17 12Q21 12 22 5ZM54 31Q55 36 59 37Q55 38 54 43Q53 38 49 37Q53 36 54 31Z" fill="#EFC575"/>
+      </svg>
+      <span>气泡实验室<i lang="en">Bubble Lab</i></span>
+    </h1>
+    <nav id="speech" aria-label="对白选择">
+      <select id="mode" aria-label="选择对白">
+        <option value="chat">两句对白</option><option value="full">连着聊</option>
+        <option value="word">单字</option><option value="long">长句</option>
+        <option value="hello">大家好！</option>
+      </select>
+      <button id="write" aria-expanded="false" aria-controls="inputs">
+        <svg viewBox="0 0 20 20" width="16" aria-hidden="true"><path d="M2 18l5-1L18 6Q19 5 17 3T14 2L3 13Z M11 5l4 4 M3 13l4 4"/></svg>试写
+      </button>
+    </nav>
+  </header>
+  <div id="tabs" role="group" aria-label="专题">
+    <button data-page="pairs">成品气泡</button><button data-page="materials">材质册</button>
+    <button data-page="palettes">调色间</button><button data-page="decorations">装饰盒</button>
+  </div>
+  <div id="options" hidden>
+    <select id="palette" aria-label="换色盘"></select>
+    <select id="material" aria-label="换材质"></select>
+    <select id="mix" aria-label="搭配方式"><option value="milk">奶白＋彩色</option><option value="duo">双色</option><option value="wash">白色渐染</option></select>
+  </div>
+  <div id="inputs" hidden>
+    <label>左<input maxlength="120" placeholder="写一句话" aria-label="左边的消息"></label>
+    <label>右<input maxlength="120" placeholder="回一句话" aria-label="右边的消息"></label>
+  </div>
+  <section id="samples" aria-label="样品"></section>
+  <footer><span id="tip"></span><a href="example.html">接入示例 ↗</a></footer>
+</main>
+<dialog aria-labelledby="focusName">
+  <div id="preview"></div>
+  <div class="actions"><button id="snippet">复制 HTML</button><a id="left">左侧 SVG</a><a id="right">右侧 SVG</a></div>
+  <div class="turn"><button id="prev">‹　上一套</button><button id="dismiss">收起</button><button id="next">下一套　›</button></div>
+</dialog>
+<output id="copied" role="status"></output>
+<script src="bonbon.js"></script>
+<script src="decorations/catalog.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

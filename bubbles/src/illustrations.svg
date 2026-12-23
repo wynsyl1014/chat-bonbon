@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="blueChecks" width="13" height="13" patternUnits="userSpaceOnUse">
+    <path fill="#FFF" opacity=".48" d="M0 0H6V13H0Z"/><path fill="#FFF" opacity=".48" d="M0 0H13V6H0Z"/>
+    <path stroke="#adcee5" opacity=".42" stroke-width=".6" d="M2.5 0V13M0 2.5H13"/>
+  </pattern>
+  <pattern id="pinkChecks" width="12" height="12" patternUnits="userSpaceOnUse">
+    <path fill="#FFF" opacity=".47" d="M0 0H5V12H0Z"/><path fill="#FFF" opacity=".47" d="M0 0H12V5H0Z"/>
+    <path stroke="#eaa3b8" opacity=".43" stroke-width=".6" d="M8.5 0V12M0 8.5H12"/>
+  </pattern>
+  <g id="paw" fill="#C6936E">
+    <path d="M-4 1Q0-4 4 1Q9 9 1 7Q-8 10-4 1"/>
+    <ellipse cx="-6.5" cy="-.8" rx="1.95" ry="2.6" transform="rotate(-18 -6 -.8)"/>
+    <ellipse cx="-2.7" cy="-5.1" rx="2" ry="2.8"/>
+    <ellipse cx="2.7" cy="-5.3" rx="2" ry="2.8"/>
+    <ellipse cx="6.3" cy="-1" rx="1.9" ry="2.55" transform="rotate(24 6 -1)"/>
+  </g>
+  <!-- 睡帽歪向一边，圆脸枕着气泡下沿。 -->
+  <g id="sleepy" stroke="#74513E" fill="#DFAD7D">
+    <path data-pen="3.1" d="M-26-4C-38-16-22-27-13-17Q0-21 14-16C25-27 39-12 26-4C36 19 13 16 1 16C-20 17-34 15-26-4Z"/>
+    <path d="M-25-9Q-29-18-19-14M19-13Q29-18 24-8" fill="#FFF1BD" stroke="none"/>
+    <ellipse cy="9" rx="9" ry="6.4" fill="#FFF4DC" stroke="none"/>
+    <path data-pen="3.3" fill="none" stroke="#523D31" d="M-18 3Q-14 6-10 3M11 3Q15 6 19 3"/>
+    <path d="M-3 7Q0 4 3 7Q3 8 0 10Q-4 8-3 7" fill="#543A34" stroke="none"/>
+    <path data-pen="1.9" fill="none" d="M0 9L-2 12M0 9L3 12"/>
+    <path d="M-21 8l5 1m32 0 5-1" stroke="#F4968D" stroke-width="3.8"/>
+    <path data-pen="2.4" stroke="#7E91A7" fill="#B8D7EE" d="M-21-14Q-16-35 5-27Q-8-24-7-14Z"/>
+    <path data-pen="2.1" fill="#F9FBFF" stroke="#7E91A7" d="M-22-14Q-11-20-5-16L-4-10Q-12-12-19-8ZM4-31Q11-33 10-26Q8-22 3-25Q0-30 4-31Z"/>
+  </g>
+  <g id="twins" stroke="#925866">
+    <g transform="translate(-14 0) rotate(8)">
+      <path data-pen="2.7" fill="#F8CEDB" d="M-15-3C-25-26-11-28-8-10L-2-10C-2-28 12-27 6-9C24 3 11 17-3 16C-18 17-26 6-15-3Z"/>
+      <path data-pen="2.7" fill="none" d="M-12 3Q-9 5-6 3M2 3Q4 5 6 3"/>
+      <ellipse cx="-2" cy="7" rx="2" ry="1.8" stroke="none" fill="#874C5B"/>
+      <ellipse cx="-14" cy="8" rx="4" ry="2.7" fill="#F4A5B3" stroke="none"/>
+    </g>
+    <g transform="translate(14 -1) rotate(-10)">
+      <path data-pen="2.7" fill="#FFFCF5" d="M-10-8C-14-29-1-29-2-11L4-11C9-31 22-26 13-6Q25 6 13 13C4 19-14 17-17 8Q-21-3-10-8Z"/>
+      <g fill="#66444C" stroke="none"><circle cx="-8" cy="3" r="2.1"/><circle cx="5" cy="3" r="2.1"/></g>
+      <path data-pen="1.85" fill="none" d="M-2 6L1 9M1 6L-2 9"/>
+      <path d="M9 7H12M-6-19L-6-15M12-19L10-14" stroke-width="3.2" stroke="#F3B3BB"/>
+    </g>
+    <path data-pen="2.1" fill="#FFF7F4" d="M-8 11Q-13 9-12 4Q-10 0-6 2Q0 3-2 9Q-3 13-8 11Z"/>
+    <path data-pen="2.3" fill="#F49AA9" d="M0-16C-12-23-5-30 0-24C5-30 12-24 0-16Z"/>
+  </g>
+  <g id="candy" stroke="#AA697E">
+    <path data-pen="2.2" fill="#FFC7D6" d="M-8 0L-18-7Q-21-6-19-1L-21 4Q-20 8-17 7L-8 4ZM8 0L18-7Q22-9 20-2L22 4Q23 8 18 7L8 4Z"/>
+    <path data-pen="2.35" fill="#FFF9F4" d="M-10-1Q-9-9 0-8Q12-7 10 1Q9 9-1 9Q-12 8-10-1Z"/>
+    <path data-pen="3.3" fill="none" stroke="#F69EB5" d="M-6 5L1-6M1 6L7-3"/>
+  </g>
+
+  <g id="cottage" stroke="#90748A">
+    <path data-pen="2.3" fill="#FFFEF2" d="M-17-2L0-18L17-3L17 15L-17 15Z"/>
+    <path data-pen="2.1" fill="#FAD4D2" d="M7-15L8-25L14-25L14-9Z"/>
+    <path data-pen="2.55" fill="#F5BECE" d="M-23 0L-3-20Q0-22 3-20L23-2Q26 3 20 4L0-11L-19 5Q-25 7-23 0Z"/>
+    <path data-pen="2.35" fill="#B9DFE9" d="M-7 14L-7 8C-7-1 6-2 6 8L6 14Z"/>
+    <circle cx="1.5" cy="9" r="1.6" fill="#90748A" stroke="none"/>
+    <path data-pen="1.8" fill="#FFF9ED" d="M-2 0C-11-6-3-9-1-6C2-9 6-4-2 0Z"/>
+    <path data-pen="2.3" fill="none" d="M11-29Q7-31 13-33Q16-35 14-37"/>
+  </g>
+  <g id="ribbon" stroke="#AB7685" fill="none">
+    <path data-pen="2.4" d="M0 0Q-5-7-14-10C-31-15-19 7 0 0C20 4 27-13 17-12Q7-11 0 0Q-3 10-14 18M1 1Q0 13 11 16"/>
+    <path data-pen="2" fill="#F8DADB" d="M-3-2Q0-5 3-1Q5 3 0 4Q-4 4-3-2Z"/>
+  </g>
+  <g id="appleDog" stroke="#647953" fill="#FFFDF3">
+    <path data-pen="2.65" fill="#BBD990" d="M-27 14C-47 0-33-37 0-29C29-39 46-2 24 16Z"/>
+    <path data-pen="3.3" fill="none" stroke="#8E6646" d="M0-28Q0-36 6-41"/>
+    <path data-pen="2.35" fill="#9AC388" d="M1-35Q-15-31-17-43Q-2-45 1-35Z"/>
+    <path data-pen="2.45" fill="#ECCC92" stroke="#826047" d="M-15-12Q-32-17-32 5Q-30 15-22 7L-14-3ZM13-12Q29-18 31 2Q33 18 20 7Z"/>
+    <g stroke="#765844">
+      <path data-pen="2.65" d="M-23-3Q-19-19-2-18C13-19 21-13 22-2C31 22-33 22-23-3Z"/>
+      <path data-pen="2.25" d="M-24 11Q-26 6-20 6Q-12 5-12 13Q-13 18-19 18Q-24 18-24 11ZM11 12Q12 6 17 6Q25 5 24 13Q23 18 16 18Q10 18 11 12Z"/>
+      <g fill="#533E30" stroke="none"><circle cx="-11" cy="-2" r="2.5"/><circle cx="9" cy="-2" r="2.5"/><ellipse cx="-1" cy="1" rx="3.4" ry="2.45"/></g>
+      <path data-pen="2" d="M-1 3Q-2 8-6 5M-1 3Q1 8 5 5"/>
+      <path d="M-16 3H-14M13 3H15" stroke="#F4ADA0" stroke-width="3.3"/>
+    </g>
+    <path d="M-26-14Q-23-20-18-22" stroke="#F7FFDD" stroke-width="3" fill="none"/>
+  </g>
+  <g id="bite" stroke="#758856">
+    <path data-pen="2.55" fill="#D5ECA5" d="M1-10C-14-20-21 1-11 13Q-7 18 1 15Q13 18 15 6Q10 7 10 2Q5 0 9-4Q6-6 10-12Q7-14 1-10Z"/>
+    <path data-pen="2.6" stroke="#8E684B" fill="none" d="M1-9Q0-17 5-20"/>
+    <path data-pen="2" fill="#9AC989" d="M0-15Q-9-13-11-22Q0-22 0-15Z"/>
+    <path d="M-10 0Q-10-4-7-6" stroke="#FCFFEF" stroke-width="3" fill="none"/>
+  </g>
+  <g id="loaf" stroke="#787572" fill="#FFFEFC">
+    <path data-pen="2.6" d="M17 11Q33 13 31 3C30-4 39-1 36 8Q34 17 20 17Z"/>
+    <path data-pen="2.9" d="M-24-3L-24-17Q-24-23-19-20L-9-14Q0-16 9-14L19-21Q24-24 24-15L24-4Q33 8 22 14L12 14L9 18L4 17L3 14L-10 15L-12 18L-17 17L-17 14Q-34 14-24-3Z"/>
+    <path data-pen="2.85" fill="none" d="M-16 4L-11 3M5 3L10 4M-6 7Q-5 10-3 7Q-1 10 0 8"/>
+    <path d="M-20 7H-17M12 7H15" stroke="#F0C6C2" stroke-width="3"/>
+  </g>
+  <g id="pen" stroke="#665C61">
+    <path data-pen="2.2" fill="#FFEDD0" d="M-27 1L-13-7L18-7Q26 0 18 7L-13 7Z"/>
+    <path data-pen="2.1" fill="#F7C5D1" d="M-13-7L16-7L16 7L-13 7L-10 3L-13 0L-10-3Z"/>
+    <path data-pen="2.1" fill="#BDDBED" d="M13-7L22-7C31-7 31 7 22 7L13 7Z"/>
+    <path data-pen="2.1" fill="#FFFEF8" d="M11-7L16-7L16 7L11 7Z"/>
+    <path d="M-27 1L-21-2L-21 3Z" fill="#665C61"/>
+    <path d="M-7-3H7" stroke="#FFFEF8" stroke-width="2"/>
+  </g>
+</defs>
+</svg>

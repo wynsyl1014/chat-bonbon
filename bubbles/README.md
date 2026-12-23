@@ -1,0 +1,49 @@
+# 气泡实验室 · Bubble Lab
+
+[成品气泡](./)　·　[材质册](materials/)　·　[调色间](palettes/)　·　[装饰盒](decorations/)
+
+**[整盒下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bubble-lab.zip)**　解压后打开 `index.html`。选「连着聊」看下一句，点「试写」换上自己的对白。点色卡复制色值，点放大镜拿当前组合的 HTML。试写内容只留在当前页面。
+
+![五对奶色铅笔聊天气泡和各自的六色卡](previews/pairs.png)
+
+## 成品气泡
+
+五对都用奶色铅笔绘制。单套包里有一页可改字的对话、网页组件和两张透明无字 SVG。
+
+| 主题 | 小机关 | 左右原图 | 单套下载 |
+| --- | --- | --- | --- |
+| 冬眠熊 `bear` | 被子里先醒了一只耳朵 | [左](pairs/bear/left.svg) · [右](pairs/bear/right.svg) | [冬眠熊 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bonbon-bear.zip) |
+| 兔兔糖纸 `bunny` | 粉格糖纸拧紧两头，兔子凑在一起说悄悄话 | [左](pairs/bunny/left.svg) · [右](pairs/bunny/right.svg) | [兔兔糖纸 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bonbon-bunny.zip) |
+| 奶芙甜屋 `roof` | 屋檐缺了一口，另一头留下三粒饼干屑 | [左](pairs/roof/left.svg) · [右](pairs/roof/right.svg) | [奶芙甜屋 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bonbon-roof.zip) |
+| 青苹果乐园 `apple` | 先看到苹果上的牙印，再看到小狗 | [左](pairs/apple/left.svg) · [右](pairs/apple/right.svg) | [青苹果乐园 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bonbon-apple.zip) |
+| 小猫发呆 `cat` | 一条思绪跑到句尾，趴成了一只猫 | [左](pairs/cat/left.svg) · [右](pairs/cat/right.svg) | [小猫发呆 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bonbon-cat.zip) |
+
+## 给网页换一对
+
+把 [bonbon.js](bonbon.js) 和网页放在一起，每页引入一次。示例见 [example.html](example.html)。换掉 `theme` 就能换一对，连续消息加 `quiet` 减少大幅插画。
+
+```html
+<script src="bonbon.js"></script>
+<div style="display:flex;flex-direction:column;gap:26px;padding:28px">
+  <bonbon-bubble theme="bunny">嘘，听见没？</bonbon-bubble>
+  <bonbon-bubble theme="bunny" side="right">两颗糖在讲悄悄话。</bonbon-bubble>
+  <bonbon-bubble theme="bunny" quiet>都说什么啦？</bonbon-bubble>
+</div>
+```
+
+自己搭配时，去掉 `theme`，改用 [材质](materials/) 和 [色盘](palettes/)。`mix` 可选 `milk` 奶白配主色、`duo` 双色、`wash` 白色渐染。
+
+```html
+<bonbon-bubble material="cream" palette="snow" mix="duo">窗外下雪了。</bonbon-bubble>
+<bonbon-bubble material="cream" palette="snow" mix="duo" side="right">留一小片给我。</bonbon-bubble>
+```
+
+组件使用浏览器自带的 Web Components 和 ResizeObserver。正文默认 14 px，单行高 36 px。文字换行时会按新宽高重画，四角的小物保持原尺寸。动态消息用元素的 `textContent` 填入。
+
+## 只取画好的外壳
+
+单套 SVG 的气泡框为 166 × 36，画布为 211 × 77。框外左、上、右、下分别留了 21、26、24、15 像素给装饰。需要别的尺寸时可以在引入脚本后用 `ChatBonbon.svg("bunny", "right", 180, 56)` 取得无字 SVG 字符串。最后再加一个 `true` 可取简版。色值和对白在 [themes.json](src/themes.json)。
+
+绘制代码见 [外形](src/draw.js)、[角饰](src/illustrations.svg)、[图层](src/pairs.js) 和 [网页组件](src/component.js)。改好后在整盒或仓库根目录运行 `node scripts/bubbles.mjs` 生成组件和十张原图。在 Git 仓库中运行 `python3 scripts/package-bubbles.py` 打包。
+
+[回到聊天糖果盒](https://github.com/wynsyl1014/chat-bonbon)
