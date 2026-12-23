@@ -73,7 +73,7 @@ a{color:#96596c;text-decoration:none}a:hover{text-decoration:underline}
 .actions{margin:0 10px 15px}
 .actions>*{padding-inline:12px}
 .actions button{background:#fce7ed;color:#85495c}
-footer{justify-content:space-between;font-size:12px;color:#806f6d;padding:15px 7px 0}
+footer{flex-wrap:wrap;justify-content:space-between;font-size:12px;color:#806f6d;padding:15px 7px 0}
 .shelf{grid-template-columns:150px 1fr;padding:19px 24px;gap:12px}
 .shelf h2{font-size:15px}
 .shelf h2 a{color:#68534e}

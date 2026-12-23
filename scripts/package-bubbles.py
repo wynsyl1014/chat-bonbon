@@ -34,6 +34,19 @@ with pack("bubble-lab") as box, pack("bonbon-decorations") as stickers:
             box.write(root / rel, "bubble-lab/" + str(rel))
             stickers.write(root / rel, f"bonbon-decorations/{group['name']}/{name}.svg")
 
+# 小动物散步的目录和三只猫各自都可离线打开。
+stroll = lab / "stroll"
+with pack("bonbon-stroll") as collection:
+    for name in ["README.md", "index.html"]:
+        collection.write(stroll / name, "bonbon-stroll/" + name)
+    for key in ["knit-cat", "pout-cat", "black-cat"]:
+        folder = stroll / key
+        with pack("bonbon-" + key) as single:
+            for path in sorted(folder.iterdir()):
+                if path.suffix in {".md", ".html", ".gif", ".js"}:
+                    collection.write(path, f"bonbon-stroll/{key}/{path.name}")
+                    single.write(path, f"bonbon-{key}/{path.name}")
+
 for theme in themes:
     key = theme["id"]
     material = "奶霜" if theme.get("material") == "cream" else "奶色铅笔"

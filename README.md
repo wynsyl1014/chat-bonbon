@@ -8,7 +8,7 @@
   <a href="#主题馆"><img src="docs/themes.svg" width="32%" alt="主题馆，带走一整套聊天主题"></a>
 </p>
 
-<p align="center"><b>最近上新</b> <a href="#主题馆">黑白印花</a> · <a href="themes/monochrome-prints/examples/woolly/png/chat.png">再近一点</a> · <a href="themes/monochrome-prints/examples/panda-bento/png/聊天.png">饭团点名</a></p>
+<p align="center"><b>最近上新</b> <a href="#动态气泡">动态气泡 · 小动物散步</a> · <a href="bubbles/stroll/knit-cat/">绒帽小猫</a> · <a href="bubbles/stroll/pout-cat/">才没有生气</a> · <a href="bubbles/stroll/black-cat/">小黑猫不睡觉</a></p>
 
 ## 画笔盒
 
@@ -94,7 +94,17 @@
 
 ## <a name="03气泡实验室--bubble-lab"></a>气泡实验室
 
-[耳朵软糖](#耳朵软糖--果冻硅胶) · [六对气泡](#六对成品气泡) · [材质](bubbles/materials/) · [配色](bubbles/palettes/) · [装饰](bubbles/decorations/)
+[动态气泡](#动态气泡) · [耳朵软糖](#耳朵软糖--果冻硅胶) · [六对气泡](#六对成品气泡) · [材质](bubbles/materials/) · [配色](bubbles/palettes/) · [装饰](bubbles/decorations/)
+
+### [动态气泡](bubbles/stroll/)
+
+**小动物散步**　白猫走到楼下，灰白猫坐下来生闷气。黑猫问了一声「睡了吗」，自己先睡着了。
+
+<p align="center"><a href="bubbles/stroll/"><img src="bubbles/stroll/black-cat/black-cat.gif" width="600" alt="小黑猫不睡觉 · 扑光点、踩星星、打瞌睡"></a></p>
+
+**[三只小猫一起下载 · 试聊、动图与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.7.0/bonbon-stroll.zip)**　｜　[五种动作与单套下载](bubbles/stroll/)
+
+[绒帽小猫](bubbles/stroll/knit-cat/) · [才没有生气](bubbles/stroll/pout-cat/) · [小黑猫不睡觉](bubbles/stroll/black-cat/)
 
 ### <a name="05耳朵软糖--果冻硅胶"></a>[耳朵软糖 · 果冻硅胶](bubbles/jelly/)
 小猫发了一个「。」。等了一会儿，小熊回了两个「。。」。
