@@ -2,7 +2,7 @@
 
 拿铁色的小熊捧着金黄的可颂。往近看，轮廓边上有一层散开的蜡屑，肚皮上还透出一点纸白。画笔把这些笔迹留在每一张 SVG 里。
 
-**[只拿画笔和 Skill](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.0/cocoa-crayons-skill.zip)**　｜　[整盒下载，含三套示例](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.0/cocoa-crayons.zip)　｜　[看 36 枚表情](references/stickers.png)
+**[只拿画笔和 Skill](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.1/cocoa-crayons-skill.zip)**　｜　[整盒下载，含三套示例](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.1/cocoa-crayons.zip)　｜　[看 36 枚表情](references/stickers.png)
 
 <p align="center">
   <a href="examples/cocoa-bear/"><img width="32%" src="examples/cocoa-bear/chat-preview.png" alt="点心电台，可可小熊把麦克风凑到可颂边上"></a>
@@ -10,7 +10,17 @@
   <a href="examples/lemon-town/"><img width="32%" src="examples/lemon-town/chat-preview.png" alt="柠檬镇，汽水把小狗的一只耳朵酸得竖了起来"></a>
 </p>
 
-## 先画一只
+## 六步画出歪头企鹅
+
+小企鹅往前挪了半步。第二格还能看见两只完整的小脚，第三格盖上灰肚皮，就只剩脚尖了。
+
+[![画出歪头企鹅的六步，从定重心到添绒毛](references/penguin.png)](SKILL.md)
+
+[一笔一笔跟着画](SKILL.md) · [打开分步原稿](references/penguin.mjs)
+
+想看它把脑袋摆正？装好 Node.js，在 `SKILL.md` 所在目录运行 `node references/penguin.mjs 6 0 > upright.svg`。把最后的 0 换成 -19，画面里的脚还站在原处，脸已经歪过来了。
+
+## 请 AI 画自己的主角
 
 两个压缩包解开后都有一个 `cocoa-crayons` 文件夹，挑一个就够了。把文件夹放进工具的技能目录，或交给能读文件、运行 Node.js 的 AI，告诉它先读 [SKILL.md](SKILL.md)。
 
