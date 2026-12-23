@@ -1,41 +1,22 @@
-<p align="center"><img src="docs/bonbon.svg" width="100%" alt="Chat Bonbon · 聊天糖果盒"></p>
+<p align="center"><a name="糖果盒"></a><img src="docs/bonbon.svg" width="100%" alt="Chat Bonbon · 聊天糖果盒"></p>
 
 <p align="center"><b>聊天糖果盒</b>　给聊天窗口挑一颗糖。</p>
-<p align="center">手绘气泡、壁纸、表情和小控件，可以整套带走，也可以只挑一件。</p>
-
-## 06　[黑白印花 · Monochrome Prints](themes/monochrome-prints/)
-
-围巾织短了，两只小羊就再靠近一点。便当里明明只装了两颗饭团，怎么还有一颗会举手？
 
 <p align="center">
-  <a href="themes/monochrome-prints/examples/monochrome-prints.png"><img src="themes/monochrome-prints/examples/monochrome-prints.png" width="660" alt="黑白印花 · 左边是羊毛花边里的两只小羊，右边是藏在格纹便当盒里的小熊猫"></a>
+  <a href="#画笔盒"><img src="docs/brushes.svg" width="32%" alt="画笔盒，挑一支画笔跟着画"></a>
+  <a href="#气泡实验室"><img src="docs/bubbles.svg" width="32%" alt="气泡实验室，给消息换一对气泡"></a>
+  <a href="#主题馆"><img src="docs/themes.svg" width="32%" alt="主题馆，带走一整套聊天主题"></a>
 </p>
 
-**[黑白印花 · 双套下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.6.0/monochrome-prints.zip)**　｜　**[棉花布印与黑白印花 · 五套合集](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.6.0/chat-themes.zip)**
+<p align="center"><b>最近上新</b> <a href="#主题馆">黑白印花</a> · <a href="themes/monochrome-prints/examples/woolly/png/chat.png">再近一点</a> · <a href="themes/monochrome-prints/examples/panda-bento/png/聊天.png">饭团点名</a></p>
 
-| 挑一套 | 聊天页 | 素材册 | 壁纸 |
-| --- | --- | --- | --- |
-| 再近一点 · 羊毛花边 | [一团和小扣](themes/monochrome-prints/examples/woolly/png/chat.png) | [34 件](themes/monochrome-prints/examples/woolly/png/collection.png) | [花边与缎带](themes/monochrome-prints/examples/woolly/png/wallpaper.png) |
-| 饭团点名 · 芝麻野餐 | [糯米和芝麻](themes/monochrome-prints/examples/panda-bento/png/聊天.png) | [36 件](themes/monochrome-prints/examples/panda-bento/png/素材册.png) | [格纹野餐布](themes/monochrome-prints/examples/panda-bento/png/壁纸.png) |
+## 画笔盒
 
-解压后打开最外层的 `index.html`。翻开小羊的素材册挑一枚按键，或点熊猫表情，看看十二种对话结尾。每件素材都有 SVG 和 PNG，另附[绘制源码](themes/monochrome-prints/source/)。
+跟着绘画 Skill 画一只小动物。每支画笔还带了三套聊天主题，可以单独下载。
 
-五套合集还收进了[棉花布印](skills/cotton-prints/)的《晾月亮》《奶油耳朵》《枫糖书店》，连同画笔、Skill 和五只小动物一起带走。
+[棉花布印](#棉花布印--cotton-prints) · [可可蜡笔](#可可蜡笔--cocoa-crayons) · [奶色铅笔](#奶色铅笔--milky-doodles) · [轮到你画了](#轮到你画了)
 
-## 05　[耳朵软糖 · 果冻硅胶](bubbles/jelly/)
-
-小猫发了一个「。」。等了一会儿，小熊回了两个「。。」。
-
-<p align="center">
-  <a href="bubbles/jelly/dots.png"><img src="bubbles/jelly/dots.png" width="660" alt="耳朵软糖 · 奶白、海盐蓝和柔桃粉的猫耳、兔耳、熊耳气泡，里面只有一个或两个句号"></a>
-</p>
-
-**[九款一起带走 · 离线试聊和素材 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.5.0/bonbon-jelly.zip)**　｜　[独立页与网页用法](bubbles/jelly/)　｜　[换成短句看看](bubbles/jelly/phrases.png)
-
-三种耳朵、三种颜色，底下还藏着 27 张小表情。解压打开 `index.html`，点一颗软糖发一句话。也可以只拿 [jelly.css](bubbles/jelly/jelly.css)。
-
-## 04　[棉花布印 · Cotton Prints](skills/cotton-prints/)
-
+### <a name="04棉花布印--cotton-prints"></a>[棉花布印 · Cotton Prints](skills/cotton-prints/)
 小熊和小猫挤在月牙里，草莓兔把奶油藏在耳朵上，松鼠把最后一颗栗子留在手心里。
 
 <p align="center">
@@ -52,27 +33,7 @@
 
 解压后用浏览器打开各套的 `index.html` 即可离线试聊。三套共 138 对 SVG 和 PNG，另有[五只新朋友](skills/cotton-prints/#五只新朋友)的表情、头像和奶霜键。
 
-## 03　[气泡实验室 · Bubble Lab](bubbles/)
-
-[初雪被窝](bubbles/pairs/snow/)的奶霜上落了一层雪。小熊还没睡醒，两颗糖已经聊开了。小猫趴在句尾，想说的话一眨眼就不见了。
-
-<p align="center">
-  <a href="bubbles/">
-    <picture>
-      <source media="(max-width: 630px)" srcset="bubbles/previews/cover-mobile.png">
-      <img src="bubbles/previews/cover.png" width="725" alt="冬眠熊、兔兔糖纸和小猫发呆，三组左右对白与六色色卡">
-    </picture>
-  </a>
-</p>
-
-<p align="center"><a href="bubbles/"><strong>拆开全部 6 套气泡 →</strong></a></p>
-
-**[整盒下载 · 离线试写与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.1/bubble-lab.zip)**　｜　[五款材质](bubbles/materials/)　｜　[八盘配色](bubbles/palettes/)　｜　[三十六件小装饰](bubbles/decorations/)
-
-解压后打开 `index.html`，挑一对试写，点放大镜复制 HTML。也可以只拿 [bonbon.js](bubbles/bonbon.js)，照着[四句对话](bubbles/example.html)给自己的网页换气泡。
-
-## 02　可可蜡笔 · Cocoa Crayons
-
+### <a name="02可可蜡笔--cocoa-crayons"></a>[可可蜡笔 · Cocoa Crayons](skills/cocoa-crayons/)
 三间小店，三段可以点来听的声音。用[可可色 SVG 蜡笔](skills/cocoa-crayons/assets/crayon.mjs)勾出毛绒绒的边，再给甜点、贝壳和汽水涂上各自的颜色。
 
 **[整盒下载 · 一个 Skill 和三套完整主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.1/cocoa-crayons.zip)**　｜　[只拿画笔和 Skill](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.1/cocoa-crayons-skill.zip)　｜　[六步画出歪头企鹅](skills/cocoa-crayons/SKILL.md)　｜　[看 36 枚表情](skills/cocoa-crayons/references/stickers.png)
@@ -91,8 +52,7 @@
 
 解压后打开各套的 `index.html`，点声音消息试听，右上角翻素材册。每套有 31 件独立 SVG，另附透明表情、头像和壁纸 PNG。试聊与声音合成都在本地完成。
 
-## 01　奶色铅笔 · Milky Doodles
-
+### <a name="01奶色铅笔--milky-doodles"></a>[奶色铅笔 · Milky Doodles](skills/milky-doodles/)
 鸭鸭老师走上讲台，小海豹吹出一颗星星，仓鼠邮差摸了摸自己鼓鼓的左脸颊。三套聊天主题，都用[同一支 SVG 铅笔](skills/milky-doodles/assets/pen.mjs)画出来。
 
 **[整盒下载 · 一个 Skill 和三套完整主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.1.0/milky-doodles.zip)**　｜　[跟着画](skills/milky-doodles/README.md)　｜　[看 36 枚表情](skills/milky-doodles/references/stickers.png)
@@ -111,9 +71,14 @@
 
 解压后，用浏览器打开主题里的 `index.html`。小鸭和海豹可以试发消息、换备注、翻素材册。仓鼠可以点开聊天样张和素材总览看大图。每套都附 SVG 原稿、透明 PNG 表情和 PNG 壁纸。
 
+<details>
+<summary>打开奶色铅笔的 36 枚小表情</summary>
+
 ![三十六枚小表情，从上到下是鸭鸭老师、小海豹和仓鼠邮差](skills/milky-doodles/references/stickers.png)
 
-## 轮到你画了
+</details>
+
+### 轮到你画了
 
 把解压后的 `cotton-prints`、`cocoa-crayons` 或 `milky-doodles` 文件夹交给能读文件、运行 Node.js 的 AI，试着对它说一句话。
 
@@ -124,3 +89,65 @@
 > 用奶色铅笔画一套小水獭聊天主题。它总想把贝壳装进肚皮上的口袋，可它根本没有口袋。想要奶紫色的河水，杏色的气泡。
 
 [棉花布印](skills/cotton-prints/README.md)、[可可蜡笔](skills/cocoa-crayons/README.md)和[奶色铅笔](skills/milky-doodles/README.md)各有一份使用说明，给 AI 的画法都写在各自的 `SKILL.md` 里。
+
+<p align="right"><a href="#糖果盒">回到糖果盒 ↑</a></p>
+
+## <a name="03气泡实验室--bubble-lab"></a>气泡实验室
+
+[耳朵软糖](#耳朵软糖--果冻硅胶) · [六对气泡](#六对成品气泡) · [材质](bubbles/materials/) · [配色](bubbles/palettes/) · [装饰](bubbles/decorations/)
+
+### <a name="05耳朵软糖--果冻硅胶"></a>[耳朵软糖 · 果冻硅胶](bubbles/jelly/)
+小猫发了一个「。」。等了一会儿，小熊回了两个「。。」。
+
+<p align="center">
+  <a href="bubbles/jelly/dots.png"><img src="bubbles/jelly/dots.png" width="660" alt="耳朵软糖 · 奶白、海盐蓝和柔桃粉的猫耳、兔耳、熊耳气泡，里面只有一个或两个句号"></a>
+</p>
+
+**[九款一起带走 · 离线试聊和素材 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.5.0/bonbon-jelly.zip)**　｜　[独立页与网页用法](bubbles/jelly/)　｜　[换成短句看看](bubbles/jelly/phrases.png)
+
+三种耳朵、三种颜色，底下还藏着 27 张小表情。解压打开 `index.html`，点一颗软糖发一句话。只想留一对耳朵？用 [jelly.css](bubbles/jelly/jelly.css) 时给气泡加上 `data-trim="plain"` 就能收起小脸和脚印。
+
+### [六对成品气泡](bubbles/)
+
+[初雪被窝](bubbles/pairs/snow/)的奶霜上落了一层雪。小熊还没睡醒，两颗糖已经聊开了。小猫趴在句尾，想说的话一眨眼就不见了。
+
+<p align="center">
+  <a href="bubbles/">
+    <picture>
+      <source media="(max-width: 630px)" srcset="bubbles/previews/cover-mobile.png">
+      <img src="bubbles/previews/cover.png" width="725" alt="冬眠熊、兔兔糖纸和小猫发呆，三组左右对白与六色色卡">
+    </picture>
+  </a>
+</p>
+
+<p align="center"><a href="bubbles/"><strong>选一对单独下载 →</strong></a></p>
+
+**[六对气泡下载 · 离线试写与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.1/bubble-lab.zip)**　｜　[五款材质](bubbles/materials/)　｜　[八盘配色](bubbles/palettes/)　｜　[三十六件小装饰](bubbles/decorations/)
+
+解压后打开 `index.html`，挑一对试写，点放大镜复制 HTML。也可以只拿 [bonbon.js](bubbles/bonbon.js)，照着[四句对话](bubbles/example.html)给自己的网页换气泡。
+
+<p align="right"><a href="#糖果盒">回到糖果盒 ↑</a></p>
+
+## 主题馆
+
+选一套独立主题，先看聊天里的样子，再翻素材册，挑壁纸、表情和按键。
+
+### <a name="06黑白印花--monochrome-prints"></a>[黑白印花 · Monochrome Prints](themes/monochrome-prints/)
+围巾织短了，两只小羊就再靠近一点。便当里明明只装了两颗饭团，怎么还有一颗会举手？
+
+<p align="center">
+  <a href="themes/monochrome-prints/examples/monochrome-prints.png"><img src="themes/monochrome-prints/examples/monochrome-prints.png" width="660" alt="黑白印花 · 左边是羊毛花边里的两只小羊，右边是藏在格纹便当盒里的小熊猫"></a>
+</p>
+
+**[黑白印花 · 双套下载](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.6.0/monochrome-prints.zip)**　｜　**[棉花布印与黑白印花 · 五套合集](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.6.0/chat-themes.zip)**
+
+| 挑一套 | 聊天页 | 素材册 | 壁纸 |
+| --- | --- | --- | --- |
+| 再近一点 · 羊毛花边 | [一团和小扣](themes/monochrome-prints/examples/woolly/png/chat.png) | [34 件](themes/monochrome-prints/examples/woolly/png/collection.png) | [花边与缎带](themes/monochrome-prints/examples/woolly/png/wallpaper.png) |
+| 饭团点名 · 芝麻野餐 | [糯米和芝麻](themes/monochrome-prints/examples/panda-bento/png/聊天.png) | [36 件](themes/monochrome-prints/examples/panda-bento/png/素材册.png) | [格纹野餐布](themes/monochrome-prints/examples/panda-bento/png/壁纸.png) |
+
+解压后打开最外层的 `index.html`。翻开小羊的素材册挑一枚按键，或点熊猫表情，看看十二种对话结尾。每件素材都有 SVG 和 PNG，另附[绘制源码](themes/monochrome-prints/source/)。
+
+五套合集还收进了[棉花布印](skills/cotton-prints/)的《晾月亮》《奶油耳朵》《枫糖书店》，连同画笔、Skill 和五只小动物一起带走。
+
+<p align="right"><a href="#糖果盒">回到糖果盒 ↑</a></p>
