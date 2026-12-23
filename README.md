@@ -3,6 +3,18 @@
 <p align="center"><b>聊天糖果盒</b>　给聊天窗口挑一颗糖。</p>
 <p align="center">手绘气泡、壁纸、表情和小控件，可以整套带走，也可以只挑一件。</p>
 
+## 05　[耳朵软糖 · 果冻硅胶](bubbles/jelly/)
+
+小猫发了一个「。」。等了一会儿，小熊回了两个「。。」。
+
+<p align="center">
+  <a href="bubbles/jelly/dots.png"><img src="bubbles/jelly/dots.png" width="660" alt="耳朵软糖 · 奶白、海盐蓝和柔桃粉的猫耳、兔耳、熊耳气泡，里面只有一个或两个句号"></a>
+</p>
+
+**[九款一起带走 · 离线试聊和素材 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.5.0/bonbon-jelly.zip)**　｜　[独立页与网页用法](bubbles/jelly/)　｜　[换成短句看看](bubbles/jelly/phrases.png)
+
+三种耳朵、三种颜色，底下还藏着 27 张小表情。解压打开 `index.html`，点一颗软糖发一句话。也可以只拿 [jelly.css](bubbles/jelly/jelly.css)。
+
 ## 04　[棉花布印 · Cotton Prints](skills/cotton-prints/)
 
 小熊和小猫挤在月牙里，草莓兔把奶油藏在耳朵上，松鼠把最后一颗栗子留在手心里。
