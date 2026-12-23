@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>饭团点名 · Panda Bento</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.35 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:black;background:white}
+a,button{appearance:none;cursor:pointer;border:none;background:white;color:black;font:inherit;font-weight:600;border-radius:22px;text-decoration:none;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+button:focus-visible,a:focus-visible{outline:3px dashed;outline-offset:2px}
+main{display:grid;grid-template-columns:min(41vw,57svh) minmax(0,1fr);min-height:100svh}
+aside{display:grid;place-items:center;align-self:start;background:black;height:100svh;position:sticky;top:0}
+#phone{width:min(91%,42svh,402px);display:block;overflow:hidden;padding:0;border:4px solid white;background:black;border-radius:32px;outline-color:white}
+#phone svg{display:block;width:100%;height:auto}
+article{width:min(100%,890px);padding:clamp(20px,4vw,58px);margin:auto}
+header,nav,footer,.actions{display:flex;align-items:center;gap:8px}
+header{justify-content:space-between}
+h1{margin:0;font:italic 800 clamp(36px,4.6vw,70px)/1 Georgia,serif}
+h1:after{content:"";display:inline-block;background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/.34em .34em;width:1.36em;height:.34em;margin-left:.17em;transform:rotate(-9deg)}
+header img{width:15%;max-width:108px;transform:rotate(12deg)}
+h2{display:flex;align-items:center;font-size:15px;gap:14px;font-weight:500;margin:11px 0 0}
+h2 b{letter-spacing:.21em}
+nav{margin:clamp(15px,3svh,33px) 0 18px}
+nav button,footer button,a{padding:9px 17px;white-space:nowrap}
+nav button[aria-pressed=true],footer button,.actions a{background:black;color:white}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#grid button{position:relative;padding:4px 0 9px;border-radius:21px;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:14px}
+#grid img{width:94%;height:clamp(72px,12svh,125px);object-fit:contain}
+#grid[data-kind=按键] img{width:min(60%,74px);height:clamp(54px,9svh,88px)}
+#grid[data-kind=小物],#grid[data-kind=整图]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#grid[data-kind=小物] img{max-height:80px}
+#grid[data-kind=整图] img{height:26svh}
+#grid button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #000}
+#grid button[aria-pressed=true]:before{content:"♥";position:absolute;left:8px;top:3px;font-size:18px}
+footer{margin-top:24px;justify-content:flex-end;flex-wrap:wrap}
+#choice{margin-right:auto;font-weight:700;font-size:16px}
+footer a,#close{box-shadow:inset 0 0 0 2px black}
+dialog{width:min(94vw,760px);padding:20px;border:none;border-radius:26px;max-height:96svh}
+dialog::backdrop{background:rgb(0 0 0 / .86)}
+#full{width:100%;height:65svh;object-fit:contain;display:block;margin:4px auto 18px}
+#title{margin-right:auto;font-weight:700}
+#close{padding:8px 16px}
+@media(max-width:960px){
+ article{padding:20px} nav button,footer button,a,#close{padding:8px 13px}
+ #grid{gap:6px} #grid img{height:10vw}
+}
+@media(max-width:740px){
+ main{display:flex;flex-direction:column}
+ aside{position:static;width:100%;height:max(445px,calc(100svh - 235px));max-height:900px}
+ #phone{height:96%;width:auto;aspect-ratio:402/874;border-radius:24px}
+ #phone svg{width:100%;height:100%}
+ article{padding:8px 12px 14px} header{display:none}
+ nav{justify-content:space-evenly;margin:1px 0 9px}
+ #grid,#grid[data-kind]{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 0}
+ #grid button{flex:0 0 112px;scroll-snap-align:center;gap:0;padding:3px 0 7px;font-size:12px}
+ #grid[data-kind] img{height:74px}
+ #grid[data-kind=小物] button{flex-basis:156px}
+ #grid button[aria-pressed=true]:before{font-size:15px}
+ footer{margin:8px 0 0;gap:6px}
+ #choice{font-size:14px}
+ dialog{padding:12px}
+}
+@media(max-width:370px){button,a{font-size:13px}nav button,footer button,a,#close{padding:8px 10px}}
+</style>
+<main>
+  <aside><button id="phone" aria-label="饭团点名，换一个结尾"><!--CHAT--></button></aside>
+  <article>
+    <header><div><h1>Panda Bento</h1><h2><b>饭团点名</b> ♥ 糯米和芝麻的午餐盒</h2></div><img alt="" src="svg/小物/avatar-1.svg"></header>
+    <nav aria-label="素材类别"></nav>
+    <div id="grid"></div>
+    <footer><span id="choice" aria-live="polite"></span><button id="zoom">放大</button><a>SVG</a><a>PNG</a></footer>
+  </article>
+</main>
+<dialog aria-labelledby="title">
+  <img alt="" id="full">
+  <div class="actions"><span id="title"></span><a>SVG</a><a>PNG</a><button id="close">收起</button></div>
+</dialog>
+<script>
+const catalog=/*CATALOG*/
+const $=q=>document.querySelector(q)
+const tabs=['表情','按键','小物','整图']
+const pieces=kind=>catalog.filter(it=>(it.file.includes('/')?it.file.split('/')[0]:'整图')===kind)
+const grid=$('#grid'),dialog=$('dialog')
+let active,pose=0
+function choose(i){
+  active=pieces(grid.dataset.kind)[i]
+  const {title,file}=active
+  if(grid.dataset.kind==='表情'){
+    pose=i
+    for(const g of document.querySelectorAll('[data-scene]'))
+      g.setAttribute('display',file==='表情/'+g.dataset.scene?'inline':'none')
+  }
+  for(const btn of grid.children)btn.setAttribute('aria-pressed',btn===grid.children[i])
+  $('#choice').textContent=$('#title').textContent=title
+  for(const a of document.querySelectorAll('a')){
+    const ext=a.textContent.toLowerCase()
+    a.href=ext+'/'+file+'.'+ext
+    a.download='饭团点名-'+title+'.'+ext
+  }
+}
+function show(kind,index=0){
+  for(const btn of $('nav').children)btn.setAttribute('aria-pressed',btn.textContent===kind)
+  grid.dataset.kind=kind
+  grid.replaceChildren(...pieces(kind).map(({file,title},i)=>{
+    const b=document.createElement('button')
+    const img=new Image()
+    img.alt=''
+    img.src='svg/'+file+'.svg'
+    b.append(img,title)
+    b.onclick=()=>choose(i)
+    return b
+  }))
+  choose(index)
+  const pick=grid.children[index]
+  grid.scrollLeft=pick.offsetLeft-grid.offsetLeft-(grid.clientWidth-pick.offsetWidth)/2
+}
+for(const kind of tabs){
+  const b=document.createElement('button')
+  b.textContent=kind
+  b.onclick=()=>show(kind,kind==='表情'?pose:0)
+  $('nav').append(b)
+}
+$('#phone').onclick=()=>show('表情',(pose+1)%pieces('表情').length)
+$('#zoom').onclick=()=>{
+  $('#full').src='svg/'+active.file+'.svg'
+  $('#full').alt=active.title
+  dialog.showModal()
+}
+$('#close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+show('表情')
+</script>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="264" viewBox="0 0 44 44">
+<defs><filter id="cp-cast" x="-40%" y="-45%" width="185%" height="200%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="2.15" dy=".7" stdDeviation="1.3" flood-color="#454545" flood-opacity=".34"/>
+    <feDropShadow dx="2.65" dy="3" stdDeviation="4.4" flood-color="#454545" flood-opacity=".17"/>
+  </filter>
+<filter id="cp-pillow" x="-40%" y="-50%" width="190%" height="205%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4.6" result="wide"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.45" result="small"/>
+    <feOffset in="wide" dx="-3.65" dy="-6"/>
+    <feComposite in="SourceAlpha" operator="out" result="shadeMask"/>
+    <feFlood flood-color="#454545" flood-opacity=".21"/>
+    <feComposite in2="shadeMask" operator="in" result="shade"/>
+    <feOffset in="small" dx="-1.45" dy="-.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="edgeMask"/>
+    <feFlood flood-color="#454545" flood-opacity=".21"/>
+    <feComposite in2="edgeMask" operator="in" result="edge"/>
+    <feOffset in="wide" dx="3" dy="4.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="lightMask"/>
+    <feFlood flood-color="#fff" flood-opacity=".78"/>
+    <feComposite in2="lightMask" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="edge"/><feMergeNode in="light"/></feMerge>
+  </filter>
+<linearGradient id="cp-vanilla" x2="0.2" y2="1"><stop stop-color="#ffffff"/><stop offset="0.58" stop-color="#fefefe"/><stop offset="1" stop-color="#eeeeee"/></linearGradient></defs>
+<g transform="translate(2.3 3.2) rotate(0) scale(1)"><g filter="url(#cp-cast)"><g filter="url(#cp-pillow)"><path d="M15.5 0H22.1C31.865000000000002 0 37.6 5.735 37.6 15.5V20.299999999999997C37.6 30.064999999999998 31.865000000000002 35.8 22.1 35.8H15.5C5.735 35.8 0 30.064999999999998 0 20.299999999999997V15.5C0 5.735 5.735 0 15.5 0Z" fill="url(#cp-vanilla)" opacity="1"/></g></g><path d="M10 6Q12 5 14 9L16 13Q17 14 15 15L13 17Q16 22 21 23L23 20Q24 18 27 20L31 23Q33 25 30 28Q28 33 20 30C9 26 1 12 10 6" fill="#0b0b0b" opacity="1"/><path d="M21 7Q30 7 30 16M21 11Q26 11 26 16" stroke="#6b6b6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="1"/></g>
+</svg>
