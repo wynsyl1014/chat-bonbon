@@ -8,12 +8,10 @@
 小熊和小猫挤在月牙里，草莓兔把奶油藏在耳朵上，松鼠把最后一颗栗子留在手心里。
 
 <p align="center">
-  <a href="skills/cotton-prints/examples/moon-laundry/"><img width="32%" src="skills/cotton-prints/examples/moon-laundry/PNG/看稿/云朵邮局.png" alt="晾月亮，睡帽熊和蝴蝶结猫坐在月牙吊床上"></a>
-  <a href="skills/cotton-prints/examples/berry-whisk/"><img width="32%" src="skills/cotton-prints/examples/berry-whisk/PNG/整图/聊天.png" alt="奶油耳朵，草莓兔和小莓果在柔粉色的甜点店里聊天"></a>
-  <a href="skills/cotton-prints/examples/maple-pages/"><img width="32%" src="skills/cotton-prints/examples/maple-pages/PNG/整图/聊天.png" alt="枫糖书店，栗子松鼠捧着纸袋坐在枫树下"></a>
+  <a href="skills/cotton-prints/examples/cotton-prints.png"><img src="skills/cotton-prints/examples/cotton-prints.png" width="100%" alt="Cotton Prints · 棉花布印，睡帽熊和蝴蝶结猫的晾月亮、草莓兔的奶油耳朵、栗子松鼠的枫糖书店"></a>
 </p>
 
-**[整盒下载 · 一支画笔和三套主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/cotton-prints.zip)**　｜　[只拿 Skill 和五只小动物](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/cotton-prints-skill.zip)　｜　[看三套合照](skills/cotton-prints/examples/cotton-prints.png)
+**[整盒下载 · 一支画笔和三套主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/cotton-prints.zip)**　｜　[只拿 Skill 和五只小动物](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/cotton-prints-skill.zip)
 
 | 挑一套 | 打开看看 | 单独下载 |
 | --- | --- | --- |
