@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 44 44">
+<defs><pattern id="cp-fleck" width="3.3" height="3.3" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+    <path d="M.3 0V3.3M0 .49H3.3" stroke="#180d08" opacity=".36" stroke-width=".47"/>
+    <path d="M2.1 0V3.3M0 2H3.3" stroke="#fff7ed" opacity=".41" stroke-width=".42"/>
+    <circle cx=".45" cy=".55" r=".61" fill="#0f0000" opacity=".4"/>
+  </pattern>
+<pattern id="cp-lint" width="96" height="96" patternUnits="userSpaceOnUse">
+    <rect width="96" height="96" filter="url(#cp-grain)"/>
+  </pattern>
+<filter id="cp-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0.18  0 0 0 0 0.11  0 0 0 0 0.09  .7 .7 .7 0 -.86"/>
+  </filter></defs>
+<defs><pattern id="honey-check" width="10" height="10" viewBox="0 0 14 14"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+    <rect width="14" height="14" fill="#bc7a49"/>
+    <path d="M0 0H7V14H0ZM0 0H14V7H0Z" fill="#f0c88b" opacity=".74" fill-rule="evenodd"/>
+    <path d="M0 0H7V7H0Z" fill="#fffaf3" opacity=".98"/>
+  </pattern></defs><defs></defs><g transform="translate(0 0) rotate(0) scale(1)"><g transform="translate(22 23) rotate(0) scale(1)"><g transform="translate(4 -3.86) rotate(9) scale(0.38)"><path d="M-28-7C-43-17-34-39-18-23Q-2-29 15-23Q26-36 33-30Q41-22 30-8C41 2 35 20 18 23Q4 28-17 24C-32 22-43 7-28-7Z" fill="#d99764" opacity="1"/><path d="M-28-13Q-37-23-28-25L-22-21ZM22-21Q32-32 31-17L27-14Z" fill="#a16a4b" opacity="1"/><path d="M-31-1Q-28 5-18 4Q-9 3 0 10Q10 2 22 4Q30 4 33-1C39 17 20 25 1 25Q-39 25-31-1Z" fill="#f9daae" opacity="1"/><path d="M-8-24Q-4-13-9-8Q-14-16-14-23ZM-2-25L4-25Q6-16 1-9Q-2-11-2-25ZM9-24L14-23Q16-16 10-11Z" fill="#b5774f" opacity="1"/><path d="M-28-7C-43-17-34-39-18-23Q-2-29 15-23Q26-36 33-30Q41-22 30-8C41 2 35 20 18 23Q4 28-17 24C-32 22-43 7-28-7Z" fill="url(#cp-fleck)" opacity="0.25"/><path d="M-28-7C-43-17-34-39-18-23Q-2-29 15-23Q26-36 33-30Q41-22 30-8C41 2 35 20 18 23Q4 28-17 24C-32 22-43 7-28-7Z" fill="url(#cp-lint)" opacity="0.4"/><path d="M-10 1Q-6-2-5 3C-4 10-12 9-10 1M5 3C5-2 11-1 10 4 10 9 5 9 5 3" fill="#32201f" opacity="1"/><ellipse cx="-21" cy="10" rx="4.55" ry="2.83" fill="#eea384" transform="rotate(-6 -21 10)"/><ellipse cx="21" cy="10" rx="4.55" ry="2.83" fill="#eea384" transform="rotate(7 21 10)"/><path d="M-4 8Q0 6 4 8Q4 11 1 12L4 15L0 14L-4 15L-1 12Q-4 11-4 8Z" fill="#513229" opacity="1"/><g transform="translate(-16 -22) rotate(-12) scale(1)"><path d="M-19 1Q-21-11-6-14L-8-18-4-18-2-15Q17-16 19-4Q8 3-19 1Z" fill="url(#honey-check)" opacity="1"/><path d="M-16 0Q3 1 17-6L18-2Q-4 7-16 3Z" fill="#90614c" opacity="1"/></g></g><path d="M-15-9Q-23-5-10 9Q2 22 13 15L15 10 6 4 2 8Q-6 5-8-3L-4-6-9-13Z" fill="#c27a43" opacity="1"/><g transform="translate(16 -12) rotate(-12) scale(0.42)"><path d="M0 9C-6 5-13-1-9-6Q-5-11 0-5C8-14 16-3 0 9Z" fill="#eac08a" opacity="1"/></g></g></g>
+</svg>

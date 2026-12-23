@@ -2,7 +2,7 @@
 
 先剪出耳朵和脸颊，再印上细细的经纬。草莓兔把奶油藏在耳朵上，泡泡象用鼻尖托住一颗泡泡，芽芽蛙把浇水壶当成了家。
 
-**[下载整盒](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.0/cotton-prints.zip)**　｜　[只拿 Skill、画笔和五只小动物](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.0/cotton-prints-skill.zip)　｜　[只拿兔兔主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.0/berry-whisk.zip)
+**[整盒下载，含三套主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/cotton-prints.zip)**　｜　[只拿 Skill、画笔和五只小动物](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/cotton-prints-skill.zip)
 
 ## 五只新朋友
 
@@ -16,11 +16,17 @@
 
 想看看一只小松鼠是怎么捧住书的？翻到[五只的原画](references/five/friends.mjs)，找到 `const squirrel=`。先放尾巴，再画身体和脑袋，最后把两只爪子搭在书页上。喜欢小熊和小猫，可以看[分步图](references/friends.png)和[原稿](references/friends.mjs)。
 
-## 奶油耳朵
+## 三套聊天主题
 
-草莓兔说一口奶油都没偷吃。点进[兔兔的甜点店](examples/berry-whisk/)，看看另一只耳朵上的奶油留给了谁。
+[![棉花布印的三套聊天，晾月亮、奶油耳朵与枫糖书店](examples/cotton-prints.png)](examples/cotton-prints.png)
 
-整盒解压后，打开 `examples/berry-whisk/index.html` 试聊。点右上角就能开关按键音、翻素材册、保存单件。要直接拿图，可以从[聊天样张](examples/berry-whisk/PNG/整图/聊天.png)、[四样茶点](examples/berry-whisk/PNG/茶点/)或者[整页素材册](examples/berry-whisk/PNG/整图/素材册.png)开始。
+| 主题 | 找一找 | 单独下载 |
+| --- | --- | --- |
+| [晾月亮](examples/moon-laundry/) | 睡帽熊和蝴蝶结猫换到「被窝电台」时，名牌两侧也换了小东西。 | [熊和猫 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/moon-laundry.zip) |
+| [奶油耳朵](examples/berry-whisk/) | 草莓兔说一口奶油都没偷吃。另一只耳朵上的奶油留给了谁？ | [兔兔 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/berry-whisk.zip) |
+| [枫糖书店](examples/maple-pages/) | 九颗栗子装进纸袋，第十颗藏在松鼠手心里。 | [松鼠 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/maple-pages.zip) |
+
+整盒解压后，在 `examples` 里挑一套，用浏览器打开对应的 `index.html` 试聊。点名牌改备注，点左上角看壁纸，点右上角翻素材册。每套的 `SVG` 和 `PNG` 目录一一对应，三套共 138 对。
 
 ## 画下一只
 

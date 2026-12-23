@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 44 44">
+<defs><filter id="cast" x="-40%" y="-45%" width="185%" height="200%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="2.15" dy=".7" stdDeviation="1.3" flood-color="#241d26" flood-opacity=".64"/>
+    <feDropShadow dx="2.65" dy="3" stdDeviation="4.4" flood-color="#63565d" flood-opacity=".25"/>
+  </filter>
+<filter id="pillow" x="-40%" y="-50%" width="190%" height="205%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4.6" result="wide"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.45" result="small"/>
+    <feOffset in="wide" dx="-3.65" dy="-6"/>
+    <feComposite in="SourceAlpha" operator="out" result="shadeMask"/>
+    <feFlood flood-color="#5f5661" flood-opacity=".32"/>
+    <feComposite in2="shadeMask" operator="in" result="shade"/>
+    <feOffset in="small" dx="-1.45" dy="-.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="edgeMask"/>
+    <feFlood flood-color="#2f292b" flood-opacity=".51"/>
+    <feComposite in2="edgeMask" operator="in" result="edge"/>
+    <feOffset in="wide" dx="3" dy="4.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="lightMask"/>
+    <feFlood flood-color="#fff" flood-opacity=".64"/>
+    <feComposite in2="lightMask" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="edge"/><feMergeNode in="light"/></feMerge>
+  </filter>
+<linearGradient id="vanilla" x2=".2" y2="1">
+    <stop stop-color="#fffefd"/><stop offset=".58" stop-color="#fffdf9"/><stop offset="1" stop-color="#f5efe9"/>
+  </linearGradient>
+<g id="bear">
+    <use href="#bearCut" fill="#715a4b"/>
+    <path d="M-32-13Q-37-20-29-22L-25-20ZM24-20Q31-26 34-18L31-12Z" fill="#4d382b"/>
+    <path d="M-32-8Q-25-21-16-22Q-7-25 10-24Q23-23 31-7L33 2Q31 15 18 19Q2 24-14 20Q-32 14-32-8" fill="#786154"/>
+    <use href="#bearCut" fill="url(#fleck)" opacity=".25"/>
+    <use href="#bearCut" fill="url(#lint)" opacity=".4"/>
+    <use href="#snout"/>
+  </g>
+<path id="bearCut" d="M-33-6C-43-12-43-20-35-26Q-24-34-17-23C-8-26 6-27 16-23 22-32 31-31 38-24 46-16 39-9 33-5 36 16 21 23 0 23-23 23-36 13-33-6Z"/>
+<pattern id="fleck" width="3.3" height="3.3" patternUnits="userSpaceOnUse">
+    <path d="M.3 0V3.3M0 .49H3.3" stroke="#180d08" opacity=".36" stroke-width=".47"/>
+    <path d="M2.1 0V3.3M0 2H3.3" stroke="#fff7ed" opacity=".41" stroke-width=".42"/>
+    <circle cx=".45" cy=".55" r=".61" fill="#0f0000" opacity=".4"/>
+  </pattern>
+<pattern id="lint" width="96" height="96" patternUnits="userSpaceOnUse">
+    <rect width="96" height="96" filter="url(#grain)"/>
+  </pattern>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .18  0 0 0 0 .11  0 0 0 0 .09  .7 .7 .7 0 -.86"/>
+  </filter>
+<path id="snout" d="M-3 8Q-.2 6.7 3 8L1 11 3 13 2 13.8 0 12-2 14-3 13-1 11Z" fill="#181415"/>
+<g id="eyes" fill="#171314">
+    <path d="M-10 1Q-6-2-5 3C-4 10-12 9-10 1M5 3C5-2 11-1 10 4 10 9 5 9 5 3"/>
+  </g>
+<g id="phones">
+    <path fill="#617588" d="M-36 6C-40-54 39-54 36 6L31 5C33-45-32-46-31 6Z"/>
+    <rect x="-41" y="-7" width="15.5" height="25" rx="7" fill="#a6c2d7"/>
+    <rect x="25.5" y="-7" width="15.5" height="25" rx="7" fill="#a6c2d7"/>
+    <path d="M-41 1Q-47 6-41 11M41 1Q47 6 41 11" fill="#6b859b"/>
+    <use href="#kiss" x="-33" y="6" transform="translate(-15 3) scale(.54)" fill="#fff"/>
+    <use href="#kiss" x="33" y="6" transform="translate(15 3) scale(.54)" fill="#fff"/>
+  </g>
+<path id="kiss" d="M0 7C-4 4-11-2-7-6Q-4-9 .1-5 5-10 8-5C10-1 4 4 0 7Z"/>
+<path id="beanStar" d="M-5-10Q0-23 6-9C9-6 15-9 17-4 19 1 11 2 11 6 11 10 14 18 5 14Q0 10-4 13C-12 18-13 13-11 6-11 2-20 0-17-5-15-9-7-5-5-10Z"/>
+<style>
+    #cast feDropShadow:first-child {flood-color:#504943;flood-opacity:.34}
+    #cast feDropShadow:last-child {flood-color:#888679;flood-opacity:.17}
+    #pillow feFlood {flood-opacity:.21}
+    #pillow feFlood:last-of-type {flood-opacity:.78}
+  </style></defs>
+<g transform="translate(3 4)"><clipPath id="key-call0"><path d="M15.5 0H22.1C31.865000000000002 0 37.6 5.735 37.6 15.5V20.299999999999997C37.6 30.064999999999998 31.865000000000002 35.8 22.1 35.8H15.5C5.735 35.8 0 30.064999999999998 0 20.299999999999997V15.5C0 5.735 5.735 0 15.5 0Z"/></clipPath>
+  <g filter="url(#cast)"><g filter="url(#pillow)"><g clip-path="url(#key-call0)">
+    <rect x="0" y="0" width="37.6" height="35.8" fill="url(#vanilla)" opacity="1"/>
+  </g></g></g></g><g transform="translate(21.7 22) rotate(0) scale(0.35)"><g transform="translate(0 -2) rotate(0) scale(0.94)"><use href="#bear" transform="translate(0 0) rotate(0) scale(1)" /><use href="#eyes" transform="translate(0 0) rotate(0) scale(1)" /></g><use href="#phones" transform="translate(0 -2) rotate(0) scale(1)" /><use href="#beanStar" transform="translate(0 27) rotate(-14) scale(0.72)" fill="#8ca7bf"/><rect x="31" y="-28" width="4" height="9" rx="2" fill="#8ca7bf"/><rect x="37" y="-32" width="4" height="12" rx="2" fill="#8ca7bf"/><rect x="43" y="-36" width="4" height="15" rx="2" fill="#8ca7bf"/></g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="576" viewBox="0 0 144 144">
+<defs><g id="bear">
+    <use href="#bearCut" fill="#715a4b"/>
+    <path d="M-32-13Q-37-20-29-22L-25-20ZM24-20Q31-26 34-18L31-12Z" fill="#4d382b"/>
+    <path d="M-32-8Q-25-21-16-22Q-7-25 10-24Q23-23 31-7L33 2Q31 15 18 19Q2 24-14 20Q-32 14-32-8" fill="#786154"/>
+    <use href="#bearCut" fill="url(#fleck)" opacity=".25"/>
+    <use href="#bearCut" fill="url(#lint)" opacity=".4"/>
+    <use href="#snout"/>
+  </g>
+<path id="bearCut" d="M-33-6C-43-12-43-20-35-26Q-24-34-17-23C-8-26 6-27 16-23 22-32 31-31 38-24 46-16 39-9 33-5 36 16 21 23 0 23-23 23-36 13-33-6Z"/>
+<pattern id="fleck" width="3.3" height="3.3" patternUnits="userSpaceOnUse">
+    <path d="M.3 0V3.3M0 .49H3.3" stroke="#180d08" opacity=".36" stroke-width=".47"/>
+    <path d="M2.1 0V3.3M0 2H3.3" stroke="#fff7ed" opacity=".41" stroke-width=".42"/>
+    <circle cx=".45" cy=".55" r=".61" fill="#0f0000" opacity=".4"/>
+  </pattern>
+<pattern id="lint" width="96" height="96" patternUnits="userSpaceOnUse">
+    <rect width="96" height="96" filter="url(#grain)"/>
+  </pattern>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .18  0 0 0 0 .11  0 0 0 0 .09  .7 .7 .7 0 -.86"/>
+  </filter>
+<path id="snout" d="M-3 8Q-.2 6.7 3 8L1 11 3 13 2 13.8 0 12-2 14-3 13-1 11Z" fill="#181415"/>
+<path id="joy" d="M-13 5Q-8-6-3 5Q-8 0-13 5M3 5Q8-6 13 5Q8 0 3 5" fill="#261a16"/>
+<g id="nightcap">
+    <path id="hatShape" d="M-34-36Q-6-52 20-24L-22-10-23-26Z" fill="#a5b1d2"/>
+    <use href="#hatShape" fill="url(#gauze)"/>
+    <path d="M-26-15Q-1-29 21-27L24-21Q2-21-24-8Z" fill="#e3e4ee"/>
+    <path d="M-26-15Q-1-29 21-27L24-21Q2-21-24-8Z" fill="url(#tartan)" opacity=".34"/>
+    <use href="#star" transform="translate(-34 -36) rotate(-12) scale(.75)" fill="#47372f"/>
+    <use href="#star" transform="translate(-16 -31) rotate(24) scale(.42)" fill="#fff"/>
+    <use href="#star" transform="translate(0 -33) rotate(-16) scale(.28)" fill="#524845"/>
+    <use href="#star" transform="translate(-9 -26) rotate(2) scale(.2)" fill="#3a3331"/>
+  </g>
+<pattern id="gauze" width="1.66" height="1.86" patternUnits="userSpaceOnUse">
+    <path stroke="#241a26" opacity=".2" stroke-width=".42" d="M.47 0V1.86M0 .52H1.66"/>
+    <path stroke="#fff" opacity=".31" stroke-width=".39" d="M1.29 0V1.86M0 1.44H1.66"/>
+  </pattern>
+<pattern id="tartan" width="28" height="28" patternTransform="scale(.58)" patternUnits="userSpaceOnUse">
+    <rect width="28" height="28" fill="#f9f6ef"/>
+    <use href="#coffeeYarn"/><use href="#coffeeYarn" transform="rotate(90 14 14)"/>
+  </pattern>
+<g id="coffeeYarn">
+    <path stroke="#4a392f" stroke-width="9" opacity=".72" d="M7 0V28M24 0V28"/>
+    <path stroke="#372920" opacity=".84" stroke-width=".76" d="M1 0V28M5 0V28M11 0V28M14 0V28M18 0V28M22 0V28"/>
+    <path stroke="#fffcf9" stroke-width="1.5" d="M4 0V28M10 0V28M16 0V28M25 0V28"/>
+    <path stroke="#fff" opacity=".9" stroke-width=".6" d="M7 0V28M12 0V28M20 0V28M22 0V28"/>
+  </g>
+<path id="star" d="M1-10 3.4-3 10-1.9 4.5 2.4 5 9.4-.5 5.4-7 8.1-5 1.4-10-3.8-3-4Z"/>
+<g id="pillowToy">
+    <path d="M-40-23Q-45-35-29-27Q-1-33 28-27Q47-36 40-20Q46-2 39 17Q46 32 30 26Q-6 33-30 26Q-47 33-39 17Q-45-5-40-23" fill="url(#milkCheck)"/>
+    <ellipse rx="17.4" ry="13.5" fill="#fffcf2"/>
+    <use href="#crescent" transform="rotate(-24) scale(.95)" fill="#8da5b7"/>
+  </g>
+<pattern id="milkCheck" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+    <rect width="14" height="14" fill="#a6bbcf"/>
+    <path d="M0 0H7V14H0ZM0 0H14V7H0Z" fill="#eef6f9" opacity=".74" fill-rule="evenodd"/>
+    <path d="M0 0H7V7H0Z" fill="#fffdf8" opacity=".98"/>
+  </pattern>
+<path id="crescent" d="M8-10C-3-11-7 4 7 6-5 15-15-4-2-10Q3-12 8-10"/>
+<g id="mitt">
+    <path d="M-9 1C-9-9 7-11 9-1 12 10-10 11-9 1"/>
+  </g>
+<path id="glint" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10"/></defs>
+<g transform="translate(72 72)"><g transform="translate(-10 -12) rotate(-8) scale(1)"><use href="#bear" transform="translate(0 0) rotate(0) scale(1)" /><use href="#joy" transform="translate(0 0) rotate(0) scale(1)" /><use href="#nightcap" transform="translate(0 0) rotate(0) scale(1)" /></g><use href="#pillowToy" transform="translate(12 28) rotate(-13) scale(1.02)" /><use href="#mitt" transform="translate(-13 31) rotate(0) scale(1.34)" fill="#5a4134"/><use href="#mitt" transform="translate(36 13) rotate(0) scale(1.13)" fill="#5a4134"/><use href="#glint" transform="translate(37 -34) rotate(8) scale(0.94)" fill="#735847"/><use href="#glint" transform="translate(48 -43) rotate(8) scale(0.55)" fill="#8ca7bf"/></g>
+</svg>

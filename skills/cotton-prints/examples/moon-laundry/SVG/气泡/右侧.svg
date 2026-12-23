@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="171" viewBox="0 0 100 57">
+<defs><filter id="cottonLift" x="-25%" y="-40%" width="150%" height="200%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3.8" result="soft"/>
+    <feOffset in="soft" dx="-2.2" dy="-3.4"/>
+    <feComposite in="SourceAlpha" operator="out" result="lower"/>
+    <feFlood flood-color="#635763" flood-opacity=".15"/>
+    <feComposite in2="lower" operator="in" result="shade"/>
+    <feOffset in="soft" dx="1.5" dy="3.2"/>
+    <feComposite in="SourceAlpha" operator="out" result="upper"/>
+    <feFlood flood-color="#fff" flood-opacity=".52"/>
+    <feComposite in2="upper" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>
+    <feDropShadow dx=".5" dy="1.35" stdDeviation="1.3" flood-color="#716058" flood-opacity=".19"/>
+  </filter>
+<linearGradient id="iceMilk" x2=".74" y2=".92">
+    <stop stop-color="#fefeff"/><stop offset=".34" stop-color="#f5f9fb"/><stop offset="1" stop-color="#dcebf3"/>
+  </linearGradient>
+<radialGradient id="milkMist">
+    <stop stop-color="#cadde9" stop-opacity=".99"/>
+    <stop offset="1" stop-color="#e3eff4" stop-opacity="0"/>
+  </radialGradient>
+<g id="button">
+    <circle r="8.1"/><circle r="5.8" fill="#fffefa" opacity=".29"/>
+    <ellipse rx="1.35" ry="1.85" cx="-2.25" fill="#745c4a"/>
+    <ellipse rx="1.35" ry="1.85" cx="2.25" fill="#745c4a"/>
+  </g>
+<path id="kiss" d="M0 7C-4 4-11-2-7-6Q-4-9 .1-5 5-10 8-5C10-1 4 4 0 7Z"/></defs>
+<g transform="translate(5 13)"><g filter="url(#cottonLift)"><rect x="0" y="0" width="86" height="35" rx="16.5" fill="url(#iceMilk)"/></g><clipPath id="plate1"><rect width="86" height="35" rx="16.5"/></clipPath>
+      <g clip-path="url(#plate1)"><ellipse cx="86" cy="1" rx="46" ry="45" fill="url(#milkMist)" opacity="0.42"/></g><use href="#button" transform="translate(4 30) rotate(-24) scale(0.67)" fill="#ddcbba"/><use href="#kiss" transform="translate(81 3) rotate(22) scale(0.48)" fill="#8c7d73"/></g>
+</svg>

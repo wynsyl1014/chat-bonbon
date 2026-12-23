@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="664" height="224" viewBox="0 0 166 56">
+<defs></defs>
+<defs><filter id="icing-cottonLift" x="-25%" y="-40%" width="150%" height="200%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3.8" result="soft"/>
+    <feOffset in="soft" dx="-2.2" dy="-3.4"/>
+    <feComposite in="SourceAlpha" operator="out" result="lower"/>
+    <feFlood flood-color="#855035" flood-opacity=".15"/>
+    <feComposite in2="lower" operator="in" result="shade"/>
+    <feOffset in="soft" dx="1.5" dy="3.2"/>
+    <feComposite in="SourceAlpha" operator="out" result="upper"/>
+    <feFlood flood-color="#fff" flood-opacity=".52"/>
+    <feComposite in2="upper" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>
+    <feDropShadow dx=".5" dy="1.35" stdDeviation="1.3" flood-color="#855035" flood-opacity=".19"/>
+  </filter>
+<linearGradient id="icing-mist" x2="0.74" y2="0.92"><stop stop-color="#fffef9"/><stop offset="0.34" stop-color="#fff2df"/><stop offset="1" stop-color="#f9dbaf"/></linearGradient></defs><g transform="translate(10 9) rotate(0) scale(1)"><g filter="url(#icing-cottonLift)"><rect width="146" height="35" rx="16.5" fill="url(#icing-mist)"/></g><g transform="translate(146 0)"><g transform="translate(-1 2) rotate(23) scale(0.39)"><path d="M-1 9L-11 12-10 8-19 2-15 0-17-7-9-5-7-8-5-2-6-14-2-12 1-21 5-11 9-14 6-2 11-8 12-5 19-7 17 0 21 2 12 8 13 12 2 9 3 18 0 18Z" fill="#ca7750" opacity="1"/></g></g><g transform="translate(0 35)"><g transform="translate(3 -3) rotate(-19) scale(0.32)"><path d="M0 9C-6 5-13-1-9-6Q-5-11 0-5C8-14 16-3 0 9Z" fill="#d8975d" opacity="1"/></g></g><g transform="translate(146 35)"></g></g>
+</svg>

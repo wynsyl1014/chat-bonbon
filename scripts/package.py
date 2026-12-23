@@ -37,12 +37,19 @@ def pack(name):
                 data = (skill / f).read_bytes()
                 if name == "milky-doodles" and f.endswith(".mjs"):
                     data = data.replace(b"../../../assets/pen.mjs", b"./pen.mjs")
-                if name == "cotton-prints" and f.endswith(".mjs"):
-                    data = data.replace(b"../../../assets/", b"./assets/").replace(
-                        b"../../../references/", b"./references/")
+                if name == "cotton-prints" and f.endswith((".mjs", ".md")):
+                    data = data.replace(b"../source/", b"./source/")
                 bundle.writestr(f.removeprefix("examples/"), data)
-            if name == "cotton-prints":
+            if name == "cotton-prints" and example in ("berry-whisk", "maple-pages"):
+                # 单套解压后也能用自己的画笔、角色原画和模板重新生成。
                 folder = example + "/source/"
+                for f in files:
+                    if f.startswith("examples/source/"):
+                        data = (skill / f).read_bytes()
+                        if f.endswith(".mjs"):
+                            data = data.replace(b"../../assets/", b"./assets/").replace(
+                                b"../../references/", b"./references/")
+                        bundle.writestr(folder + f.removeprefix("examples/source/"), data)
                 for f in ("assets/cotton.mjs", "references/five/friends.mjs"):
                     bundle.write(skill / f, folder + f)
             if name == "milky-doodles":

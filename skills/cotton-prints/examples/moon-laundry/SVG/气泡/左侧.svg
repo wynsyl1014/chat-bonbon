@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="156" viewBox="0 0 100 52">
+<defs><filter id="cottonLift" x="-25%" y="-40%" width="150%" height="200%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3.8" result="soft"/>
+    <feOffset in="soft" dx="-2.2" dy="-3.4"/>
+    <feComposite in="SourceAlpha" operator="out" result="lower"/>
+    <feFlood flood-color="#635763" flood-opacity=".15"/>
+    <feComposite in2="lower" operator="in" result="shade"/>
+    <feOffset in="soft" dx="1.5" dy="3.2"/>
+    <feComposite in="SourceAlpha" operator="out" result="upper"/>
+    <feFlood flood-color="#fff" flood-opacity=".52"/>
+    <feComposite in2="upper" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>
+    <feDropShadow dx=".5" dy="1.35" stdDeviation="1.3" flood-color="#716058" flood-opacity=".19"/>
+  </filter>
+<linearGradient id="vanilla" x2=".2" y2="1">
+    <stop stop-color="#fffefd"/><stop offset=".58" stop-color="#fffdf9"/><stop offset="1" stop-color="#f5efe9"/>
+  </linearGradient>
+<radialGradient id="ink">
+    <stop stop-color="#675246" stop-opacity=".91"/><stop offset=".34" stop-color="#745e4e" stop-opacity=".77"/>
+    <stop offset=".65" stop-color="#ab9686" stop-opacity=".46"/><stop offset="1" stop-color="#b9a491" stop-opacity="0"/>
+  </radialGradient>
+<path id="crescent" d="M8-10C-3-11-7 4 7 6-5 15-15-4-2-10Q3-12 8-10"/>
+<path id="glint" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10"/>
+<g id="button">
+    <circle r="8.1"/><circle r="5.8" fill="#fffefa" opacity=".29"/>
+    <ellipse rx="1.35" ry="1.85" cx="-2.25" fill="#745c4a"/>
+    <ellipse rx="1.35" ry="1.85" cx="2.25" fill="#745c4a"/>
+  </g></defs>
+<g transform="translate(5 6)"><g filter="url(#cottonLift)"><rect x="0" y="0" width="86" height="37" rx="16.5" fill="url(#vanilla)"/></g><clipPath id="plate0"><rect width="86" height="37" rx="16.5"/></clipPath>
+      <g clip-path="url(#plate0)"><ellipse cx="81" cy="37" rx="43" ry="47" fill="url(#ink)" opacity="0.068"/></g><use href="#crescent" transform="translate(82 33) rotate(-14) scale(0.7)" fill="#ac9684"/><use href="#glint" transform="translate(88 27) rotate(8) scale(0.33)" fill="#a5b6c3"/><use href="#button" transform="translate(4 3) rotate(29) scale(0.57)" fill="#bfd3e0"/></g>
+</svg>

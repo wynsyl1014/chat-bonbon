@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 44 44">
+<defs><g id="cat">
+    <use href="#catCut" fill="#b5a091"/>
+    <path d="M-25-13-24-24-18-17M18-17 26-25 26-13" fill="#836b58"/>
+    <use href="#catCut" fill="url(#gauze)" opacity=".5"/>
+    <use href="#catCut" fill="url(#lint)" opacity=".4"/>
+    <path d="M-21 6-38 4M-22 10-36 12M21 6 38 4M22 10 37 12" fill="none" stroke="#513e35" stroke-width="1.45"/>
+    <path d="M-2.6 8H2.6L.4 11Z" fill="#211b19"/>
+    <g transform="translate(19 -16) rotate(19)">
+      <path d="M-15-8Q-7-7 0-2L14-8 15 7 1 3-14 9Z" fill="#473429"/>
+      <path d="M-15-8Q-7-7 0-2L14-8 15 7 1 3-14 9Z" fill="url(#tartan)" opacity=".65"/>
+      <path d="M-4-4H4V4H-4Z" fill="#514034"/>
+    </g>
+  </g>
+<path id="catCut" d="M-30-8-28-31Q-27-34-23-31L-12-20Q-.2-24 12-20L26-32Q29-33 30-28L31-8C40 10 24 24 0 23-22 24-40 13-30-8"/>
+<pattern id="gauze" width="1.66" height="1.86" patternUnits="userSpaceOnUse">
+    <path stroke="#241a26" opacity=".2" stroke-width=".42" d="M.47 0V1.86M0 .52H1.66"/>
+    <path stroke="#fff" opacity=".31" stroke-width=".39" d="M1.29 0V1.86M0 1.44H1.66"/>
+  </pattern>
+<pattern id="lint" width="96" height="96" patternUnits="userSpaceOnUse">
+    <rect width="96" height="96" filter="url(#grain)"/>
+  </pattern>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .18  0 0 0 0 .11  0 0 0 0 .09  .7 .7 .7 0 -.86"/>
+  </filter>
+<pattern id="tartan" width="28" height="28" patternTransform="scale(.58)" patternUnits="userSpaceOnUse">
+    <rect width="28" height="28" fill="#f9f6ef"/>
+    <use href="#coffeeYarn"/><use href="#coffeeYarn" transform="rotate(90 14 14)"/>
+  </pattern>
+<g id="coffeeYarn">
+    <path stroke="#4a392f" stroke-width="9" opacity=".72" d="M7 0V28M24 0V28"/>
+    <path stroke="#372920" opacity=".84" stroke-width=".76" d="M1 0V28M5 0V28M11 0V28M14 0V28M18 0V28M22 0V28"/>
+    <path stroke="#fffcf9" stroke-width="1.5" d="M4 0V28M10 0V28M16 0V28M25 0V28"/>
+    <path stroke="#fff" opacity=".9" stroke-width=".6" d="M7 0V28M12 0V28M20 0V28M22 0V28"/>
+  </g>
+<path id="joy" d="M-13 5Q-8-6-3 5Q-8 0-13 5M3 5Q8-6 13 5Q8 0 3 5" fill="#261a16"/>
+<g id="framePhoto">
+    <rect x="-35" y="-22" width="70" height="51" rx="11" fill="#a9bfd2"/>
+    <rect x="-25" y="-27" width="17" height="8" rx="3" fill="#776157"/>
+    <path d="M-35-6H35V13H-35Z" fill="#829bb3"/>
+    <circle r="20" cy="3" fill="#fffaf2"/><circle r="15.5" cy="3" fill="#64544d"/>
+    <use href="#kiss" x="0" y="4" fill="#ebf5ff"/><rect x="17" y="-17" width="10" height="6" rx="2" fill="#fffdf1"/>
+  </g>
+<path id="kiss" d="M0 7C-4 4-11-2-7-6Q-4-9 .1-5 5-10 8-5C10-1 4 4 0 7Z"/>
+<g id="mitt">
+    <path d="M-9 1C-9-9 7-11 9-1 12 10-10 11-9 1"/>
+  </g>
+<path id="glint" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10"/></defs>
+<g transform="translate(22 22) rotate(0) scale(0.409)"><g transform="translate(-7 -21) rotate(-12) scale(0.72)"><use href="#cat" transform="translate(0 0) rotate(0) scale(1)" /><use href="#joy" transform="translate(0 0) rotate(0) scale(1)" /></g><use href="#framePhoto" transform="translate(0 17) rotate(0) scale(0.97)" /><use href="#mitt" transform="translate(-33 12) rotate(10) scale(0.85)" fill="#977967"/><use href="#mitt" transform="translate(33 12) rotate(-10) scale(0.85)" fill="#977967"/><use href="#glint" transform="translate(37 -26) rotate(8) scale(0.95)" fill="#735847"/></g>
+</svg>

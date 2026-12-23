@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>晾月亮 · 棉花夜</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:light;font:15px ui-rounded,-apple-system,"PingFang SC",sans-serif;color:#594c44}
+body{height:100dvh;overflow:hidden;display:grid;place-items:center;margin:0;background:#e5edf2}
+main{isolation:isolate;position:relative;width:min(100vw,430px);height:min(100dvh,935px);display:flex;flex-direction:column;overflow:hidden;container-type:inline-size;box-shadow:0 8px 42px #63575016}
+@media(min-width:540px){main{width:min(max(350px,46dvh),402px);height:min(100dvh,874px);border-radius:20px}}
+svg{display:block;width:100%}
+#base{position:absolute;inset:0;z-index:-1;height:100%}
+header,footer{position:relative;flex:none}
+#feed{flex:auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+button,input,a{font:inherit;color:inherit;appearance:none;background:transparent;border:none;padding:0;margin:0;touch-action:manipulation}
+button,a{cursor:pointer;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid #859db1}
+button:active{transform:scale(.95)}
+button[aria-pressed="true"]{background:#e0ecf4;color:#384d63}
+header button,footer button,footer input{position:absolute;border-radius:18px;top:9.8cqw;width:11.7cqw;height:11.7cqw}
+header button:active,footer button:active{background:#65463216}
+#back{left:3cqw}#manage{right:3cqw}#title{left:27cqw;width:46cqw}
+footer button,footer input{top:3.7cqw}
+#call{left:1.5cqw}#more{right:14.1cqw}#send{right:1.7cqw}
+footer input{left:18.7cqw;width:45cqw;outline:none;font-size:16px}
+input::placeholder{color:#908383}
+#tray{flex:none;overflow:auto;max-height:35dvh;background:#f8fbfd;padding:12px 10px max(16px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+#tray:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#tray button{font-size:12px;border-radius:14px}
+#tray svg{width:46px;margin:0 auto 5px}
+#tray .st svg{width:100%}
+#tray .wide{grid-column:span 2}
+#tray .wide svg{width:82%}
+dialog{border:0;border-radius:25px;background:#fffdFA;color:inherit;box-shadow:0 15px 38px #403a3826;width:min(94vw,430px);max-height:90dvh;padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#342e294f;backdrop-filter:blur(6px)}
+#wardrobe{padding:0 14px 22px}
+.bar{position:sticky;top:0;background:#fffdfaf5;z-index:1;padding:14px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.bar strong{font-size:17px}
+.bar button,.chip,.bar a,.pick{font-size:13px;border-radius:14px;padding:8px 12px;background:#f1ece6}
+.bar .exit{font-size:21px;width:36px;height:35px;padding:0}
+.palettes,.grid{display:grid;gap:8px}
+.palettes{grid-template-columns:1fr 1fr;margin-bottom:12px}
+.pick{display:flex;flex-direction:column;gap:4px;align-items:center}
+.pick svg{max-width:110px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{padding:6px;border-radius:14px;font-size:12px}
+.tile svg{margin:0 auto 5px;width:100%}
+.tile span{display:block}
+.tile.long{grid-column:span 2}
+.grid .tile.long svg{height:65px}
+h2{margin:16px 5px 6px;font-size:14px}
+#photo{width:min(94vw,510px);padding:12px 16px 17px}
+#photoArt{display:grid;place-items:center;background:#f1f5f8;border-radius:18px;min-height:160px}
+#photoArt svg{max-height:58dvh}
+#photoArt svg.small{max-width:208px}
+#rename{padding:18px;width:min(90vw,328px)}
+#rename input{display:block;width:100%;padding:12px 16px;background:#eef5f9;border-radius:16px;font-size:16px;margin:14px 0}
+#rename .bar{padding:0}
+#done svg{width:44px}
+</style>
+<main>
+  <svg id="base" preserveAspectRatio="none" viewBox="0 0 402 874" aria-hidden="true"><defs><filter id="cast" x="-40%" y="-45%" width="185%" height="200%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="2.15" dy=".7" stdDeviation="1.3" flood-color="#241d26" flood-opacity=".64"/>
+    <feDropShadow dx="2.65" dy="3" stdDeviation="4.4" flood-color="#63565d" flood-opacity=".25"/>
+  </filter>
+<filter id="pillow" x="-40%" y="-50%" width="190%" height="205%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4.6" result="wide"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.45" result="small"/>
+    <feOffset in="wide" dx="-3.65" dy="-6"/>
+    <feComposite in="SourceAlpha" operator="out" result="shadeMask"/>
+    <feFlood flood-color="#5f5661" flood-opacity=".32"/>
+    <feComposite in2="shadeMask" operator="in" result="shade"/>
+    <feOffset in="small" dx="-1.45" dy="-.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="edgeMask"/>
+    <feFlood flood-color="#2f292b" flood-opacity=".51"/>
+    <feComposite in2="edgeMask" operator="in" result="edge"/>
+    <feOffset in="wide" dx="3" dy="4.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="lightMask"/>
+    <feFlood flood-color="#fff" flood-opacity=".64"/>
+    <feComposite in2="lightMask" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="edge"/><feMergeNode in="light"/></feMerge>
+  </filter>
+<linearGradient id="iceMilk" x2=".74" y2=".92">
+    <stop stop-color="#fefeff"/><stop offset=".34" stop-color="#f5f9fb"/><stop offset="1" stop-color="#dcebf3"/>
+  </linearGradient>
+<g id="pad">
+    <path d="M-11 8C-13 4-6-5 0-5 7-5 14 6 10 10Q8 13 2 11Q0 10-4 12Q-10 13-11 8Z"/>
+    <ellipse cx="-12" cy="-3" rx="3.5" ry="4.8" transform="rotate(-30 -12 -3)"/>
+    <ellipse cx="-4.7" cy="-10" rx="3.4" ry="4.6" transform="rotate(-12 -5 -10)"/>
+    <ellipse cx="4.6" cy="-10" rx="3.4" ry="4.6" transform="rotate(14 5 -10)"/>
+    <ellipse cx="12.2" cy="-3" rx="3.5" ry="4.7" transform="rotate(30 12 -3)"/>
+  </g>
+<path id="kiss" d="M0 7C-4 4-11-2-7-6Q-4-9 .1-5 5-10 8-5C10-1 4 4 0 7Z"/>
+<linearGradient id="vanilla" x2=".2" y2="1">
+    <stop stop-color="#fffefd"/><stop offset=".58" stop-color="#fffdf9"/><stop offset="1" stop-color="#f5efe9"/>
+  </linearGradient>
+<radialGradient id="milkMist">
+    <stop stop-color="#cadde9" stop-opacity=".99"/>
+    <stop offset="1" stop-color="#e3eff4" stop-opacity="0"/>
+  </radialGradient>
+<radialGradient id="ink">
+    <stop stop-color="#675246" stop-opacity=".91"/><stop offset=".34" stop-color="#745e4e" stop-opacity=".77"/>
+    <stop offset=".65" stop-color="#ab9686" stop-opacity=".46"/><stop offset="1" stop-color="#b9a491" stop-opacity="0"/>
+  </radialGradient>
+<g id="bear">
+    <use href="#bearCut" fill="#715a4b"/>
+    <path d="M-32-13Q-37-20-29-22L-25-20ZM24-20Q31-26 34-18L31-12Z" fill="#4d382b"/>
+    <path d="M-32-8Q-25-21-16-22Q-7-25 10-24Q23-23 31-7L33 2Q31 15 18 19Q2 24-14 20Q-32 14-32-8" fill="#786154"/>
+    <use href="#bearCut" fill="url(#fleck)" opacity=".25"/>
+    <use href="#bearCut" fill="url(#lint)" opacity=".4"/>
+    <use href="#snout"/>
+  </g>
+<path id="bearCut" d="M-33-6C-43-12-43-20-35-26Q-24-34-17-23C-8-26 6-27 16-23 22-32 31-31 38-24 46-16 39-9 33-5 36 16 21 23 0 23-23 23-36 13-33-6Z"/>
+<pattern id="fleck" width="3.3" height="3.3" patternUnits="userSpaceOnUse">
+    <path d="M.3 0V3.3M0 .49H3.3" stroke="#180d08" opacity=".36" stroke-width=".47"/>
+    <path d="M2.1 0V3.3M0 2H3.3" stroke="#fff7ed" opacity=".41" stroke-width=".42"/>
+    <circle cx=".45" cy=".55" r=".61" fill="#0f0000" opacity=".4"/>
+  </pattern>
+<pattern id="lint" width="96" height="96" patternUnits="userSpaceOnUse">
+    <rect width="96" height="96" filter="url(#grain)"/>
+  </pattern>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .18  0 0 0 0 .11  0 0 0 0 .09  .7 .7 .7 0 -.86"/>
+  </filter>
+<path id="snout" d="M-3 8Q-.2 6.7 3 8L1 11 3 13 2 13.8 0 12-2 14-3 13-1 11Z" fill="#181415"/>
+<g id="eyes" fill="#171314">
+    <path d="M-10 1Q-6-2-5 3C-4 10-12 9-10 1M5 3C5-2 11-1 10 4 10 9 5 9 5 3"/>
+  </g>
+<g id="nightcap">
+    <path id="hatShape" d="M-34-36Q-6-52 20-24L-22-10-23-26Z" fill="#a5b1d2"/>
+    <use href="#hatShape" fill="url(#gauze)"/>
+    <path d="M-26-15Q-1-29 21-27L24-21Q2-21-24-8Z" fill="#e3e4ee"/>
+    <path d="M-26-15Q-1-29 21-27L24-21Q2-21-24-8Z" fill="url(#tartan)" opacity=".34"/>
+    <use href="#star" transform="translate(-34 -36) rotate(-12) scale(.75)" fill="#47372f"/>
+    <use href="#star" transform="translate(-16 -31) rotate(24) scale(.42)" fill="#fff"/>
+    <use href="#star" transform="translate(0 -33) rotate(-16) scale(.28)" fill="#524845"/>
+    <use href="#star" transform="translate(-9 -26) rotate(2) scale(.2)" fill="#3a3331"/>
+  </g>
+<pattern id="gauze" width="1.66" height="1.86" patternUnits="userSpaceOnUse">
+    <path stroke="#241a26" opacity=".2" stroke-width=".42" d="M.47 0V1.86M0 .52H1.66"/>
+    <path stroke="#fff" opacity=".31" stroke-width=".39" d="M1.29 0V1.86M0 1.44H1.66"/>
+  </pattern>
+<pattern id="tartan" width="28" height="28" patternTransform="scale(.58)" patternUnits="userSpaceOnUse">
+    <rect width="28" height="28" fill="#f9f6ef"/>
+    <use href="#coffeeYarn"/><use href="#coffeeYarn" transform="rotate(90 14 14)"/>
+  </pattern>
+<g id="coffeeYarn">
+    <path stroke="#4a392f" stroke-width="9" opacity=".72" d="M7 0V28M24 0V28"/>
+    <path stroke="#372920" opacity=".84" stroke-width=".76" d="M1 0V28M5 0V28M11 0V28M14 0V28M18 0V28M22 0V28"/>
+    <path stroke="#fffcf9" stroke-width="1.5" d="M4 0V28M10 0V28M16 0V28M25 0V28"/>
+    <path stroke="#fff" opacity=".9" stroke-width=".6" d="M7 0V28M12 0V28M20 0V28M22 0V28"/>
+  </g>
+<path id="star" d="M1-10 3.4-3 10-1.9 4.5 2.4 5 9.4-.5 5.4-7 8.1-5 1.4-10-3.8-3-4Z"/>
+<g id="mitt">
+    <path d="M-9 1C-9-9 7-11 9-1 12 10-10 11-9 1"/>
+  </g>
+<g id="cat">
+    <use href="#catCut" fill="#b5a091"/>
+    <path d="M-25-13-24-24-18-17M18-17 26-25 26-13" fill="#836b58"/>
+    <use href="#catCut" fill="url(#gauze)" opacity=".5"/>
+    <use href="#catCut" fill="url(#lint)" opacity=".4"/>
+    <path d="M-21 6-38 4M-22 10-36 12M21 6 38 4M22 10 37 12" fill="none" stroke="#513e35" stroke-width="1.45"/>
+    <path d="M-2.6 8H2.6L.4 11Z" fill="#211b19"/>
+    <g transform="translate(19 -16) rotate(19)">
+      <path d="M-15-8Q-7-7 0-2L14-8 15 7 1 3-14 9Z" fill="#473429"/>
+      <path d="M-15-8Q-7-7 0-2L14-8 15 7 1 3-14 9Z" fill="url(#tartan)" opacity=".65"/>
+      <path d="M-4-4H4V4H-4Z" fill="#514034"/>
+    </g>
+  </g>
+<path id="catCut" d="M-30-8-28-31Q-27-34-23-31L-12-20Q-.2-24 12-20L26-32Q29-33 30-28L31-8C40 10 24 24 0 23-22 24-40 13-30-8"/>
+<g id="pencil" transform="rotate(24)">
+    <rect x="-4.5" y="-23" width="9" height="39" rx="2.4" fill="#8399ab"/>
+    <path d="M-4.5 12 4.5 12 0 23Z" fill="#dfc6ac"/>
+    <path d="M-2 18H2L0 23Z" fill="#543a2c"/>
+    <rect x="-4.5" y="-23" width="9" height="7" rx="2" fill="#917360"/>
+    <path d="M-4.5-16H4.5V-13H-4.5Z" fill="#f4e6d5"/>
+  </g>
+<path id="glint" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10"/>
+<g id="phones">
+    <path fill="#617588" d="M-36 6C-40-54 39-54 36 6L31 5C33-45-32-46-31 6Z"/>
+    <rect x="-41" y="-7" width="15.5" height="25" rx="7" fill="#a6c2d7"/>
+    <rect x="25.5" y="-7" width="15.5" height="25" rx="7" fill="#a6c2d7"/>
+    <path d="M-41 1Q-47 6-41 11M41 1Q47 6 41 11" fill="#6b859b"/>
+    <use href="#kiss" x="-33" y="6" transform="translate(-15 3) scale(.54)" fill="#fff"/>
+    <use href="#kiss" x="33" y="6" transform="translate(15 3) scale(.54)" fill="#fff"/>
+  </g>
+<path id="beanStar" d="M-5-10Q0-23 6-9C9-6 15-9 17-4 19 1 11 2 11 6 11 10 14 18 5 14Q0 10-4 13C-12 18-13 13-11 6-11 2-20 0-17-5-15-9-7-5-5-10Z"/>
+<path id="joy" d="M-13 5Q-8-6-3 5Q-8 0-13 5M3 5Q8-6 13 5Q8 0 3 5" fill="#261a16"/>
+<g id="downy">
+    <path d="M-41 9C-57-1-44-20-31-16Q-27-29-13-25Q5-43 20-22C36-27 40-16 39-12Q56-8 48 6Q43 15 31 13Q20 20 10 14 0 23-16 16-31 23-41 9Z"/>
+  </g>
+<g id="wings" fill="#fdfbf2">
+    <use href="#plume" x="20"/><use href="#plume" transform="scale(-1 1) translate(20)"/>
+  </g>
+<path id="plume" d="M-1 8Q7-11 24-15 26-10 20-6 28-8 23-2L17 2Q21 4 16 7 8 12-1 8Z"/>
+<g id="post">
+    <rect x="-32" y="-19" width="64" height="41" rx="6" fill="#879fb4"/>
+    <path d="M-30 20-3-3Q0-6 3-3L30 20Q29 22 26 22H-27Z" fill="#bed0df"/>
+    <path d="M-32-14Q-32-19-26-19H26Q32-19 32-14L4 6Q0 9-4 6Z" fill="#e7f0f5"/>
+    <use href="#kiss" transform="translate(0 4) scale(1.24)" fill="#7f5c47"/>
+  </g>
+<g id="framePhoto">
+    <rect x="-35" y="-22" width="70" height="51" rx="11" fill="#a9bfd2"/>
+    <rect x="-25" y="-27" width="17" height="8" rx="3" fill="#776157"/>
+    <path d="M-35-6H35V13H-35Z" fill="#829bb3"/>
+    <circle r="20" cy="3" fill="#fffaf2"/><circle r="15.5" cy="3" fill="#64544d"/>
+    <use href="#kiss" x="0" y="4" fill="#ebf5ff"/><rect x="17" y="-17" width="10" height="6" rx="2" fill="#fffdf1"/>
+  </g>
+<g id="phone">
+    <path d="M-32-28C-51-12-10 34 18 30 26 29 33 19 31 14L15 2Q11-1 4 9C-4 9-17-5-16-10Q-5-17-10-22L-21-33Q-24-36-32-28" fill="#7590a9"/>
+    <path d="M-31-29Q-25-38-21-33L-10-22Q-6-18-13-14ZM10 4Q12 0 16 2L32 13Q35 16 29 22Z" fill="#b2cee1"/>
+  </g>
+<path id="sleeper" d="M-12 4Q-8 13-3 4Q-7 8-12 4M3 4Q8 13 12 4Q8 8 3 4" fill="#291d19"/>
+<path id="crescent" d="M8-10C-3-11-7 4 7 6-5 15-15-4-2-10Q3-12 8-10"/>
+<g id="bowKnot">
+    <path d="M-1-3Q-21-16-20-3Q-22 13-3 4L-12 17-3 14 0 4 7 16 14 15 5 4Q22 12 20-3Q20-15 1-3Z"/>
+    <rect x="-4.6" y="-5.4" width="9.2" height="11" rx="3.7" fill="#766053"/>
+  </g>
+<g id="plane">
+    <path d="M-43 0 47-18 7 8-13 32-16 13Z" fill="#8ca5bb"/>
+    <path d="M-16 13 47-18-13 32Z" fill="#597289"/>
+    <path d="M-3 14 47-18 18 28Z" fill="#bdcfde"/>
+    <path d="M-43 0 47-18 0-9Z" fill="#fffdf7"/>
+    <use href="#kiss" transform="translate(14 10) rotate(-14) scale(.67)" fill="#fffdf9"/>
+  </g>
+<g id="bliss">
+    <use href="#joy"/>
+    <path d="M-2.6 12Q0 22 3.2 12Z" fill="#794b40"/>
+  </g>
+<g id="treat">
+    <path d="M-22 1C-20-11-17-20-3-22Q6-10 17-15Q27-7 20 8C10 31-26 20-22 1" fill="#cca27f"/>
+    <g fill="#795646"><circle cx="1" cy="5" r="4"/><circle cx="-12" cy="-4" r="3"/><circle cx="13" cy="-4" r="3"/><circle cx="-11" cy="10" r="2.4"/></g>
+  </g>
+<g id="pillowToy">
+    <path d="M-40-23Q-45-35-29-27Q-1-33 28-27Q47-36 40-20Q46-2 39 17Q46 32 30 26Q-6 33-30 26Q-47 33-39 17Q-45-5-40-23" fill="url(#milkCheck)"/>
+    <ellipse rx="17.4" ry="13.5" fill="#fffcf2"/>
+    <use href="#crescent" transform="rotate(-24) scale(.95)" fill="#8da5b7"/>
+  </g>
+<pattern id="milkCheck" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+    <rect width="14" height="14" fill="#a6bbcf"/>
+    <path d="M0 0H7V14H0ZM0 0H14V7H0Z" fill="#eef6f9" opacity=".74" fill-rule="evenodd"/>
+    <path d="M0 0H7V7H0Z" fill="#fffdf8" opacity=".98"/>
+  </pattern>
+<g id="book">
+    <path d="M-35-19Q-10-20 0-10Q15-20 35-19V19Q11 19 0 25Q-13 19-35 19Z" fill="#829ab1"/>
+    <path d="M-30-24Q-14-24-2-16V18Q-13 11-30 13ZM30-24Q14-24 2-16V18Q13 11 30 13Z" fill="#fffaef"/>
+    <path d="M17-23 23-24V-7L20-10 17-7Z" fill="#a78365"/>
+    <use href="#crescent" transform="translate(-16 -4) scale(.75)" fill="#97b0c6"/>
+  </g>
+<filter id="cottonLift" x="-25%" y="-40%" width="150%" height="200%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3.8" result="soft"/>
+    <feOffset in="soft" dx="-2.2" dy="-3.4"/>
+    <feComposite in="SourceAlpha" operator="out" result="lower"/>
+    <feFlood flood-color="#635763" flood-opacity=".15"/>
+    <feComposite in2="lower" operator="in" result="shade"/>
+    <feOffset in="soft" dx="1.5" dy="3.2"/>
+    <feComposite in="SourceAlpha" operator="out" result="upper"/>
+    <feFlood flood-color="#fff" flood-opacity=".52"/>
+    <feComposite in2="upper" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>
+    <feDropShadow dx=".5" dy="1.35" stdDeviation="1.3" flood-color="#716058" flood-opacity=".19"/>
+  </filter>
+<g id="button">
+    <circle r="8.1"/><circle r="5.8" fill="#fffefa" opacity=".29"/>
+    <ellipse rx="1.35" ry="1.85" cx="-2.25" fill="#745c4a"/>
+    <ellipse rx="1.35" ry="1.85" cx="2.25" fill="#745c4a"/>
+  </g>
+<linearGradient id="daylight" x2="0" y2="1">
+    <stop stop-color="#e3ecf3"/><stop offset=".15" stop-color="#f6f9fb"/>
+    <stop offset=".39" stop-color="#fffefc"/><stop offset=".61" stop-color="#fffefb"/>
+    <stop offset=".92" stop-color="#f4f8fa"/><stop offset="1" stop-color="#e5edf2"/>
+  </linearGradient>
+<filter id="fog" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="10"/>
+  </filter>
+<pattern id="oatCheck" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#e6dbce"/>
+    <path d="M1 0H6V12H1ZM0 1H12V6H0Z" fill="#fffefa" opacity=".53" fill-rule="evenodd"/>
+    <path d="M1 1H6V6H1Z" fill="#fffefa" opacity=".88"/>
+  </pattern>
+<style>
+    #cast feDropShadow:first-child {flood-color:#504943;flood-opacity:.34}
+    #cast feDropShadow:last-child {flood-color:#888679;flood-opacity:.17}
+    #pillow feFlood {flood-opacity:.21}
+    #pillow feFlood:last-of-type {flood-opacity:.78}
+  </style></defs><g id="sky"></g></svg>
+  <header>
+    <svg id="top" viewBox="0 0 402 118" aria-hidden="true"></svg>
+    <button id="back" aria-label="看壁纸" title="看壁纸"></button>
+    <button id="title" aria-label="编辑备注" title="编辑备注"></button>
+    <button id="manage" aria-label="换装和素材册" title="换装和素材册"></button>
+  </header>
+  <section id="feed"><svg id="thread" role="group" aria-label="聊天预览" aria-live="polite"></svg></section>
+  <footer>
+    <svg id="bottom" viewBox="0 0 402 95" aria-hidden="true"></svg>
+    <form id="writer">
+      <button id="call" type="button" aria-label="插入语音示例"></button>
+      <input id="draft" placeholder="写给你…" aria-label="写一条消息" autocomplete="off" enterkeyhint="send">
+      <button id="more" type="button" aria-label="更多" aria-expanded="false"></button>
+      <button id="send" aria-label="发送"></button>
+    </form>
+  </footer>
+  <section id="tray" hidden></section>
+</main>
+<dialog id="wardrobe">
+  <div class="bar"><strong>晾月亮</strong><button type="button" class="chip" id="overview">全套看图</button><button class="exit" aria-label="回到聊天">×</button></div>
+  <div id="costumes" class="palettes"></div>
+  <div id="shelves"></div>
+</dialog>
+<dialog id="photo">
+  <div class="bar"><strong id="photoName"></strong><a id="download">存 SVG</a><button id="wear">换上它</button><button class="exit" aria-label="关闭">×</button></div>
+  <div id="photoArt"></div>
+</dialog>
+<dialog id="rename">
+  <form method="dialog" id="nameForm">
+    <div class="bar"><strong>聊天备注</strong><button id="done" aria-label="确认"></button></div>
+    <input maxlength="14" aria-label="备注名" autocomplete="off">
+  </form>
+</dialog>
+<script>
+const firstName="Moon"
+const use = (id,x,y,s=1,r=0,fill='') =>
+  `<use href="#${id}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})" ${fill ? 'fill="'+fill+'"' : ''}/>`
+const star = ([x,y,s,r=0,c='#413943']) => use('star',x,y,s,r,c)
+const scatter = list => list.map(star).join('')
+const rect = (x,y,w,h,fill,alpha=1) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" opacity="${alpha}"/>`
+const spot = (x,y,w,h,id,a=1) =>
+  `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="url(#${id})" opacity="${a}"/>`
+const put = (x,y,art) => `<g transform="translate(${x} ${y})">${art}</g>`
+
+// 布面稿在键底上加经纬与绒毛，两种键面共用弧度和受光。
+function key(id,w,h,pattern,base='milk',r=Math.min(w*.45,h*.48)) {
+  const cloth=`${pattern}
+    ${rect(0,0,w,h,'url(#gauze)',.12)}${rect(0,0,w,h,'url(#lint)',.052)}`
+  return keyBase(id,w,h,cloth,base,r)
+}
+
+function keyBase(id,w,h,pattern,base,r) {
+  const a=r*.37, b=w-a, c=h-a
+  const d=`M${r} 0H${w-r}C${b} 0 ${w} ${a} ${w} ${r}V${h-r}C${w} ${c} ${b} ${h} ${w-r} ${h}H${r}C${a} ${h} 0 ${c} 0 ${h-r}V${r}C0 ${a} ${a} 0 ${r} 0Z`
+  return `<clipPath id="${id}"><path d="${d}"/></clipPath>
+  <g filter="url(#cast)"><g filter="url(#pillow)"><g clip-path="url(#${id})">
+    ${rect(0,0,w,h,'url(#'+base+')')}${pattern}
+  </g></g></g>`
+}
+
+
+
+// 画布以脸心为锚点，面料、帽子和表情分别印上去。
+const cocoa='#735847',sky='#8ca7bf',milk='#fffaf0',oats='#b49e8c',mist='#c2d3df'
+const fur=[['#765d4c','#5a4134'],['#b5a091','#977967']]
+const pos=(x,y,s,r,art)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${art}</g>`
+const dot=(x,y,r,color)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
+const pill=(x,y,w,h,r,paint)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${paint}"/>`
+const heart=(x,y,s=1,r=0,paint=cocoa)=>use('kiss',x,y,s,r,paint)
+const glint=(x,y,s=1,paint=sky)=>use('glint',x,y,s,8,paint)
+const starry=(x,y,s=1,paint=mist)=>use('beanStar',x,y,s,-14,paint)
+const moon=(x,y,s=1,paint=oats)=>use('crescent',x,y,s,-14,paint)
+const pad=(x,y,s=1,r=0,paint=cocoa)=>use('pad',x,y,s,r,paint)
+const roll=(x,y,s=1,paint=mist)=>use('downy',x,y,s,0,paint)
+const paw=(cat,x,y,s=1,r=0)=>use('mitt',x,y,s,r,fur[+cat][1])
+const pair=(cat,y,spread=16,s=.94)=>paw(cat,-spread,y,s,10)+paw(cat,spread,y,s,-10)
+function head(cat,x,y,s=1,r=0,mood='eyes',cap=true){
+  return pos(x,y,s,r,use(cat?'cat':'bear',0,0)+use(mood,0,0)+(!cat&&cap?use('nightcap',0,0):''))
+}
+const plus=(x,y,s,ink)=>pos(x,y,s,0,pill(-4,-16,8,32,3.5,ink)+pill(-16,-4,32,8,3.5,ink))
+const check=(x,y,s,ink)=>pos(x,y,s,0,`<path d="M-16-3Q-14-6-11-3L-5 3 11-13Q15-16 17-12Q18-10 15-7L-3 13Q-5 15-8 12L-18 2Q-20-1-16-3" fill="${ink}"/>`)
+const turn=(x,y,s)=>pos(x,y,s,0,`<path d="M-7-15Q-7-21-12-17L-29-2Q-32 1-28 4L-11 16Q-6 20-7 14L-7 7Q10 3 22 14Q28 17 26 10Q21-8-7-7Z" fill="${cocoa}"/>`)
+
+function tip(cat,asleep){
+  if(asleep)return roll(0,10,.91,cat?'#ded0c0':'#c4d7e5')+
+    head(cat,0,-5,.91,cat?13:-13,'sleeper')+pair(cat,14,16)+glint(cat?-34:34,-19,.9,cocoa)
+  return cat?head(1,0,-3,.87,9)+use('pencil',-22,9,1.22,-57)+paw(1,-17,13,1.02)+paw(1,12,17,.92):
+    head(0,0,1,.91,-7)+pair(0,19,18)+heart(45,-25,.74,12,oats)
+}
+function titleArt(i){
+  const plate=keyBase('tab'+i,175,36,spot(16,12,45,37,'milkMist',.56)+spot(158,30,49,39,'ink',.09),'vanilla',16)
+  return put(4,4,plate)+pos(26,23,.46,-5,tip(i,!!i))+pos(157,22,.46,4,tip(1-i,!!i))+
+     (i?moon(53,15,.43,sky)+glint(136,27,.5):glint(53,17,.44)+heart(137,25,.44,8,oats))
+}
+const dots=(x,y,c)=>dot(x-10,y,3.1,c)+dot(x,y,3.1,c)+dot(x+10,y,3.1,c)
+function mic(cat){
+  return head(cat,0,-2,.94,0,'eyes',false)+use('phones',0,-2,1,0)+
+    (cat?use('bowKnot',0,27,.98,0,cocoa):starry(0,27,.72,sky))+
+    [0,1,2].map(n=>pill(31+n*6,-28-n*4,4,9+n*3,2,sky)).join('')
+}
+function letter(cat){
+  return pos(0,0,.98,-9,use('wings',0,16,1.11,0)+head(cat,0,-12,.86,4)+use('post',0,19,1.05)+pair(cat,4,20,.78))
+}
+function flight(cat){
+  return head(cat,-7,-9,.75,12)+use('plane',0,10,1.04,-10)+pair(cat,8,15,.77)+glint(34,-22,.83)
+}
+const controls=['back','title','manage','call','stickers','more','confirm','send']
+const actions=['drawer-photo','drawer-files','drawer-phone','drawer-failures','drawer-api','drawer-stop']
+const titles=['返回','备注','管理','语音','表情','更多','确认','发送','照片','文件','通话','重试','API','停止']
+const names=['云朵邮局','被窝电台']
+function graphic(id,i){
+  const cat=!!i,other=!cat
+  switch(id){
+    case 'back':return cat?
+      head(1,12,-9,.73,18)+turn(-8,16,1.14)+paw(1,7,12,.79):
+      turn(-7,0,1.23)+pad(20,-10,1.16,19,sky)+heart(28,17,.62,-18,oats)
+    case 'manage':return cat?
+      head(1,-8,-10,.89,-13)+roll(6,23,.78,'#9fb7cb')+dots(6,20,milk)+paw(1,-16,9,.77):
+      head(0,-4,-5,.79,-10)+pill(-24,10,69,32,16,'#95afc3')+dots(11,26,milk)+paw(0,-17,12,.88)
+    case 'call':return mic(cat)
+    case 'send':return cat?flight(0):letter(1)
+    case 'stickers':return pos(0,1,.99,i?8:-9,
+      '<path d="M-39-31Q-39-40-30-40H30Q39-40 39-31V13L14 39H-31Q-39 39-39 30Z" fill="'+(cat?'#dfcebb':'#bdd1df')+'"/>'+
+      head(other,-2,-1,.82,0,'joy')+
+      '<path d="M14 39V21Q14 13 22 13H39Z" fill="#fffdf7"/>'+heart(-24,23,.86,-10,cocoa))
+    case 'more':return cat?
+      head(0,0,-14,.72,-5)+plus(0,23,1.26,'#849eb5')+pair(0,14,16,.83):
+      roll(-2,10,.86,'#97b3c8')+plus(-4,5,1.08,milk)+pad(25,-16,1.14,20)+glint(-26,-23,.98,oats)
+    case 'confirm':return cat?head(1,-8,-3,.88,-8,'joy')+check(18,22,1.42,'#647f97')+paw(1,0,22,.85):
+      heart(0,3,4.42,-6,'#9eb5ca')+check(-1,-1,1.27,milk)+glint(34,-33,1,oats)
+    case 'drawer-photo':return head(other,-7,-21,.72,-12,'joy')+use('framePhoto',0,17,.97)+
+      pair(other,12,33,.85)+glint(37,-26,.95,cocoa)
+    case 'drawer-files':return pill(-41,-25,80,52,7,'#7591a9')+pill(-39,-32,36,18,6,'#7591a9')+
+      head(cat,-2,-17,.77,5)+
+      '<path d="M-44 0Q-45-7-37-7H-12L-4-1H37Q44-1 43 6L37 34Q36 39 31 39H-31Q-37 39-38 33Z" fill="#bed1e0"/>'+
+      pair(cat,-2,22,.75)+pad(2,20,.87,7,milk)
+    case 'drawer-phone':return head(other,9,-11,.84,16)+use('phone',-8,10,1.12,-6)+
+      paw(other,-18,14,.86)+heart(36,-37,.93,15,sky)
+    case 'drawer-failures':return head(cat,-9,-15,.75,-8)+use('post',-8,15,1.03,-7)+
+      paw(cat,-29,4,.88)+dot(26,14,18,cocoa)+pill(23,1,6,15,3,milk)+dot(26,23,3,milk)
+    case 'drawer-api':return head(cat,-1,-18,.74,3)+pill(-38,-3,76,38,6,'#86a3ba')+
+      pill(-44,31,88,8,4,'#bdcfdf')+pair(cat,0,25,.69)+
+      '<path d="M-14 5-2 14-14 24-18 20-10 14-18 9ZM1 20H17V25H1Z" fill="#fffef8"/>'+glint(36,-21,.82,oats)
+    case 'drawer-stop':return head(other,0,-17,.76,0)+
+      '<path d="M-16-5H16L29 8V28L16 41H-16L-29 28V8Z" fill="#90a9bf"/>'+pill(-10,8,20,20,4,milk)+pair(other,14,29)
+  }
+}
+function control(id,i){
+  if(id==='title')return titleArt(i)
+  if(id==='stickers'||id.startsWith('drawer-'))return pos(22,22,.409,0,graphic(id,i))
+  const plate=keyBase('key-'+id+i,37.6,35.8,'',(['more','manage','back'].includes(id)?'iceMilk':'vanilla'),15.5)
+  return put(3,4,plate)+pos(21.7,22,.35,0,graphic(id,i))
+}
+const allKeys=controls.concat(actions)
+const caption=(x,y,sz,txt,style='')=>`<text x="${x}" y="${y}" font-family="ui-rounded, -apple-system, PingFang SC,sans-serif" font-size="${sz}" text-anchor="middle" fill="#65554a" ${style}>${txt}</text>`
+function keyRows(i){
+  const single=allKeys.filter(id=>id!=='title')
+  return put(156,5,control('title',i))+single.map((id,n)=>{
+    const col=n<7?n:n-7
+    const x=n<7?44+68*col:78+68*col,y=n<7?68:154
+    return put(x-22,y,control(id,i))+caption(x,y+58,11,titles[allKeys.indexOf(id)])
+  }).join('')
+}
+// 透明小贴图的主体放在 144 点画布上。
+const emotes=['月亮抱枕','小猫来信','偷吃一口','收到啦','给你一颗','困得打晃','枕头大战','两颗心','读到一半','举爪认领','一杯热牛奶','一起钻被窝']
+const twinkle=(x,y)=>glint(x,y,.94,cocoa)+glint(x+11,y-9,.55,sky)
+function cuddle(cat,prop,look='eyes',angle=0){
+  return dot(0,17,31,fur[+cat][0])+head(cat,0,-13,1,angle,look)+prop+pair(cat,26,24,1.18)
+}
+function mug(){
+  return head(0,-14,-12,1.03,-11,'sleeper')+
+    dot(32,24,21,'#91aabd')+dot(32,24,12,'#fffdf5')+
+    '<path d="M-46 6H32Q37 56-7 56T-46 6" fill="#bed1e0"/>'+
+    pill(-47,5,81,8,4,'#86a3ba')+moon(-8,37,1.65,milk)+paw(0,-32,5,1.2)+paw(0,7,5,1.2)+
+    heart(48,-25,1.23,14)+heart(52,-44,.75,-22,sky)
+}
+function nap(){
+  return roll(0,26,1.29,'#e3edf3')+
+    head(1,7,-12,1.12,14,'sleeper')+use('pillowToy',-6,34,1,-4)+paw(1,24,21,1.28,-12)+
+    '<path d="M-62-38H-46L-55-25H-46V-21H-63L-53-34H-62Z M-45-58H-28L-37-43H-28V-39H-46L-36-54H-45Z" fill="#8ca7bf"/>'
+}
+function salute(){
+  return head(1,0,-4,1.19,5,'joy')+use('bowKnot',0,30,1.17,-6,sky)+
+    paw(1,51,-20,1.53,-21)+pad(51,-20,.63,-18,milk)+paw(1,-29,18,1.24,-13)+twinkle(-49,-38)
+}
+function together(){
+  return head(0,-23,-8,.87,-13,'sleeper')+head(1,26,-7,.9,11,'sleeper')+
+    '<path d="M-59 16Q-35 2 1 16Q20 3 56 14L59 42Q0 63-58 43Z" fill="url(#milkCheck)"/>'+
+    pair(0,13,34,.96)+paw(1,16,14,.99)+paw(1,45,12,1.03)+heart(1,33,1.35,-11,cocoa)+heart(6,-53,.97,9,oats)
+}
+const stickers=[
+  ()=>cuddle(0,moon(8,29,2.55,'#e8d3b7')+glint(16,18,1.3,milk),'sleeper',-11)+twinkle(44,-22),
+  ()=>cuddle(1,use('post',0,29,1.29,4),'joy',-8)+heart(42,-47,1.5,13,'#ba9176')+heart(54,-29,.67,-6,sky),
+  ()=>cuddle(0,use('treat',2,24,1.26,-26),'bliss',8)+heart(-52,0,1.1,-20,sky)+twinkle(45,-38),
+  salute,
+  ()=>cuddle(1,starry(0,29,1.8,'#f1d7ad')+glint(-9,12,.84,milk),'eyes',12)+twinkle(-51,-24),
+  nap,
+  ()=>head(0,-10,-12,1,-8,'joy')+use('pillowToy',12,28,1.02,-13)+paw(0,-13,31,1.34)+paw(0,36,13,1.13)+twinkle(37,-34),
+  ()=>cuddle(1,heart(-1,27,3.9,-8,'#a1bacf')+heart(4,26,2.25,10,milk),'sleeper',14)+heart(-51,-31,1.15,-15)+heart(48,-13,1.05,13,oats),
+  ()=>cuddle(0,use('book',0,29,1.18,-3),'eyes',-10)+glint(-50,-7,.78)+glint(43,-29,1.12,oats),
+  ()=>head(1,-6,-9,1.08,-11)+use('bowKnot',-6,26,1.1,0,cocoa)+dot(27,13,25,'#927467')+pad(27,14,1.25,16,'#f7e6d4')+heart(-43,17,1.04,-5,sky),
+  mug,together
+]
+const sticker=index=>put(72,72,stickers[index]())
+
+function garment(x,y,r,skirt){
+  const shape=skirt?
+    'M-7 0Q0 6 7 0L16 0Q28 5 22 17L13 16 18 39Q14 45 9 41Q5 45 0 42Q-5 45-10 41Q-15 44-19 39L-13 16-23 17Q-27 5-16 0Z':
+    'M-8 0Q0 5 7 0L18 1 29 22 19 27 14 16 14 39-15 39-15 17-19 27-29 23-18 1Z'
+  return pos(x,y,.79,r,`<path d="${shape}" fill="${skirt?'url(#oatCheck)':'url(#milkCheck)'}"/>`+
+    (skirt?use('bowKnot',0,8,.45,-4,cocoa)+heart(0,26,.52,0,oats):
+      '<path d="M-8-1 0 13-12 6ZM8-1 0 13 12 6Z" fill="#fffdf6"/><path d="M-7 0H7L0 11Z" fill="#8999a9"/>'+
+      dot(0,18,1.55,cocoa)+dot(0,25,1.55,cocoa)+dot(0,32,1.55,cocoa)))
+}
+function cradle(){
+  return `<g transform="translate(5 3)">
+    ${glint(19,19,.69,oats)}${starry(155,21,.51,'#d1dee7')}${heart(116,22,.78,11,oats)}${heart(129,17,.41,-14,oats)}
+    ${head(0,71,69,1,-11,'sleeper')}${head(1,125,73,.9,13,'sleeper')}
+    <path d="M12 44C50 110 144 112 182 43 176 157 20 166 12 44Z" fill="#adbfcd"/>
+    <path d="M12 44C50 110 144 112 182 43 176 157 20 166 12 44Z" fill="url(#milkCheck)" opacity=".31"/>
+    <path d="M12 44C50 110 144 112 182 43 153 104 72 129 12 44" fill="#fffaf1"/>
+    ${paw(0,55,86)}${paw(0,92,94)}${paw(1,111,93,.9)}${paw(1,141,87,.9)}
+    ${use('bowKnot',13,47,.62,-21,cocoa)}${use('bowKnot',181,46,.62,24,cocoa)}
+    ${moon(67,109,.69,milk)}${glint(129,110,.83,milk)}${glint(32,111,.66,cocoa)}${glint(170,101,.53,oats)}
+    ${heart(98,114,1.01,-9,milk)}
+  </g>`
+}
+
+// 固定内侧受光宽度，让短句和多行气泡有一样厚的棉花边。
+const bubble=(id,w,h,mine)=>{
+  const tint=mine?'iceMilk':'vanilla'
+  const radius=16.5
+  const mark=mine?use('button',4,h-5,.67,-24,'#ddcbba')+heart(w-5,3,.48,22,'#8c7d73'):
+    moon(w-4,h-4,.7,'#ac9684')+glint(w+2,h-10,.33,'#a5b6c3')+use('button',4,3,.57,29,'#bfd3e0')
+  return `<g filter="url(#cottonLift)">${pill(0,0,w,h,radius,'url(#'+tint+')')}</g>`+
+    `<clipPath id="${id}"><rect width="${w}" height="${h}" rx="${radius}"/></clipPath>
+      <g clip-path="url(#${id})">${mine?spot(w,1,46,45,'milkMist',.42):spot(w-5,h,43,47,'ink',.068)}</g>`+mark
+}
+function avatar(cat){
+  return pos(22,22,.93,0,dot(0,0,23,cat?'#f6efe6':'#e8f1f7')+
+    roll(0,14,.38,'#fffdf8')+head(cat,0,cat?0:2,cat?.495:.448,cat?-6:4)+pair(cat,13,8,.46))
+}
+function paper(){
+  return rect(0,0,402,874,'url(#daylight)')+
+    '<rect x="15" y="58" width="372" height="763" rx="158" fill="#fffefd" opacity=".57" filter="url(#fog)"/>'+
+    spot(38,314,156,166,'milkMist',.52)+spot(357,600,167,195,'milkMist',.52)+spot(116,448,142,139,'ink',.065)+
+    rect(0,0,402,874,'url(#gauze)',.105)+rect(0,0,402,874,'url(#lint)',.034)+
+    roll(365,248,.86,'#fff')+roll(24,505,.65,'#fff')+roll(371,710,.92,'#fff')+
+    use('button',49,155,.71,-22,'#e3d4c4')+use('button',367,403,.8,34,mist)+
+    heart(58,202,.53,-16,oats)+heart(335,271,.46,14,sky)+glint(318,220,.56)+glint(374,215,.38,oats)+
+    glint(20,315,.64,'white')+glint(52,345,.38,oats)+twinkle(284,463)+glint(382,562,.59,'white')+
+    glint(25,601,.42,oats)+glint(361,695,.53)+moon(345,685,.85,'#c0ae99')+glint(305,738,.5,oats)+glint(325,728,.24,'white')
+}
+function laundry(){
+  return garment(81,35,10,false)+garment(319,36,-11,true)+glint(130,22,.55)+
+    heart(275,86,.51,17,oats)+glint(106,88,.41)+glint(373,23,.4,'white')
+}
+function quilt(){
+  return `<defs><path id="duvet" d="M-10 30Q38-4 155 20T410 3V106H-10Z"/></defs>
+  <use href="#duvet" fill="#e7eff4"/>
+  <use href="#duvet" fill="url(#milkCheck)" opacity=".31"/>
+  <path d="M-5 47Q180 111 410 44V102H-5Z" fill="url(#iceMilk)"/>`+
+  use('button',317,71,.89,-23,'#eee3d7')+heart(58,77,.46,14,oats)
+}
+function wallpaper(i){
+  const motif=i?pos(201,629,1.77,0,together()):pos(67,520,1.28,0,cradle())
+  return paper()+laundry()+motif+put(0,779,quilt())+
+    caption(201,739,16,i?'One more minute.':'Sleep tight, my love.','style="font:bold italic 16px Georgia,serif"')
+}
+function header(i,label){
+  return laundry()+put(13,40,control('back',i))+put(109,40,control('title',i))+
+    put(345,40,control('manage',i))+caption(201,68,19,label,'id="remark" style="font:italic bold 19px Georgia,serif"')
+}
+function field(i){
+  return keyBase('entry'+i,233,38,'','vanilla',18)+(i?moon(211,20,.8,sky)+glint(219,13,.4,oats):use('bowKnot',212,18,.53,12,oats))
+}
+function footer(i){
+  return quilt()+put(9,16,control('call',i))+put(59,19,field(i))+
+    put(300,16,control('more',i))+put(349,16,control('send',i))
+}
+
+const textStyle='font-family="ui-rounded,-apple-system,PingFang SC,sans-serif" font-size="14" fill="#4b4542"'
+function message(id,mine,lines,width,time,type,room){
+  const isText=type==='text',isVoice=type==='voice'
+  const fullHeight=isText?Math.max(mine?56:52,20+25*(lines.length-1)+(mine?37:31)):isVoice?60:type==='moon'?148:130
+  const h=fullHeight-(mine?22:15),w=isVoice?Math.min(210,room-110):Math.max(14,width)+26
+  let body
+  if(isVoice||isText){
+    const written=isVoice?voicePrint(w):lines.map((l,n)=>`<text ${textStyle} x="13" y="${(mine?22:23)+25*n}">${l}</text>`).join('')
+    body=put(mine?room-76-w:72,mine?13:6,bubble('msg'+id,w,h,mine)+written)
+  }else if(type==='moon'){
+    body=put(mine?room-275:67,0,cradle())
+  }else{
+    body=pos(mine?room-203:68,0,.92,0,sticker(type))
+  }
+  const stamp=time?`<text x="${mine?room-93:74}" y="${fullHeight+11}" font-family="ui-rounded,sans-serif" fill="#746f79" font-size="9" text-anchor="${mine?'end':'start'}">${time}</text>`+
+    (mine?put(room-88,fullHeight+5,'<path d="M0 3 3 6 9 0M6 4 8 6 14 0" stroke="#8c9094" stroke-width="1.5" stroke-linecap="round" fill="none"/>'):''):''
+  return {h:fullHeight,art:put(mine?room-58:14,0,avatar(mine))+body+stamp}
+}
+function voicePrint(w){
+  return dot(23,19,12,sky)+'<path d="M20 13 29 19 20 25Z" fill="white"/>'+
+    [5,9,6,18,12,9,15,5,9,14,17,9,5,11,7,14,10,7,5].map((a,i)=>pill(45+(w-88)*i/19,19-a/2,3,a,1.5,'#859cb0')).join('')+caption(w-25,23,10,'0:05')
+}
+const story=[
+  [true,'阳台上少了只衣架','23:13'],[false,'我借去晾月亮了。','23:13'],
+  [true,'那它怎么越晾越弯呀？','23:14'],[false,'','23:14'],
+  [true,'我只在上面坐了一小会儿！','23:14'],[false,'嗯，我知道。',''],[false,'另一半是我压弯的。','23:15']
+]
+function initial(room){
+  let y=5
+  const art=story.map(([mine,copy,time],i)=>{
+    const text=copy
+    const row=message(i,mine,[text],text.length*14,time,text?'text':'moon',room)
+    const block=put(0,y,row.art)
+    y+=row.h+(time?27:4)
+    return block
+  }).join('')
+  return {art,height:y}
+}
+function screen(i,label){
+  return paper()+header(i,label)+put(0,118,initial(402).art)+put(0,779,footer(i))+
+    '<text x="76" y="822" fill="#908383" font-size="15" font-family="PingFang SC,sans-serif">写给你…</text>'
+}
+
+const catalog=[
+  ...names.flatMap((name,i)=>allKeys.map((key,n)=>({label:titles[n],set:i,key,path:name+'/'+key,
+    w:key==='title'?184:44,h:44,scale:3,art:control(key,i)}))),
+  ...emotes.map((label,i)=>({label,path:'表情/'+label,w:144,h:144,scale:4,art:sticker(i)})),
+  ...[0,1].flatMap(i=>[
+    {label:['小熊','小猫'][i],path:'头像/'+['睡帽熊','蝴蝶结猫'][i],w:44,h:44,scale:12,art:avatar(!!i)},
+    {label:['奶白','雾蓝'][i],path:'气泡/'+['左侧','右侧'][i],w:100,h:i?57:52,scale:3,
+      art:put(5,i?13:6,bubble('plate'+i,86,i?35:37,!!i))},
+    {label:['蝴蝶结','月牙'][i],path:'输入栏/'+names[i],w:241,h:48,scale:3,art:put(4,4,field(i))}
+  ])
+]
+function fullSet(){
+  return [...catalog,
+    {label:'月牙吊床',path:'表情/月牙吊床',w:208,h:150,scale:4,art:cradle()},
+    ...[0,1].map(i=>({label:['晾月亮','一起钻被窝'][i],path:'壁纸/'+['晾月亮','一起钻被窝'][i],w:402,h:874,scale:3,art:wallpaper(i)}))]
+}
+const serif='style="font-family:Georgia,serif" font-weight="bold" font-style="italic"'
+function sheet(){
+  const set=(i,y)=>pos(20,y,1.21,0,keyRows(i)+caption(51,30,13,names[i],'font-weight="600"')+
+    heart(94,26,.48,-10,oats)+glint(397,26,.73)+glint(415,16,.44,oats))
+  return rect(0,0,640,1210,'url(#daylight)')+
+    '<rect x="24" y="29" width="592" height="1143" rx="128" fill="#fffdf9" opacity=".62" filter="url(#fog)"/>'+
+    spot(49,286,173,241,'milkMist',.5)+spot(587,757,190,231,'milkMist',.64)+
+    rect(0,0,640,1210,'url(#gauze)',.11)+
+    pos(116,41,1.32,-5,garment(0,0,11,false))+pos(527,44,1.32,-3,garment(0,0,-11,true))+
+    caption(320,68,35,'Moon Laundry',serif)+caption(320,96,15,'晾月亮  ·  棉花夜','letter-spacing="3"')+
+    glint(163,41,.93)+heart(477,68,.93,12,oats)+
+    set(0,130)+set(1,422)+
+    caption(320,727,23,'A pocketful of dreams',serif)+
+    glint(170,717,.9)+glint(468,717,.92)+
+    emotes.map((_,i)=>pos(42+i%4*142,740+Math.floor(i/4)*112,.76,0,sticker(i))).join('')+
+    pos(21,1087,.69,0,cradle())+
+    put(220,1095,avatar(false))+put(279,1100,bubble('demoWhite',119,37,false))+
+    put(363,1153,bubble('demoBlue',155,35,true))+put(537,1142,avatar(true))+
+    glint(163,1104,1.03)+moon(579,1090,1.5)+heart(296,1163,1.1,9,sky)
+}
+
+
+const parts=new Map([...document.querySelector('#base>defs').children].map(node=>[node.id||'lighting',node.outerHTML]))
+function symbols(body){
+  const found=new Set()
+  function visit(text){
+    for (const [,id] of text.matchAll(/(?:href="#|url\(#)([\w-]+)/g)){
+      if(!parts.has(id)||found.has(id))continue
+      found.add(id)
+      visit(parts.get(id))
+    }
+  }
+  visit(body)
+  if(found.has('cast'))found.add('lighting')
+  return '<defs>'+[...found].map(id=>parts.get(id)).join('\n')+'</defs>'
+}
+const $=selector=>document.querySelector(selector)
+const items=fullSet()
+const ui={name:firstName,chosen:{},layout:0}
+const more=$('#tray'), feed=$('#feed'), thread=$('#thread'), draft=$('#draft')
+const historyRows=[]
+let room,totalHeight,localID=0
+function scope(art){
+  const prefix='shape'+(++localID)+'-'
+  for(const [,key] of art.matchAll(/ id="([^"]+)"/g)){
+    art=art.replaceAll('id="'+key+'"','id="'+prefix+key+'"').replaceAll('url(#'+key+')','url(#'+prefix+key+')').replaceAll('href="#'+key+'"','href="#'+prefix+key+'"')
+  }
+  return art
+}
+function picture(a){
+  return '<svg aria-hidden="true" class="'+(a.w<=184?'small':'')+'" viewBox="0 0 '+a.w+' '+a.h+'">'+scope(a.art)+'</svg>'
+}
+function chosen(key){
+  return ui.chosen[key]??ui.layout
+}
+function piece(key){
+  return items.find(a=>a.key===key&&a.set===chosen(key))
+}
+function decorate(){
+  $('#top').innerHTML=laundry()+put(13,40,piece('back').art)+put(109,40,piece('title').art)+
+    put(345,40,piece('manage').art)+caption(201,68,19,'','id="remark" style="font:italic bold 19px Georgia,serif"')
+  const name=$('#remark')
+  name.textContent=ui.name
+  if(name.getComputedTextLength()>76)name.style.fontSize=19*76/name.getComputedTextLength()+'px'
+  $('#bottom').innerHTML=quilt()+put(9,16,piece('call').art)+put(59,19,field(chosen('input')))+put(300,16,piece('more').art)+put(349,16,piece('send').art)
+  $('#done').innerHTML=picture(piece('confirm'))
+}
+$('#sky').innerHTML=paper()
+decorate()
+const measure=document.createElementNS(thread.namespaceURI,'text')
+measure.setAttribute('font-family','ui-rounded,-apple-system,PingFang SC,sans-serif')
+measure.setAttribute('font-size','14')
+measure.setAttribute('visibility','hidden')
+function wrap(text){
+  const lines=[],limit=Math.floor((room-28)*.79-40)
+  const chars=new Intl.Segmenter('zh',{granularity:'grapheme'})
+  let width=0,line='',last=''
+  for(const {segment} of chars.segment(text)){
+    measure.textContent=line+segment
+    if(measure.getComputedTextLength()>limit){
+      const tail=/^[，。！？、：；…）」”》]/.test(segment)?last:''
+      lines.push(line.slice(0,line.length-tail.length))
+      line=tail
+      measure.textContent=line+segment
+    }
+    line+=segment
+    last=segment
+    width=Math.max(width,measure.getComputedTextLength())
+  }
+  lines.push(line)
+  return {lines:lines.map(l=>{measure.textContent=l;return measure.innerHTML}),width:Math.ceil(width)}
+}
+function append({text,type,time},index){
+  const {lines,width}=wrap(text)
+  const row=message(story.length+index,true,lines,width,time,type,room)
+  thread.insertAdjacentHTML('beforeend',put(0,totalHeight,row.art))
+  totalHeight+=row.h+27
+  thread.setAttribute('viewBox','0 0 '+room+' '+totalHeight)
+}
+function fit(){
+  if(room===feed.clientWidth)return
+  room=feed.clientWidth
+  const start=initial(room)
+  totalHeight=start.height
+  thread.setAttribute('viewBox','0 0 '+room+' '+totalHeight)
+  thread.innerHTML=start.art
+  thread.append(measure)
+  historyRows.forEach(append)
+  if(historyRows.length)feed.scrollTop=feed.scrollHeight
+}
+fit()
+new ResizeObserver(fit).observe(feed)
+function send(type,text=''){
+  const row={type,text,time:new Date().toTimeString().slice(0,5)}
+  historyRows.push(row)
+  append(row,historyRows.length-1)
+  feed.scrollTop=feed.scrollHeight
+}
+$('#writer').onsubmit=e=>{
+  e.preventDefault()
+  if(!draft.value.trim())return draft.focus()
+  send('text',draft.value.trim())
+  draft.value=''
+}
+$('#call').onclick=()=>send('voice')
+$('#title').onclick=()=>{
+  $('#rename input').value=ui.name
+  $('#rename').showModal()
+  $('#rename input').select()
+}
+$('#nameForm').onsubmit=()=>{ui.name=$('#rename input').value.trim()||firstName;decorate()}
+function tile(host,a,action,label='',kind=''){
+  const b=document.createElement('button')
+  b.className=kind
+  b.setAttribute('aria-label',label||a.label)
+  b.innerHTML=picture(a)+(label?'<span>'+label+'</span>':'')
+  b.onclick=action
+  host.append(b)
+  return b
+}
+function drawer(mode){
+  more.replaceChildren()
+  more.hidden=!mode
+  $('#more').setAttribute('aria-expanded',String(!!mode))
+  if(!mode)return
+  if(mode==='stickers'){
+    items.filter(a=>a.path.startsWith('表情/')).forEach((a,i)=>{
+      tile(more,a,()=>send(i===emotes.length?'moon':i),'',i===emotes.length?'st wide':'st')
+    })
+  }else{
+    tile(more,piece('stickers'),()=>drawer('stickers'),'表情')
+    for(const key of actions){
+      const a=piece(key)
+      tile(more,a,()=>view(a),a.label)
+    }
+    const a=items.find(a=>a.label==='月牙吊床')
+    tile(more,a,()=>send('moon'),'吊床')
+  }
+  more.scrollTop=0
+  feed.scrollTop=feed.scrollHeight
+}
+$('#more').onclick=()=>drawer(more.hidden?'controls':'')
+draft.onfocus=()=>drawer('')
+function closet(){
+  const switches=$('#costumes'),shelves=$('#shelves')
+  switches.replaceChildren()
+  shelves.replaceChildren()
+  names.forEach((name,i)=>{
+    const a=items.find(x=>x.set===i&&x.key==='title')
+    const b=tile(switches,a,()=>{ui.layout=i;ui.chosen={};apply()},name+' · 整套换上','pick')
+    b.setAttribute('aria-pressed',String(ui.layout===i&&Object.values(ui.chosen).every(s=>s===i)))
+  })
+  for(const group of [...names,'表情','头像','气泡','输入栏','壁纸']){
+    const heading=document.createElement('h2')
+    heading.textContent=group
+    const grid=document.createElement('div')
+    grid.className='grid'
+    shelves.append(heading,grid)
+    for(const a of items.filter(a=>a.path.startsWith(group+'/'))){
+      const b=tile(grid,a,()=>view(a),a.label,'tile'+(a.w/a.h>1.4||group==='壁纸'?' long':''))
+      if(a.key)b.setAttribute('aria-pressed',String(a.set===chosen(a.key)))
+    }
+  }
+}
+function apply(){
+  decorate()
+  drawer('')
+  if($('#photo').open)$('#photo').close()
+  if($('#wardrobe').open)$('#wardrobe').close()
+}
+$('#manage').onclick=()=>{
+  closet()
+  $('#wardrobe').showModal()
+  $('#wardrobe').scrollTop=0
+}
+$('#back').onclick=()=>view(items.filter(a=>a.path.startsWith('壁纸/'))[ui.layout])
+$('#overview').onclick=()=>view({w:640,h:1210,scale:2,label:'全套看图',art:sheet()})
+let lastFile
+function view(a){
+  $('#photoName').textContent=a.label
+  $('#photoArt').innerHTML=picture(a)
+  const wear=$('#wear')
+  const group=a.path?.split('/')[0]
+  wear.hidden=!a.key&&group!=='输入栏'&&group!=='表情'
+  wear.textContent=group==='表情'?'试发':'换上它'
+  wear.onclick=()=>{
+    if(group==='表情')send(a.label==='月牙吊床'?'moon':emotes.indexOf(a.label))
+    else if(group==='输入栏')ui.chosen.input=names.indexOf(a.path.split('/')[1])
+    else ui.chosen[a.key]=a.set
+    apply()
+  }
+  const markup='<svg xmlns="http://www.w3.org/2000/svg" width="'+a.w*a.scale+'" height="'+a.h*a.scale+'" viewBox="0 0 '+a.w+' '+a.h+'">'+symbols(a.art)+a.art+'</svg>'
+  const link=$('#download')
+  if(lastFile)URL.revokeObjectURL(lastFile)
+  lastFile=URL.createObjectURL(new Blob([markup],{type:'image/svg+xml'}))
+  link.href=lastFile
+  link.download=(a.path||a.label).replaceAll('/','-')+'.svg'
+  $('#photo').showModal()
+  $('#photo').scrollTop=0
+}
+for(const dialog of document.querySelectorAll('dialog')){
+  dialog.querySelector('.exit')?.addEventListener('click',()=>dialog.close())
+  dialog.onclick=e=>{
+    if(e.target!==dialog)return
+    const r=dialog.getBoundingClientRect()
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+  }
+}
+
+
+</script>
+</html>

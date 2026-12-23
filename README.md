@@ -11,9 +11,15 @@
   <a href="skills/cotton-prints/examples/berry-whisk/"><img src="skills/cotton-prints/examples/berry-whisk/PNG/整图/聊天.png" width="340" alt="奶油耳朵，草莓兔和小莓果在柔粉色的甜点店里聊天"></a>
 </p>
 
-**[整盒下载 · 画笔、五只小动物和奶油耳朵](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.0/cotton-prints.zip)**　｜　[只拿 Skill 和小动物](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.0/cotton-prints-skill.zip)　｜　[只拿兔兔主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.0/berry-whisk.zip)
+**[整盒下载 · 一支画笔和三套主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/cotton-prints.zip)**　｜　[只拿 Skill 和五只小动物](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/cotton-prints-skill.zip)　｜　[看三套合照](skills/cotton-prints/examples/cotton-prints.png)
 
-打开[奶油耳朵](skills/cotton-prints/examples/berry-whisk/)的 `index.html`，点输入栏里的小莓果，送一杯草莓冰淇淋苏打。也可以去[五只新朋友](skills/cotton-prints/#五只新朋友)里挑一枚头像、表情或奶霜键。
+| 挑一套 | 打开看看 | 单独下载 |
+| --- | --- | --- |
+| [晾月亮](skills/cotton-prints/examples/moon-laundry/) | 小熊和小猫把月亮压弯了。点右上角，给它们换套按键。 | [熊和猫 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/moon-laundry.zip) |
+| [奶油耳朵](skills/cotton-prints/examples/berry-whisk/) | 兔兔把奶油藏在耳朵上。点输入栏里的小莓果，送一杯草莓冰淇淋苏打。 | [兔兔 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/berry-whisk.zip) |
+| [枫糖书店](skills/cotton-prints/examples/maple-pages/) | 说好要留十颗栗子。打开纸袋数一数，最后一颗藏在哪儿？ | [松鼠 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.1/maple-pages.zip) |
+
+解压后用浏览器打开各套的 `index.html` 即可离线试聊。三套共 138 对 SVG 和 PNG，另有[五只新朋友](skills/cotton-prints/#五只新朋友)的表情、头像和奶霜键。
 
 ## 03　[气泡实验室 · Bubble Lab](bubbles/)
 

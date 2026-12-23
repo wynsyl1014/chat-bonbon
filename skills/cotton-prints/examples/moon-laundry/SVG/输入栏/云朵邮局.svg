@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="723" height="144" viewBox="0 0 241 48">
+<defs><filter id="cast" x="-40%" y="-45%" width="185%" height="200%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="2.15" dy=".7" stdDeviation="1.3" flood-color="#241d26" flood-opacity=".64"/>
+    <feDropShadow dx="2.65" dy="3" stdDeviation="4.4" flood-color="#63565d" flood-opacity=".25"/>
+  </filter>
+<filter id="pillow" x="-40%" y="-50%" width="190%" height="205%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4.6" result="wide"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.45" result="small"/>
+    <feOffset in="wide" dx="-3.65" dy="-6"/>
+    <feComposite in="SourceAlpha" operator="out" result="shadeMask"/>
+    <feFlood flood-color="#5f5661" flood-opacity=".32"/>
+    <feComposite in2="shadeMask" operator="in" result="shade"/>
+    <feOffset in="small" dx="-1.45" dy="-.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="edgeMask"/>
+    <feFlood flood-color="#2f292b" flood-opacity=".51"/>
+    <feComposite in2="edgeMask" operator="in" result="edge"/>
+    <feOffset in="wide" dx="3" dy="4.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="lightMask"/>
+    <feFlood flood-color="#fff" flood-opacity=".64"/>
+    <feComposite in2="lightMask" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="edge"/><feMergeNode in="light"/></feMerge>
+  </filter>
+<linearGradient id="vanilla" x2=".2" y2="1">
+    <stop stop-color="#fffefd"/><stop offset=".58" stop-color="#fffdf9"/><stop offset="1" stop-color="#f5efe9"/>
+  </linearGradient>
+<g id="bowKnot">
+    <path d="M-1-3Q-21-16-20-3Q-22 13-3 4L-12 17-3 14 0 4 7 16 14 15 5 4Q22 12 20-3Q20-15 1-3Z"/>
+    <rect x="-4.6" y="-5.4" width="9.2" height="11" rx="3.7" fill="#766053"/>
+  </g>
+<style>
+    #cast feDropShadow:first-child {flood-color:#504943;flood-opacity:.34}
+    #cast feDropShadow:last-child {flood-color:#888679;flood-opacity:.17}
+    #pillow feFlood {flood-opacity:.21}
+    #pillow feFlood:last-of-type {flood-opacity:.78}
+  </style></defs>
+<g transform="translate(4 4)"><clipPath id="entry0"><path d="M18 0H215C226.34 0 233 6.66 233 18V20C233 31.34 226.34 38 215 38H18C6.66 38 0 31.34 0 20V18C0 6.66 6.66 0 18 0Z"/></clipPath>
+  <g filter="url(#cast)"><g filter="url(#pillow)"><g clip-path="url(#entry0)">
+    <rect x="0" y="0" width="233" height="38" fill="url(#vanilla)" opacity="1"/>
+  </g></g></g><use href="#bowKnot" transform="translate(212 18) rotate(12) scale(0.53)" fill="#b49e8c"/></g>
+</svg>

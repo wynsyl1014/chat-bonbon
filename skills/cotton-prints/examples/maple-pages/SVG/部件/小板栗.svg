@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="528" viewBox="0 0 44 44">
+<defs><pattern id="cp-fleck" width="3.3" height="3.3" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+    <path d="M.3 0V3.3M0 .49H3.3" stroke="#180d08" opacity=".36" stroke-width=".47"/>
+    <path d="M2.1 0V3.3M0 2H3.3" stroke="#fff7ed" opacity=".41" stroke-width=".42"/>
+    <circle cx=".45" cy=".55" r=".61" fill="#0f0000" opacity=".4"/>
+  </pattern>
+<pattern id="cp-lint" width="96" height="96" patternUnits="userSpaceOnUse">
+    <rect width="96" height="96" filter="url(#cp-grain)"/>
+  </pattern>
+<filter id="cp-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0.18  0 0 0 0 0.11  0 0 0 0 0.09  .7 .7 .7 0 -.86"/>
+  </filter></defs>
+<defs></defs><circle cx="22" cy="22" r="21.8" fill="#fffaf3"/><g transform="translate(22 22) rotate(-9) scale(1.07)"><g transform="translate(0 0) rotate(0) scale(1)"><path d="M1-17C-2-9-16-9-16 3Q-17 15 1 15Q18 15 16 2C16-7 3-9 1-17Z" fill="#99543c" opacity="1"/><path d="M-14 8Q-4 3 14 8C11 17-9 17-14 8Z" fill="#e4ad75" opacity="1"/><ellipse cx="-7" cy="-2" rx="1.6" ry="3.7" fill="#cd8460" transform="rotate(32 -7 -2)"/><path d="M1-17C-2-9-16-9-16 3Q-17 15 1 15Q18 15 16 2C16-7 3-9 1-17Z" fill="url(#cp-fleck)" opacity="0.25"/><path d="M1-17C-2-9-16-9-16 3Q-17 15 1 15Q18 15 16 2C16-7 3-9 1-17Z" fill="url(#cp-lint)" opacity="0.4"/></g><ellipse cx="-4" cy="0" rx="1.4" ry="2.2" fill="#32201f" transform="rotate(-3 -4 0)"/><ellipse cx="4" cy="0" rx="1.4" ry="2.2" fill="#32201f" transform="rotate(2 4 0)"/><path d="M-2 3Q0 5 2 3Q0 8-2 3Z" fill="#32201f" opacity="1"/></g><g transform="translate(35 10) rotate(21) scale(0.36)"><path d="M0 9C-6 5-13-1-9-6Q-5-11 0-5C8-14 16-3 0 9Z" fill="#eac08a" opacity="1"/></g><g transform="translate(7 26) rotate(0) scale(0.45)"><path d="M0-10Q1-2 7 0Q1 1 0 10Q-2 1-7 0Q-1-2 0-10Z" fill="#d8975d" opacity="1"/></g>
+</svg>
