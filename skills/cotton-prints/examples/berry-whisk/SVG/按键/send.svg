@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="168" viewBox="0 0 56 56">
+<defs><pattern id="cp-gauze" width="1.66" height="1.86" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+    <path stroke="#241a26" opacity=".2" stroke-width=".42" d="M.47 0V1.86M0 .52H1.66"/>
+    <path stroke="#fff" opacity=".31" stroke-width=".39" d="M1.29 0V1.86M0 1.44H1.66"/>
+  </pattern>
+<pattern id="cp-lint" width="96" height="96" patternUnits="userSpaceOnUse">
+    <rect width="96" height="96" filter="url(#cp-grain)"/>
+  </pattern>
+<filter id="cp-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0.18  0 0 0 0 0.11  0 0 0 0 0.09  .7 .7 .7 0 -.86"/>
+  </filter></defs>
+<defs><pattern id="rose-check" width="9" height="9" viewBox="0 0 14 14"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+    <rect width="14" height="14" fill="#d67d8d"/>
+    <path d="M0 0H7V14H0ZM0 0H14V7H0Z" fill="#f4b9c2" opacity=".74" fill-rule="evenodd"/>
+    <path d="M0 0H7V7H0Z" fill="#fffaf3" opacity=".98"/>
+  </pattern></defs><defs><filter id="icing-cast" x="-40%" y="-45%" width="185%" height="200%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="2.15" dy=".7" stdDeviation="1.3" flood-color="#875159" flood-opacity=".34"/>
+    <feDropShadow dx="2.65" dy="3" stdDeviation="4.4" flood-color="#875159" flood-opacity=".17"/>
+  </filter>
+<filter id="icing-pillow" x="-40%" y="-50%" width="190%" height="205%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4.6" result="wide"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.45" result="small"/>
+    <feOffset in="wide" dx="-3.65" dy="-6"/>
+    <feComposite in="SourceAlpha" operator="out" result="shadeMask"/>
+    <feFlood flood-color="#875159" flood-opacity=".21"/>
+    <feComposite in2="shadeMask" operator="in" result="shade"/>
+    <feOffset in="small" dx="-1.45" dy="-.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="edgeMask"/>
+    <feFlood flood-color="#875159" flood-opacity=".21"/>
+    <feComposite in2="edgeMask" operator="in" result="edge"/>
+    <feOffset in="wide" dx="3" dy="4.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="lightMask"/>
+    <feFlood flood-color="#fff" flood-opacity=".78"/>
+    <feComposite in2="lightMask" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="edge"/><feMergeNode in="light"/></feMerge>
+  </filter>
+<linearGradient id="icing-vanilla" x2="0.2" y2="1"><stop stop-color="#fffefd"/><stop offset="0.58" stop-color="#fffdfb"/><stop offset="1" stop-color="#f7f1ec"/></linearGradient></defs><g transform="translate(6 6) rotate(0) scale(1)"><g transform="translate(3 4) rotate(0) scale(1)"><g filter="url(#icing-cast)"><g filter="url(#icing-pillow)"><path d="M15.5 0H22.1C31.865000000000002 0 37.6 5.735 37.6 15.5V20.299999999999997C37.6 30.064999999999998 31.865000000000002 35.8 22.1 35.8H15.5C5.735 35.8 0 30.064999999999998 0 20.299999999999997V15.5C0 5.735 5.735 0 15.5 0Z" fill="url(#icing-vanilla)" opacity="1"/></g></g></g><g transform="translate(22 22) rotate(0) scale(1)"><g transform="translate(-1 -3) rotate(3) scale(0.25)"><path d="M-32-6C-29-14-24-18-18-20Q-24-33-33-31C-36-30-34-21-42-21C-52-22-48-39-40-44Q-26-56-14-39L-5-23Q1-24 7-22C7-36 12-63 24-60Q40-57 21-18C28-14 35-6 33 6Q31 26 0 25C-23 26-39 14-32-6Z" fill="#f2d5d2" opacity="1"/><path d="M-33-36Q-27-47-21-36L-13-24Q-21-35-33-36ZM13-24C14-39 18-54 23-52Q29-51 17-23Z" fill="#e6a4a9" opacity="1"/><path d="M-32-6C-29-14-24-18-18-20Q-24-33-33-31C-36-30-34-21-42-21C-52-22-48-39-40-44Q-26-56-14-39L-5-23Q1-24 7-22C7-36 12-63 24-60Q40-57 21-18C28-14 35-6 33 6Q31 26 0 25C-23 26-39 14-32-6Z" fill="url(#cp-gauze)" opacity="0.5"/><path d="M-32-6C-29-14-24-18-18-20Q-24-33-33-31C-36-30-34-21-42-21C-52-22-48-39-40-44Q-26-56-14-39L-5-23Q1-24 7-22C7-36 12-63 24-60Q40-57 21-18C28-14 35-6 33 6Q31 26 0 25C-23 26-39 14-32-6Z" fill="url(#cp-lint)" opacity="0.4"/><ellipse cx="-18" cy="7" rx="4.55" ry="2.83" fill="#efadb1" transform="rotate(-6 -18 7)"/><ellipse cx="18" cy="7" rx="4.55" ry="2.83" fill="#efadb1" transform="rotate(7 18 7)"/><path d="M-13 5Q-8-6-3 5Q-8 0-13 5M3 5Q8-6 13 5Q8 0 3 5" fill="#32201f" opacity="1"/><path d="M-3 8Q0 6 3 8L.6 11Q1 12 3 12Q2 14 0 12Q-2 14-3 12Q-1 12-.6 11Z" fill="#6a4240" opacity="1"/><g transform="translate(18 -20) rotate(19) scale(0.91)"><path d="M0-2Q-6-8-15-9L-14 9Q-7 9 0 3Q7 8 15 8L16-8Q9-8 0-2Z" fill="url(#rose-check)" opacity="1"/><rect x="-3.4" y="-4.1" width="7" height="8" rx="2" fill="#be6678"/></g><circle cx="26" cy="-41" r="3.8" fill="#fff9ed"/><circle cx="23" cy="-44" r="2.9" fill="#fff9ed"/></g><g transform="translate(0 6) rotate(-4) scale(1)"><rect x="-13" y="-6" width="26" height="15" rx="3" fill="#cc7589"/><path d="M-13-5H13L1 4H-1Z" fill="#fbe3eb" opacity="1"/><g transform="translate(0 3) rotate(0) scale(0.38)"><path d="M0 9C-6 5-13-1-9-6Q-5-11 0-5C8-14 16-3 0 9Z" fill="#875159" opacity="1"/></g></g><g transform="translate(-9 2) rotate(0) scale(0.32)"><path d="M-9 1C-9-9 7-11 9-1 12 10-10 11-9 1" fill="#edbeba" opacity="1"/></g><g transform="translate(9 2) rotate(0) scale(0.32)"><path d="M-9 1C-9-9 7-11 9-1 12 10-10 11-9 1" fill="#edbeba" opacity="1"/></g></g></g>
+</svg>

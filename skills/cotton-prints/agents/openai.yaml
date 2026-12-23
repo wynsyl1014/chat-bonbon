@@ -1,0 +1,4 @@
+interface:
+  display_name: "棉花布印 · Cotton Prints"
+  short_description: "绘制布印小动物与奶霜按键，制作可编辑的 SVG 聊天主题、头像和贴纸"
+  default_prompt: "请用 $cotton-prints 画一套布印小动物聊天主题，附透明贴纸和手机预览。"

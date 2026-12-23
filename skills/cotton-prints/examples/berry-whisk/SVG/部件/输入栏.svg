@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="738" height="174" viewBox="0 0 246 58">
+<defs><pattern id="cp-fleck" width="3.3" height="3.3" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+    <path d="M.3 0V3.3M0 .49H3.3" stroke="#180d08" opacity=".36" stroke-width=".47"/>
+    <path d="M2.1 0V3.3M0 2H3.3" stroke="#fff7ed" opacity=".41" stroke-width=".42"/>
+    <circle cx=".45" cy=".55" r=".61" fill="#0f0000" opacity=".4"/>
+  </pattern>
+<pattern id="cp-lint" width="96" height="96" patternUnits="userSpaceOnUse">
+    <rect width="96" height="96" filter="url(#cp-grain)"/>
+  </pattern>
+<filter id="cp-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0.18  0 0 0 0 0.11  0 0 0 0 0.09  .7 .7 .7 0 -.86"/>
+  </filter></defs>
+<defs><filter id="icing-cast" x="-40%" y="-45%" width="185%" height="200%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="2.15" dy=".7" stdDeviation="1.3" flood-color="#875159" flood-opacity=".34"/>
+    <feDropShadow dx="2.65" dy="3" stdDeviation="4.4" flood-color="#875159" flood-opacity=".17"/>
+  </filter>
+<filter id="icing-pillow" x="-40%" y="-50%" width="190%" height="205%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4.6" result="wide"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.45" result="small"/>
+    <feOffset in="wide" dx="-3.65" dy="-6"/>
+    <feComposite in="SourceAlpha" operator="out" result="shadeMask"/>
+    <feFlood flood-color="#875159" flood-opacity=".21"/>
+    <feComposite in2="shadeMask" operator="in" result="shade"/>
+    <feOffset in="small" dx="-1.45" dy="-.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="edgeMask"/>
+    <feFlood flood-color="#875159" flood-opacity=".21"/>
+    <feComposite in2="edgeMask" operator="in" result="edge"/>
+    <feOffset in="wide" dx="3" dy="4.6"/>
+    <feComposite in="SourceAlpha" operator="out" result="lightMask"/>
+    <feFlood flood-color="#fff" flood-opacity=".78"/>
+    <feComposite in2="lightMask" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="edge"/><feMergeNode in="light"/></feMerge>
+  </filter>
+<linearGradient id="icing-vanilla" x2="0.2" y2="1"><stop stop-color="#fffefd"/><stop offset="0.58" stop-color="#fffdfb"/><stop offset="1" stop-color="#f7f1ec"/></linearGradient></defs><g transform="translate(6 6) rotate(0) scale(1)"><g transform="translate(4 5) rotate(0) scale(1)"><g filter="url(#icing-cast)"><g filter="url(#icing-pillow)"><path d="M17 0H209C219.71 0 226 6.29 226 17V20C226 30.71 219.71 37 209 37H17C6.29 37 0 30.71 0 20V17C0 6.29 6.29 0 17 0Z" fill="url(#icing-vanilla)" opacity="1"/></g></g></g><g transform="translate(206 23) rotate(-2) scale(0.86)"><g transform="translate(0 0) rotate(12) scale(1)"><path d="M-15-10Q-15-16-8-16H8Q15-16 15-9V7L7 15H-8Q-15 15-15 9Z" fill="#efb5c2" opacity="1"/><g transform="translate(-1 -1) rotate(-7) scale(0.69)"><g transform="translate(0 0) rotate(0) scale(1.47)"><path d="M-10-5Q-10-11 0-10Q12-10 10-1Q6 11 1 12Q-6 12-10-5Z" fill="#d96774" opacity="1"/><ellipse cx="-5" cy="-3" rx="0.9" ry="1.4" fill="#ffe5c3" transform="rotate(0 -5 -3)"/><ellipse cx="1" cy="-4" rx="0.9" ry="1.4" fill="#ffe5c3" transform="rotate(0 1 -4)"/><ellipse cx="6" cy="-1" rx="0.9" ry="1.4" fill="#ffe5c3" transform="rotate(0 6 -1)"/><ellipse cx="-3" cy="3" rx="0.9" ry="1.4" fill="#ffe5c3" transform="rotate(0 -3 3)"/><ellipse cx="2" cy="6" rx="0.9" ry="1.4" fill="#ffe5c3" transform="rotate(0 2 6)"/><path d="M-10-5Q-10-11 0-10Q12-10 10-1Q6 11 1 12Q-6 12-10-5Z" fill="url(#cp-fleck)" opacity="0.25"/><path d="M-10-5Q-10-11 0-10Q12-10 10-1Q6 11 1 12Q-6 12-10-5Z" fill="url(#cp-lint)" opacity="0.4"/><path d="M0-8Q-7-14-10-9L-5-7-8-4Q-4-4-1-6L2-3 3-7 10-7Q6-12 2-9L4-14 1-14Z" fill="#8eac81" opacity="1"/></g><ellipse cx="-4" cy="0" rx="1.4" ry="2.2" fill="#32201f" transform="rotate(-3 -4 0)"/><ellipse cx="4" cy="0" rx="1.4" ry="2.2" fill="#32201f" transform="rotate(2 4 0)"/><path d="M-2 3Q0 5 2 3Q0 8-2 3Z" fill="#32201f" opacity="1"/></g><path d="M15 7H10Q7 7 7 10V15Z" fill="#fff9ed" opacity="1"/></g></g></g>
+</svg>

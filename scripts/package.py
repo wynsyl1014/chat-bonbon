@@ -20,8 +20,8 @@ def pack(name):
         for f in files:
             bundle.write(skill / f, f"{name}/{f}")
 
-    if name == "cocoa-crayons":
-        # 轻量包保留 SKILL.md 用到的两张笔触参照，整页示例由整盒提供。
+    if name in ("cocoa-crayons", "cotton-prints"):
+        # 单独的画笔包保留 SKILL.md 引用的全部素材。
         with ZipFile(out / f"{name}-skill.zip", "w", ZIP_DEFLATED) as bundle:
             for f in files:
                 if not f.startswith("examples/") and f not in ("README.md", "references/stickers.png"):
@@ -37,12 +37,19 @@ def pack(name):
                 data = (skill / f).read_bytes()
                 if name == "milky-doodles" and f.endswith(".mjs"):
                     data = data.replace(b"../../../assets/pen.mjs", b"./pen.mjs")
+                if name == "cotton-prints" and f.endswith(".mjs"):
+                    data = data.replace(b"../../../assets/", b"./assets/").replace(
+                        b"../../../references/", b"./references/")
                 bundle.writestr(f.removeprefix("examples/"), data)
+            if name == "cotton-prints":
+                folder = example + "/source/"
+                for f in ("assets/cotton.mjs", "references/five/friends.mjs"):
+                    bundle.write(skill / f, folder + f)
             if name == "milky-doodles":
                 bundle.write(skill / "assets/pen.mjs", example + "/source/pen.mjs")
 
 
-skills = ("milky-doodles", "cocoa-crayons")
+skills = ("milky-doodles", "cocoa-crayons", "cotton-prints")
 parser = ArgumentParser(description=__doc__)
 parser.add_argument("skill", nargs="?", choices=skills)
 selected = parser.parse_args().skill

@@ -3,6 +3,18 @@
 <p align="center"><b>聊天糖果盒</b>　给聊天窗口挑一颗糖。</p>
 <p align="center">手绘气泡、壁纸、表情和小控件，可以整套带走，也可以只挑一件。</p>
 
+## 04　[棉花布印 · Cotton Prints](skills/cotton-prints/)
+
+草莓兔做了一只奶油蛋糕。蛋糕上少了一小朵奶油，兔子耳朵上刚好多了一朵。
+
+<p align="center">
+  <a href="skills/cotton-prints/examples/berry-whisk/"><img src="skills/cotton-prints/examples/berry-whisk/PNG/整图/聊天.png" width="340" alt="奶油耳朵，草莓兔和小莓果在柔粉色的甜点店里聊天"></a>
+</p>
+
+**[整盒下载 · 画笔、五只小动物和奶油耳朵](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.0/cotton-prints.zip)**　｜　[只拿 Skill 和小动物](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.0/cotton-prints-skill.zip)　｜　[只拿兔兔主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.4.0/berry-whisk.zip)
+
+打开[奶油耳朵](skills/cotton-prints/examples/berry-whisk/)的 `index.html`，点输入栏里的小莓果，送一杯草莓冰淇淋苏打。也可以去[五只新朋友](skills/cotton-prints/#五只新朋友)里挑一枚头像、表情或奶霜键。
+
 ## 03　[气泡实验室 · Bubble Lab](bubbles/)
 
 小熊还没睡醒，两颗糖已经聊开了。小猫趴在句尾，想说的话一眨眼就不见了。
@@ -66,10 +78,12 @@
 
 ## 轮到你画了
 
-把解压后的 `cocoa-crayons` 或 `milky-doodles` 文件夹交给能读文件、运行 Node.js 的 AI，试着对它说一句话。
+把解压后的 `cotton-prints`、`cocoa-crayons` 或 `milky-doodles` 文件夹交给能读文件、运行 Node.js 的 AI，试着对它说一句话。
+
+> 用棉花布印画一只藏在奶油泡芙里的小白兔。先露出一只耳朵，再把两只爪子搭上来。
 
 > 用可可蜡笔画一只在海边开花店的小鸭。风把花瓣全吹走了，它用翅膀按着最后一朵。
 
 > 用奶色铅笔画一套小水獭聊天主题。它总想把贝壳装进肚皮上的口袋，可它根本没有口袋。想要奶紫色的河水，杏色的气泡。
 
-[可可蜡笔](skills/cocoa-crayons/README.md)和[奶色铅笔](skills/milky-doodles/README.md)各有一份使用说明，给 AI 的画法都写在各自的 `SKILL.md` 里。
+[棉花布印](skills/cotton-prints/README.md)、[可可蜡笔](skills/cocoa-crayons/README.md)和[奶色铅笔](skills/milky-doodles/README.md)各有一份使用说明，给 AI 的画法都写在各自的 `SKILL.md` 里。

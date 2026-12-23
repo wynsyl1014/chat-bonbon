@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="664" height="224" viewBox="0 0 166 56">
+<defs></defs>
+<defs><pattern id="rose-check" width="9" height="9" viewBox="0 0 14 14"
+      patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+    <rect width="14" height="14" fill="#d67d8d"/>
+    <path d="M0 0H7V14H0ZM0 0H14V7H0Z" fill="#f4b9c2" opacity=".74" fill-rule="evenodd"/>
+    <path d="M0 0H7V7H0Z" fill="#fffaf3" opacity=".98"/>
+  </pattern></defs><defs></defs><defs>
+    <linearGradient id="roseMist" x2=".18" y2="1">
+      <stop stop-color="#fffafa"/><stop offset=".45" stop-color="#f7ebef"/><stop offset="1" stop-color="#eedbe3"/>
+    </linearGradient>
+    <filter id="roseLift" x="-25%" y="-40%" width="150%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.8" result="soft"/>
+      <feOffset in="soft" dx="-2.2" dy="-3.4"/>
+      <feComposite in="SourceAlpha" operator="out" result="lower"/>
+      <feFlood flood-color="#946b7e" flood-opacity=".10"/>
+      <feComposite in2="lower" operator="in" result="shade"/>
+      <feOffset in="soft" dx="1.5" dy="3.2"/>
+      <feComposite in="SourceAlpha" operator="out" result="upper"/>
+      <feFlood flood-color="#fff" flood-opacity=".52"/>
+      <feComposite in2="upper" operator="in" result="light"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>
+      <feDropShadow dx=".5" dy="1.35" stdDeviation="1.3" flood-color="#946b7e" flood-opacity=".15"/>
+    </filter>
+  </defs><g transform="translate(10 9) rotate(0) scale(1)"><g filter="url(#roseLift)"><rect x="0" y="0" width="146" height="35" rx="16.5" fill="url(#roseMist)"/></g><g transform="translate(146 0)"><g transform="translate(-1 2) rotate(14) scale(0.44)"><path d="M0-2Q-6-8-15-9L-14 9Q-7 9 0 3Q7 8 15 8L16-8Q9-8 0-2Z" fill="url(#rose-check)" opacity="1"/><rect x="-3.4" y="-4.1" width="7" height="8" rx="2" fill="#bf7983"/></g></g><g transform="translate(0 35)"><g transform="translate(3 -3) rotate(-19) scale(0.32)"><path d="M0 9C-6 5-13-1-9-6Q-5-11 0-5C8-14 16-3 0 9Z" fill="#db8499" opacity="1"/></g></g><g transform="translate(146 35)"></g></g>
+</svg>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>THEME_NAME · 棉花布印</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--pale:PALE;--deep:DEEP;--accent:ACCENT;--surface:SURFACE;color-scheme:light;font:14px/1.4 ui-rounded,-apple-system,"PingFang SC",sans-serif;color:#62483c}
+body{margin:0;background:linear-gradient(125deg,var(--surface),#fffdf9 65%,var(--pale));height:100dvh;display:grid;place-items:center}
+button,input,a{appearance:none;cursor:pointer;color:inherit;font:inherit;background:transparent;padding:0;border:0;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button:active{transform:scale(.964)}
+input{cursor:text;outline:none}
+main{display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,80px);width:100%;max-width:1350px;height:100%;overflow:hidden}
+#phone{height:min(96dvh,874px);width:clamp(354px,44.2dvh,402px);display:flex;flex-direction:column;isolation:isolate;position:relative;overflow:hidden;border-radius:32px;box-shadow:0 10px 40px #78564d20,0 0 0 5px #fff;background:#fffdfa;container-type:inline-size}
+svg{display:block;width:100%;overflow:visible}
+#stage{position:absolute;inset:0;height:100%;z-index:-1}
+header,footer{position:relative;flex:none}
+#log{margin-bottom:15.5cqw;min-height:0;overflow:auto;flex:auto;overscroll-behavior:contain;scrollbar-width:none}
+#log::-webkit-scrollbar{display:none}
+header button,footer button,footer input{position:absolute;top:9.8cqw;left:3cqw;width:11.5cqw;height:11.5cqw;border-radius:17px}
+#name{left:27cqw;width:46cqw}
+#manage{left:auto;right:3cqw}
+footer button,footer input{top:3.8cqw}
+#speaker{left:2cqw}#more{left:74.5cqw}#send{left:86.5cqw}
+footer input{left:18.8cqw;width:41cqw;font-size:16px;color:#543f34}
+#faces{left:60.5cqw}
+#phone:has(#tray:not([hidden])) #log{margin-bottom:0}
+ #tray{flex:none;padding:10px 12px max(14px,env(safe-area-inset-bottom));background:#fffdf9;max-height:31dvh;overflow:auto;overscroll-behavior:contain}
+#tray:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#tray img{width:90%;display:block;margin:0 auto}#tray .mini img{width:46px}
+#tray button{font-size:12px}
+article{padding:20px 14px 25px;max-height:100%;max-width:720px;width:53vw;overflow:auto;overscroll-behavior:contain}
+.heading,.nav,.toolbar,#details{display:flex;align-items:center;gap:9px}
+h1{margin:0;font:italic bold clamp(35px,4.65vw,65px)/1 Georgia,serif;color:var(--deep)}
+h2{font-size:18px;letter-spacing:.14em;margin:8px 0}
+h2 span{color:var(--accent);font-size:14px}
+.heading img{width:17%;margin-left:auto}
+#dismiss{display:none}
+.nav{margin:15px 0 18px}
+.chip,#audio,.toolbar a,.toolbar button{font-size:14px;line-height:20px;padding:8px 15px;border-radius:17px;font-weight:500;background:var(--pale);white-space:nowrap}
+.chip[aria-pressed=true],.solid,.toolbar .solid{background:var(--deep);color:white}
+#audio{margin-left:auto;background:none;color:var(--deep);padding:8px 5px}
+#album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#album button{min-width:0;position:relative;border-radius:22px;display:flex;align-items:center;flex-direction:column;padding:4px 0 9px;gap:4px;font-size:13px}
+#album button[aria-pressed=true]{background:#ffffffe6;box-shadow:0 5px 23px #663c3615}
+#album button[aria-pressed=true]:before{content:"♥";position:absolute;color:var(--accent);top:7px;left:10px}
+#album img{height:clamp(68px,10.4dvh,115px);width:97%;object-fit:contain}
+#album[data-group="按键"] img{height:clamp(49px,9.2dvh,77px);width:76%}
+#album[data-group="茶点"],#album[data-group="部件"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#album[data-group="部件"] img{height:clamp(68px,10dvh,94px);width:87%}
+#album[data-group="整图"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#album[data-group="整图"] img{height:24dvh;width:91%}
+#details{margin:20px 0 0;justify-content:space-between}
+#picked{font-size:16px}
+#hint{margin:10px 0 0;color:var(--deep);font-size:13px}
+.toolbar{flex-wrap:wrap}
+.toolbar strong{margin-right:auto}
+dialog{padding:20px;border-radius:24px;border:none;color:inherit;background:#fffdf9}
+dialog::backdrop{background:#4e302952;backdrop-filter:blur(6px)}
+#photo{width:min(94vw,710px)}#big{width:100%;height:68dvh;object-fit:contain;display:block;margin:15px auto}
+#rename{width:min(90vw,340px)}#rename input{width:100%;padding:10px 14px;border-radius:15px;background:var(--pale);font-size:16px;margin:15px 0}
+#rename .toolbar{justify-content:flex-end}
+@media(max-width:900px){
+ article{padding:14px 10px}
+ .nav,.toolbar{gap:5px}.chip,#audio,.toolbar a,.toolbar button{padding:7px 11px;font-size:13px}
+}
+@media(max-width:800px){
+ #phone{width:min(100vw,460px);height:100dvh;border-radius:0}
+ article{display:none}
+ article.show{display:block;position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,460px);max-height:92dvh;border-radius:25px 25px 0 0;padding:19px 12px max(24px,env(safe-area-inset-bottom));background:#fffbf8;box-shadow:0 0 0 140vmax #5c3d393b}
+ #dismiss{display:block;margin-left:auto;padding:5px 13px;background:var(--pale);border-radius:19px;font-size:20px}
+ .heading img{display:none}
+ h1{font-size:30px}h2{font-size:15px}
+ #album img{height:18vw;max-height:86px}
+ #album button{font-size:12px}
+ #album button[aria-pressed=true]:before{left:3px;top:0}
+ .nav{margin:8px 0 15px;justify-content:space-between;gap:3px}
+ .nav .chip,#audio{padding:7px 2.25vw;font-size:12px}
+ #picked{font-size:14px}
+ #audio{margin-left:0}
+ #photo{padding:12px}
+}
+</style>
+<main>
+<section id="phone" aria-label="聊天试样">
+<svg id="stage" viewBox="0 0 402 874" preserveAspectRatio="none"><!--BACK--></svg>
+<header>
+<svg viewBox="0 0 402 115"><!--TOP--><text id="remark" x="201" y="67" fill="DEEP" text-anchor="middle" style="font:italic bold 18px Georgia,serif"></text></svg>
+<button type="button" id="back" aria-label="看手机壁纸"></button><button id="name" aria-label="改备注"></button><button id="manage" aria-label="打开素材册"></button>
+</header>
+<div id="log"><svg id="thread" role="group" aria-label="聊天记录" aria-live="polite" viewBox="0 0 402 HEIGHT"><!--ROWS--></svg></div>
+<footer>
+<svg viewBox="0 0 402 95"><!--BOTTOM--></svg>
+<form id="compose"><button type="button" id="speaker" aria-label="插入语音示例"></button>
+<input id="draft" placeholder="写给你…" aria-label="写消息" enterkeyhint="send" autocomplete="off">
+<button type="button" id="faces" aria-label="发表情"></button><button id="more" type="button" aria-label="更多"></button><button id="send" aria-label="试发"></button></form>
+</footer>
+<div id="tray" hidden></div>
+</section>
+<article>
+<div class="heading"><div><h1>ENGLISH</h1><h2>THEME_NAME <span>♥ 棉花布印</span></h2></div><img src="SVG/部件/PARTNER.svg" alt=""><button id="dismiss" aria-label="回到聊天">×</button></div>
+<div class="nav"></div>
+<div id="album"></div>
+<div id="details"><strong id="picked"></strong><div class="toolbar"><button class="solid" id="zoom">放大</button><a>SVG</a><a>PNG</a></div></div>
+<p id="hint"></p>
+</article>
+</main>
+<dialog id="rename"><form method="dialog"><strong>聊天备注</strong><input maxlength="18" aria-label="新备注" autocomplete="off"><div class="toolbar"><button value="cancel">取消</button><button class="solid" value="ok">保存</button></div></form></dialog>
+<dialog id="photo"><div class="toolbar"><strong></strong><a>SVG</a><a>PNG</a><button class="solid" id="close">收起</button></div><img id="big" alt=""></dialog>
+<script>
+/*DATA*/
+/*UI*/
+</script>
+</html>
