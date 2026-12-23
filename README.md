@@ -1,0 +1,34 @@
+<p align="center"><img src="docs/bonbon.svg" width="100%" alt="Chat Bonbon · 聊天糖果盒"></p>
+
+<p align="center"><b>聊天糖果盒</b>　给聊天窗口挑一颗糖。</p>
+<p align="center">手绘气泡、壁纸、表情和小控件，可以整套带走，也可以只挑一件。</p>
+
+## 01　奶色铅笔 · Milky Doodles
+
+小海豹吹出一颗星星，鸭鸭老师走上讲台，仓鼠邮差摸了摸自己鼓鼓的左脸颊。三套聊天主题，都用[同一支 SVG 铅笔](skills/milky-doodles/assets/pen.mjs)画出来。
+
+**[整盒下载 · 一个 Skill 和三套完整主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.1.0/milky-doodles.zip)**　｜　[跟着画](skills/milky-doodles/README.md)　｜　[看 36 枚表情](skills/milky-doodles/references/stickers.png)
+
+<p align="center">
+  <a href="skills/milky-doodles/examples/bobo-sea/"><img width="32%" src="skills/milky-doodles/examples/bobo-sea/chat-preview.png" alt="啵啵海，奶蓝海面上两只小海豹在吹星星"></a>
+  <a href="skills/milky-doodles/examples/duck-class/"><img width="32%" src="skills/milky-doodles/examples/duck-class/chat-preview.png" alt="小鸭下课啦，鸭鸭老师站在自己的黑板肖像旁"></a>
+  <a href="skills/milky-doodles/examples/guazi-post/"><img width="32%" src="skills/milky-doodles/examples/guazi-post/chat-preview.png" alt="瓜子邮局，芝麻在草地上的邮筒旁等信"></a>
+</p>
+
+| 选一套 | 打开看看 | 单独下载 |
+| --- | --- | --- |
+| [啵啵海](skills/milky-doodles/examples/bobo-sea/) | 奶蓝海水，淡粉气泡。小星悄悄给星星亲上了一颗心。 | [海豹 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.1.0/bobo-sea.zip) |
+| [小鸭下课啦](skills/milky-doodles/examples/duck-class/) | 薄荷绿教室，布丁黄气泡。鸭鸭老师转了个身，黑板上的肖像还是一个圆。 | [小鸭 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.1.0/duck-class.zip) |
+| [瓜子邮局](skills/milky-doodles/examples/guazi-post/) | 草地和奶油黄信封。栗子跑了一路，信还藏在腮帮子里。 | [仓鼠 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.1.0/guazi-post.zip) |
+
+解压后，用浏览器打开主题里的 `index.html`。海豹和小鸭可以试发消息、换备注、翻素材册。仓鼠可以点开聊天样张和素材总览看大图。每套都附 SVG 原稿、透明 PNG 表情和 PNG 壁纸。
+
+## 轮到你画了
+
+把解压后的 `milky-doodles` 文件夹交给能读文件、运行 Node.js 的 AI，试着对它说一句话。
+
+> 用奶色铅笔画一套小水獭聊天主题。它总想把贝壳装进肚皮上的口袋，可它根本没有口袋。想要奶紫色的河水，杏色的气泡。
+
+[使用说明](skills/milky-doodles/README.md)里写了怎么描述小动物的长相、动作和配色。[SKILL.md](skills/milky-doodles/SKILL.md) 里是给 AI 的画法。
+
+![三十六枚小表情，从上到下是小海豹、鸭鸭老师和仓鼠邮差](skills/milky-doodles/references/stickers.png)

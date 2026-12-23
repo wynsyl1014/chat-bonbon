@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 117" width="1260" height="351" fill="none" stroke="#535767" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<title>小心心底纸</title>
+<defs>
+<pattern id="hearts" width="42" height="39" patternUnits="userSpaceOnUse">
+  <path fill="#c2d3de" stroke="none" d="M9 10 C4 6 7 4 9 6 C12 4 14 7 9 10 M30 30 C26 28 27 24 30 26 C33 24 35 27 30 30"/>
+</pattern>
+<g id="paper">
+  <rect width="420" height="117" fill="#fffdfa" stroke="none"/>
+  <rect width="420" height="117" fill="url(#hearts)" opacity=".74" stroke="none"/>
+</g>
+</defs>
+<use href="#paper"/>
+</svg>

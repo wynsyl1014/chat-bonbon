@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小鸭下课啦 · Chat Bonbon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#474d53;background:#f9faf6;font:16px/1.5 ui-rounded,"PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;margin:0;border:0;background:none;padding:0}
+button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active,.piece:active{transform:scale(.94)}
+:is(button,a,input):focus-visible{outline:2px solid #64947f;outline-offset:1px}
+svg{display:block;flex:none;overflow:visible;fill:none;stroke:__INK__;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.library{position:absolute;width:0;height:0;overflow:hidden}
+main{width:min(100%,460px);margin:auto;position:relative;background:__SKY__;isolation:isolate;overflow:hidden;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.wall{position:absolute;inset:0;overflow:hidden;z-index:-1}
+.wall svg{width:100%;height:100%}
+.paper{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:hidden}
+header,footer{position:relative;isolation:isolate;display:flex;align-items:center;flex:none}
+header{justify-content:space-between;padding:calc(env(safe-area-inset-top) + 8px) 11px 9px;border-bottom:1px solid #bcdcc2}
+.key{width:44px;height:44px;flex:none}
+.key svg{width:100%;height:100%}
+.plate{position:relative;width:184px;height:52px;display:grid;place-items:center}
+.plate svg{position:absolute;width:100%;inset:0;z-index:-1}
+.plate span{max-width:84px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:18px;font-weight:650;letter-spacing:.035em;color:#4e595d;padding-top:4px}
+#log{flex:1;overflow:auto;min-height:0;scrollbar-width:none;padding:17px 21px 32px;overscroll-behavior:contain}
+#log::-webkit-scrollbar,#catalog::-webkit-scrollbar{display:none}
+.stamp{display:flex;gap:10px;justify-content:center;align-items:center;color:#6e8d79;font-size:12px;font-weight:500;letter-spacing:.04em}
+.stamp svg{width:15px;height:15px}
+.row{display:flex;margin-top:clamp(26px,3.8dvh,36px);align-items:center}
+.row.B{justify-content:flex-end}
+.message{position:relative;isolation:isolate;min-width:49px;max-width:86%;padding:8px 14px;font-size:14px;line-height:20px;letter-spacing:.018em;overflow-wrap:anywhere;white-space:pre-wrap;font-weight:450}
+.message>svg,.field>.edge{position:absolute;z-index:-1;width:100%;height:100%;inset:0;pointer-events:none}
+.row.photo{margin-top:10px}
+.photo svg{width:103px;height:auto}
+.photo+.row{margin-top:23px}
+footer{padding:12px 9px max(18px,env(safe-area-inset-bottom));gap:4px;border-top:1px solid #bcdcc2}
+.field{position:relative;flex:1;min-width:0;isolation:isolate}
+.field .nap{position:absolute;width:50px;height:auto;right:10px;bottom:calc(100% - 5px);pointer-events:none}
+.field input{display:block;height:38px;border-radius:17px;width:100%;padding:1px 13px;font-size:16px}
+input::placeholder{font-size:14px;letter-spacing:.05em;color:#899c8f}
+.tray{background:__SKY__;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;padding:16px 14px max(22px,env(safe-area-inset-bottom));flex:none;max-height:40dvh;overflow:auto}
+.tray svg{width:100%;height:auto}
+.view-wall header,.view-wall section,.view-wall form{visibility:hidden}
+.view-wall .wall{z-index:6;cursor:pointer}
+#catalog{position:absolute;inset:0;background:__SKY__;z-index:3;overflow-y:auto;scrollbar-width:none}
+.catalog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:#fffef8;border-bottom:1px solid #bddabe}
+h1{font-size:17px;letter-spacing:.04em;margin:0}
+.return{font-weight:600;font-size:15px;color:#4b715e;min-height:44px}
+.sub{font-size:12px;letter-spacing:.03em;color:#647b71}
+#catalog h2{margin:22px 24px 6px;font-size:15px;font-weight:600;letter-spacing:.06em}
+.set{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;padding:12px 18px 10px}
+.piece{color:#50675c;text-align:center;font-size:12px;text-decoration:none;display:grid;grid-template-rows:77px auto;gap:6px;align-items:center;min-width:0}
+.piece>svg{width:100%;height:100%;max-width:96px;justify-self:center;overflow:hidden}
+.band,.wide{grid-column:span 3}
+.band>svg{max-width:220px}
+.wide>svg{max-width:250px}
+.small svg{width:52px;height:52px}
+.scenes{grid-template-columns:1fr 1.25fr}
+.scenes .piece{grid-template-rows:230px auto}
+.scenes svg{max-width:100%}
+.scenes .piece:first-child svg{width:106px;outline:1px solid #bbd5c2}
+#catalog .set:last-child{padding-bottom:48px}
+dialog{width:min(84vw,320px);background:#fffef8;color:inherit;border-radius:20px;border:1px solid #b3cfb8;padding:20px}
+dialog::backdrop{background:#4859494d}
+dialog input{display:block;border:1px solid #98bca6;border-radius:12px;width:100%;padding:8px 12px;margin:12px auto}
+dialog div{text-align:right}dialog button{padding:5px 10px}
+@media(max-height:800px){.row{margin-top:27px}.row.photo{margin-top:6px}.photo svg{width:88px}.photo+.row{margin-top:21px}#log{padding-top:12px}}
+@media(max-height:745px){header{padding-block:calc(env(safe-area-inset-top) + 3px) 4px}.row{margin-top:24px}.photo svg{width:79px}.stamp{display:none}#log{padding-top:6px}footer{padding-top:10px;padding-bottom:max(11px,env(safe-area-inset-bottom))}}
+@media(max-width:350px){#log{padding-inline:14px}.message{max-width:94%}}
+@media(min-width:540px){body{display:grid;min-height:100dvh;place-items:center}main{width:402px;height:min(874px,100dvh);border-radius:28px}}
+</style>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>__ART__</defs></svg>
+<main aria-label="小鸭下课啦 · 离线聊天">
+  <button class="wall" aria-label="返回聊天" disabled><svg viewBox="0 0 402 874" preserveAspectRatio="xMidYMax meet"><use href="#wall"/></svg></button>
+  <header>
+    <svg class="paper" viewBox="0 0 420 117" preserveAspectRatio="xMidYMid slice"><use href="#paper"/></svg>
+    <button class="key" id="backKey" aria-label="单看壁纸"><svg viewBox="-22 -22 44 44"><use href="#back"/></svg></button>
+    <button class="plate" id="rename" aria-label="改备注"><svg viewBox="-92 -26 184 52"><use href="#nameplate"/></svg><span>鸭鸭老师</span></button>
+    <button class="key" id="menuKey" aria-label="打开素材册"><svg viewBox="-22 -22 44 44"><use href="#menu"/></svg></button>
+  </header>
+  <section id="log" aria-label="聊天示例" role="log">
+    <div class="stamp"><svg viewBox="-11 -11 22 22"><use href="#daisy"/></svg>今天 16:30<svg viewBox="-11 -11 22 22"><use href="#daisy"/></svg></div>
+  </section>
+  <form id="compose">
+    <footer>
+      <svg class="paper" viewBox="0 0 420 117" preserveAspectRatio="xMidYMid slice"><use href="#paper"/></svg>
+      <button type="button" class="key" id="voice" aria-label="试放语音气泡"><svg viewBox="-22 -22 44 44"><use href="#mic"/></svg></button>
+      <div class="field"><svg class="nap" viewBox="-64 -56 128 112"><use href="#nap"/></svg><svg class="edge"></svg><input id="words" autocomplete="off" placeholder="传张小纸条…" enterkeyhint="send" aria-label="本地试写"></div>
+      <button type="button" class="key" id="moreKey" aria-label="表情" aria-controls="tray" aria-expanded="false"><svg viewBox="-22 -22 44 44"><use href="#more"/></svg></button>
+      <button class="key" aria-label="发送到预览"><svg viewBox="-22 -22 44 44"><use href="#send"/></svg></button>
+    </footer>
+    <section aria-label="表情盘" id="tray" class="tray" hidden></section>
+  </form>
+  <article id="catalog" aria-label="素材册" hidden>
+    <div class="catalog-head"><h1>小鸭下课啦</h1><span class="sub">轻点保存 SVG</span><button class="return" id="chatKey">看聊天</button></div>
+  </article>
+</main>
+<dialog><form method="dialog"><label>聊天备注<input maxlength="20" name="nick" required></label><div><button formnovalidate value="cancel">取消</button><button value="ok">好啦</button></div></form></dialog>
+<template id="bubbleA"><svg aria-hidden="true">__A__</svg></template>
+<template id="bubbleB"><svg aria-hidden="true">__B__</svg></template>
+<script>
+__PEN__
+const art=__ITEMS__, colors=__COLORS__
+const $=q=>document.querySelector(q)
+const log=$('#log'), tray=$('#tray'), words=$('#words'), book=$('#catalog')
+const drawEdges=new ResizeObserver(entries=>{
+  for(const {target} of entries){
+    const {width,height}=target.getBoundingClientRect()
+    const side=target.dataset.side
+    target.querySelector('.edge').innerHTML=side ? outline(width,height,side,colors[side],'__INK__') : outline(width,height,'A','#fff','#89ab99')
+  }
+})
+drawEdges.observe($('.field'))
+function sticker(id) {
+  return '<svg aria-hidden="true" viewBox="-64 -56 128 112"><use href="#'+id+'"/></svg>'
+}
+function add(side,value,image=false) {
+  const row=document.createElement('div')
+  row.className='row '+side
+  if(image){
+    row.classList.add('photo')
+    row.innerHTML=sticker(value)
+    row.setAttribute('aria-label',art.find(i=>i.id===value).label)
+  } else {
+    const box=document.createElement('div')
+    box.className='message'
+    box.dataset.side=side
+    if([...value].length===1) box.style.textAlign="center"
+    box.append($('#bubble'+side).content.cloneNode(true),value)
+    row.append(box)
+    drawEdges.observe(box)
+  }
+  log.append(row)
+}
+add('A','团子，黑板上怎么就画了个圆？')
+add('B','是老师的小肚子呀。')
+add('A','excuse',true)
+add('A','团子同学，老师刚才侧过身了。\n你怎么连画都不用改？！')
+add('B','改啦！')
+add('B','还给你添了副眼镜呢。')
+function toggleTray(open){
+  tray.hidden=!open
+  $('#moreKey').setAttribute('aria-expanded',String(open))
+}
+function send(value,image=false){
+  add('B',value,image)
+  toggleTray(false)
+  log.scrollTop=log.scrollHeight
+}
+$('#compose').onsubmit=e=>{
+  e.preventDefault()
+  if(!words.value.trim()) { words.focus(); return }
+  send(words.value.trim())
+  words.value=''
+}
+$('#voice').onclick=()=>send('ııIııIııIıı  5″')
+$('#moreKey').onclick=()=>{
+  toggleTray(tray.hidden)
+  log.scrollTop=log.scrollHeight
+}
+words.onfocus=()=>toggleTray(false)
+for(const item of art.filter(it=>it.folder==='表情')){
+  const b=document.createElement('button')
+  b.type='button'
+  b.innerHTML=sticker(item.id)
+  b.ariaLabel=item.label
+  b.onclick=()=>send(item.id,true)
+  tray.append(b)
+}
+const dialog=$('dialog'), nick=dialog.querySelector('input'), title=$('.plate span')
+$('#rename').onclick=()=>{ nick.value=title.textContent;dialog.showModal() }
+dialog.onclose=()=>{ if(dialog.returnValue==='ok' && nick.value.trim()) title.textContent=nick.value.trim() }
+for(const folder of ['表情','气泡','控件','头像','壁纸']){
+  const head=document.createElement('h2'), group=document.createElement('div')
+  head.textContent=folder
+  group.className='set'+(folder==='壁纸'?' scenes':'')
+  for(const item of art.filter(it=>it.folder===folder)){
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([item.svg],{type:'image/svg+xml'}))
+    a.download=item.label+'.svg'
+    const type=item.id.startsWith('bubble')?'wide':['nameplate','paper','thinking'].includes(item.id)?'band':folder==='控件'?'small':''
+    a.className='piece '+type
+    a.innerHTML=item.mark+'<span>'+item.label+'</span>'
+    group.append(a)
+  }
+  book.append(head,group)
+}
+$('#backKey').onclick=()=>{location.hash='wallpaper'}
+$('.wall').onclick=()=>{location.hash='chat'}
+$('#menuKey').onclick=()=>{location.hash='book'}
+$('#chatKey').onclick=()=>{location.hash='chat'}
+function route(){
+  const wall=location.hash==='#wallpaper'
+  $('main').classList.toggle('view-wall',wall)
+  $('.wall').disabled=!wall
+  book.hidden=location.hash!=='#book'
+  if(location.hash==='#tray')toggleTray(true)
+}
+onhashchange=route
+route()
+</script>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 117" width="1260" height="351" fill="none" stroke="#555965" stroke-linecap="round" stroke-linejoin="round">
+<title>方格本</title>
+<defs><g id="paper"><rect fill="#fffef8" stroke="none" width="420" height="117"/>
+<g stroke="#dcebdc" stroke-width=".68"><path d="M0 0 v117"/><path d="M16 0 v117"/><path d="M32 0 v117"/><path d="M48 0 v117"/><path d="M64 0 v117"/><path d="M80 0 v117"/><path d="M96 0 v117"/><path d="M112 0 v117"/><path d="M128 0 v117"/><path d="M144 0 v117"/><path d="M160 0 v117"/><path d="M176 0 v117"/><path d="M192 0 v117"/><path d="M208 0 v117"/><path d="M224 0 v117"/><path d="M240 0 v117"/><path d="M256 0 v117"/><path d="M272 0 v117"/><path d="M288 0 v117"/><path d="M304 0 v117"/><path d="M320 0 v117"/><path d="M336 0 v117"/><path d="M352 0 v117"/><path d="M368 0 v117"/><path d="M384 0 v117"/><path d="M400 0 v117"/><path d="M416 0 v117"/><path d="M432 0 v117"/><path d="M0 3 h420"/><path d="M0 19 h420"/><path d="M0 35 h420"/><path d="M0 51 h420"/><path d="M0 67 h420"/><path d="M0 83 h420"/><path d="M0 99 h420"/><path d="M0 115 h420"/></g>
+<ellipse stroke="none" cx="16" cy="51" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="48" cy="67" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="80" cy="51" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="112" cy="67" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="144" cy="51" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="176" cy="67" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="208" cy="51" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="240" cy="67" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="272" cy="51" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="304" cy="67" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="336" cy="51" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="368" cy="67" rx="1.43" ry="1.43" fill="#b7dabe"/>
+<ellipse stroke="none" cx="400" cy="51" rx="1.43" ry="1.43" fill="#b7dabe"/></g></defs>
+<g transform="translate(0 0) rotate(0) scale(1)"><use href="#paper"/></g>
+</svg>
