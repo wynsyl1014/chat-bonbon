@@ -23,7 +23,7 @@
 
 ## 03　[气泡实验室 · Bubble Lab](bubbles/)
 
-小熊还没睡醒，两颗糖已经聊开了。小猫趴在句尾，想说的话一眨眼就不见了。
+[初雪被窝](bubbles/pairs/snow/)的奶霜上落了一层雪。小熊还没睡醒，两颗糖已经聊开了。小猫趴在句尾，想说的话一眨眼就不见了。
 
 <p align="center">
   <a href="bubbles/">
@@ -34,9 +34,9 @@
   </a>
 </p>
 
-<p align="center"><a href="bubbles/"><strong>拆开全部 5 套气泡 →</strong></a></p>
+<p align="center"><a href="bubbles/"><strong>拆开全部 6 套气泡 →</strong></a></p>
 
-**[整盒下载 · 离线试写与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bubble-lab.zip)**　｜　[五款材质](bubbles/materials/)　｜　[八盘配色](bubbles/palettes/)　｜　[三十六件小装饰](bubbles/decorations/)
+**[整盒下载 · 离线试写与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.1/bubble-lab.zip)**　｜　[五款材质](bubbles/materials/)　｜　[八盘配色](bubbles/palettes/)　｜　[三十六件小装饰](bubbles/decorations/)
 
 解压后打开 `index.html`，挑一对试写，点放大镜复制 HTML。也可以只拿 [bonbon.js](bubbles/bonbon.js)，照着[四句对话](bubbles/example.html)给自己的网页换气泡。
 

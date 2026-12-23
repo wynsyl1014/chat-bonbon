@@ -1,4 +1,4 @@
-"""将气泡实验室、五套单品和装饰盒分别打包到 dist/。"""
+"""将气泡实验室、各套单品和装饰盒分别打包到 dist/。"""
 import json
 from html import escape
 from pathlib import Path
@@ -36,6 +36,7 @@ with pack("bubble-lab") as box, pack("bonbon-decorations") as stickers:
 
 for theme in themes:
     key = theme["id"]
+    material = "奶霜" if theme.get("material") == "cream" else "奶色铅笔"
     folder = f"bonbon-{key}"
     page = example.replace('theme="bunny"', f'theme="{key}"').replace("兔兔糖纸", theme["name"])
     for old, new in zip(next(t["chat"] for t in themes if t["id"] == "bunny"), theme["chat"]):
@@ -45,7 +46,7 @@ for theme in themes:
         bundle.write(lab / "bonbon.js", folder + "/bonbon.js")
         for side in ["left.svg", "right.svg"]:
             bundle.write(lab / "pairs" / key / side, folder + "/" + side)
-        bundle.writestr(folder + "/使用说明.txt", f"""{theme['name']} · 奶色铅笔
+        bundle.writestr(folder + "/使用说明.txt", f"""{theme['name']} · {material}
 
 打开 index.html 看四句对白。把 bonbon.js 放在自己的网页旁，照着示例改正文即可。
 页面只需引入一次脚本。加 side="right" 换到右侧，quiet 减少重复装饰。

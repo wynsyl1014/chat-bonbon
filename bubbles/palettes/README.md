@@ -1,6 +1,6 @@
 # 调色间
 
-[气泡实验室](../)　·　[材质册](../materials/)　·　[装饰盒](../decorations/)　·　[下载离线试色与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bubble-lab.zip)
+[气泡实验室](../)　·　[材质册](../materials/)　·　[装饰盒](../decorations/)　·　[下载离线试色与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.1/bubble-lab.zip)
 
 下图用亮釉试了八盘双色。奶白配彩色时左边用奶白，双色时左边换成搭配色，右边始终用主色。白色渐染会在双色上再铺一层渐淡的奶白。两颗点缀色留给小物，墨色用来写字。
 

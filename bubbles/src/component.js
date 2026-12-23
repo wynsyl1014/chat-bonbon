@@ -2,6 +2,9 @@ const base=`:host{display:block;width:fit-content;max-width:85%;flex:none;positi
   font:450 14px/20px "PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.015em;
   overflow-wrap:anywhere;white-space:pre-wrap;box-sizing:border-box}
   :host([side="right"]){margin-inline-start:auto}
+  :host([theme="snow"]:not([side="right"]):not([quiet])){min-width:54px}
+  :host([theme="snow"]) .words{width:fit-content;max-width:100%;margin-inline:auto}
+  :host([theme="snow"]) svg{z-index:1}
   .bubble{position:relative;box-sizing:border-box;padding:8px 14px;border-radius:16px;
     color:var(--ink);--shade:color-mix(in srgb,var(--milk) 92%,var(--ink))}
   .words{display:block;position:relative}
@@ -24,7 +27,7 @@ class BonbonBubble extends HTMLElement{
     if(!w||!h)return
     const get=name=>this.getAttribute(name)
     const theme=get('theme'),out=get('side')==='right'
-    const style=theme?'finished':get('material')||'pencil'
+    const style=theme?(pair(theme).material||'finished'):get('material')||'pencil'
     const colors=theme?pair(theme).colors:(palettes[get('palette')]||palettes.snow).colors
     const front=this.shadowRoot.querySelector('.bubble'),layer=front.firstElementChild
     front.parentNode.className=style
