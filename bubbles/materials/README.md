@@ -1,6 +1,6 @@
 # 材质册
 
-[气泡实验室](../)　·　[调色间](../palettes/)　·　[装饰盒](../decorations/)　·　[下载离线试样与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.0/bubble-lab.zip)
+[气泡实验室](../)　·　[调色间](../palettes/)　·　[装饰盒](../decorations/)　·　[下载离线试样与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.3.1/bubble-lab.zip)
 
 同一盘草莓格子，用五种手感各写两句。离线页上可以换色盘、改字、复制用法。
 
