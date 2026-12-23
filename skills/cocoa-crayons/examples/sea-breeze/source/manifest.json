@@ -1,0 +1,306 @@
+{
+  "slug": "sea-breeze",
+  "files": [
+    {
+      "id": "s0",
+      "folder": "表情",
+      "label": "开门啦",
+      "file": "表情/开门啦.svg",
+      "png": "表情/开门啦.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s1",
+      "folder": "表情",
+      "label": "一瓶海风",
+      "file": "表情/一瓶海风.svg",
+      "png": "表情/一瓶海风.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s2",
+      "folder": "表情",
+      "label": "欢迎光临",
+      "file": "表情/欢迎光临.svg",
+      "png": "表情/欢迎光临.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s3",
+      "folder": "表情",
+      "label": "滑过来啦",
+      "file": "表情/滑过来啦.svg",
+      "png": "表情/滑过来啦.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s4",
+      "folder": "表情",
+      "label": "听到了",
+      "file": "表情/听到了.svg",
+      "png": "表情/听到了.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s5",
+      "folder": "表情",
+      "label": "抱紧紧",
+      "file": "表情/抱紧紧.svg",
+      "png": "表情/抱紧紧.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s6",
+      "folder": "表情",
+      "label": "涨潮了",
+      "file": "表情/涨潮了.svg",
+      "png": "表情/涨潮了.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s7",
+      "folder": "表情",
+      "label": "请你吃寿司",
+      "file": "表情/请你吃寿司.svg",
+      "png": "表情/请你吃寿司.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s8",
+      "folder": "表情",
+      "label": "冰西瓜",
+      "file": "表情/冰西瓜.svg",
+      "png": "表情/冰西瓜.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s9",
+      "folder": "表情",
+      "label": "漂一会儿",
+      "file": "表情/漂一会儿.svg",
+      "png": "表情/漂一会儿.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s10",
+      "folder": "表情",
+      "label": "谁贴的价签",
+      "file": "表情/谁贴的价签.svg",
+      "png": "表情/谁贴的价签.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s11",
+      "folder": "表情",
+      "label": "打烊啦",
+      "file": "表情/打烊啦.svg",
+      "png": "表情/打烊啦.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "left",
+      "folder": "头像",
+      "label": "店长",
+      "file": "头像/店长.svg",
+      "png": "头像/店长.png",
+      "width": 400,
+      "height": 400,
+      "view": "-40 -40 80 80"
+    },
+    {
+      "id": "right",
+      "folder": "头像",
+      "label": "副店长",
+      "file": "头像/副店长.svg",
+      "png": "头像/副店长.png",
+      "width": 400,
+      "height": 400,
+      "view": "-40 -40 80 80"
+    },
+    {
+      "id": "wall",
+      "folder": "壁纸",
+      "label": "海风杂货铺",
+      "file": "壁纸/海风杂货铺.svg",
+      "png": "壁纸/海风杂货铺.png",
+      "width": 1206,
+      "height": 2622,
+      "view": "0 0 402 874"
+    },
+    {
+      "id": "show",
+      "folder": "壁纸",
+      "label": "码头小店",
+      "file": "壁纸/码头小店.svg",
+      "png": "壁纸/码头小店.png",
+      "width": 1080,
+      "height": 474,
+      "view": "0 0 360 158"
+    },
+    {
+      "id": "back",
+      "folder": "控件",
+      "label": "返回",
+      "file": "控件/返回.svg",
+      "width": 132,
+      "height": 132,
+      "view": "-22 -22 44 44"
+    },
+    {
+      "id": "menu",
+      "folder": "控件",
+      "label": "更多",
+      "file": "控件/更多.svg",
+      "width": 132,
+      "height": 132,
+      "view": "-22 -22 44 44"
+    },
+    {
+      "id": "mic",
+      "folder": "控件",
+      "label": "语音",
+      "file": "控件/语音.svg",
+      "width": 132,
+      "height": 132,
+      "view": "-22 -22 44 44"
+    },
+    {
+      "id": "plus",
+      "folder": "控件",
+      "label": "表情加号",
+      "file": "控件/表情加号.svg",
+      "width": 132,
+      "height": 132,
+      "view": "-22 -22 44 44"
+    },
+    {
+      "id": "send",
+      "folder": "控件",
+      "label": "发送",
+      "file": "控件/发送.svg",
+      "width": 132,
+      "height": 132,
+      "view": "-22 -22 44 44"
+    },
+    {
+      "id": "plate",
+      "folder": "控件",
+      "label": "双人名牌",
+      "file": "控件/双人名牌.svg",
+      "width": 624,
+      "height": 162,
+      "view": "-104 -27 208 54"
+    },
+    {
+      "id": "paper",
+      "folder": "控件",
+      "label": "底纸",
+      "file": "控件/底纸.svg",
+      "width": 1296,
+      "height": 324,
+      "view": "0 0 432 108"
+    },
+    {
+      "id": "quote",
+      "folder": "控件",
+      "label": "引用",
+      "file": "控件/引用.svg",
+      "width": 84,
+      "height": 84,
+      "view": "-14 -14 28 28"
+    },
+    {
+      "id": "think",
+      "folder": "控件",
+      "label": "想一想",
+      "file": "控件/想一想.svg",
+      "width": 324,
+      "height": 168,
+      "view": "-54 -28 108 56"
+    },
+    {
+      "id": "bubbleA",
+      "folder": "气泡",
+      "label": "贝壳白",
+      "file": "气泡/贝壳白.svg",
+      "width": 672,
+      "height": 186,
+      "view": "-9 -18 224 62"
+    },
+    {
+      "id": "tipA",
+      "folder": "气泡",
+      "label": "小水手帽",
+      "file": "气泡/小水手帽.svg",
+      "width": 138,
+      "height": 72,
+      "view": "-5 -17 46 24"
+    },
+    {
+      "id": "cornerA",
+      "folder": "气泡",
+      "label": "粉贝壳",
+      "file": "气泡/粉贝壳.svg",
+      "width": 150,
+      "height": 132,
+      "view": "-25 -22 50 44"
+    },
+    {
+      "id": "bubbleB",
+      "folder": "气泡",
+      "label": "海盐蓝",
+      "file": "气泡/海盐蓝.svg",
+      "width": 672,
+      "height": 186,
+      "view": "-9 -18 224 62"
+    },
+    {
+      "id": "tipB",
+      "folder": "气泡",
+      "label": "一朵浪花",
+      "file": "气泡/一朵浪花.svg",
+      "width": 138,
+      "height": 72,
+      "view": "-5 -17 46 24"
+    },
+    {
+      "id": "cornerB",
+      "folder": "气泡",
+      "label": "小海星",
+      "file": "气泡/小海星.svg",
+      "width": 150,
+      "height": 132,
+      "view": "-25 -22 50 44"
+    },
+    {
+      "file": "素材合看.svg",
+      "png": "theme-sheet.png",
+      "width": 1432,
+      "height": 1748
+    }
+  ]
+}

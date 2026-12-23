@@ -3,6 +3,26 @@
 <p align="center"><b>聊天糖果盒</b>　给聊天窗口挑一颗糖。</p>
 <p align="center">手绘气泡、壁纸、表情和小控件，可以整套带走，也可以只挑一件。</p>
 
+## 02　可可蜡笔 · Cocoa Crayons
+
+三间小店，三段可以点来听的声音。用[可可色 SVG 蜡笔](skills/cocoa-crayons/assets/crayon.mjs)勾出毛绒绒的边，再给甜点、汽水和贝壳涂上各自的颜色。
+
+**[整盒下载 · 一个 Skill 和三套完整主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.0/cocoa-crayons.zip)**　｜　[只拿画笔和 Skill](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.0/cocoa-crayons-skill.zip)　｜　[跟着画](skills/cocoa-crayons/)　｜　[看 36 枚表情](skills/cocoa-crayons/references/stickers.png)
+
+<p align="center">
+  <a href="skills/cocoa-crayons/examples/cocoa-bear/"><img width="32%" src="skills/cocoa-crayons/examples/cocoa-bear/chat-preview.png" alt="点心电台，可可小熊把麦克风凑到可颂边上"></a>
+  <a href="skills/cocoa-crayons/examples/lemon-town/"><img width="32%" src="skills/cocoa-crayons/examples/lemon-town/chat-preview.png" alt="柠檬镇，汽水把小狗的一只耳朵酸得竖了起来"></a>
+  <a href="skills/cocoa-crayons/examples/sea-breeze/"><img width="32%" src="skills/cocoa-crayons/examples/sea-breeze/chat-preview.png" alt="海风杂货铺，歪头的小企鹅把寄居蟹装进了海风瓶"></a>
+</p>
+
+| 选一套 | 打开听听 | 单独下载 |
+| --- | --- | --- |
+| [点心电台](skills/cocoa-crayons/examples/cocoa-bear/) | 今天点播刚出炉的可颂。录了两秒，小熊已经吃了三个。 | [小熊 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.0/cocoa-bear.zip) |
+| [柠檬镇](skills/cocoa-crayons/examples/lemon-town/) | 汽水一开，小狗竖起一只耳朵。十分酸才竖两只。 | [小狗 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.0/lemon-town.zip) |
+| [海风杂货铺](skills/cocoa-crayons/examples/sea-breeze/) | 小企鹅给你装了一瓶海风。听，谁在瓶子里敲玻璃？ | [企鹅 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.2.0/sea-breeze.zip) |
+
+解压后打开各套的 `index.html`，点声音消息试听，右上角翻素材册。每套有 31 件独立 SVG，另附透明表情、头像和壁纸 PNG。试聊与声音合成都在本地完成。
+
 ## 01　奶色铅笔 · Milky Doodles
 
 小海豹吹出一颗星星，鸭鸭老师走上讲台，仓鼠邮差摸了摸自己鼓鼓的左脸颊。三套聊天主题，都用[同一支 SVG 铅笔](skills/milky-doodles/assets/pen.mjs)画出来。
@@ -23,12 +43,14 @@
 
 解压后，用浏览器打开主题里的 `index.html`。海豹和小鸭可以试发消息、换备注、翻素材册。仓鼠可以点开聊天样张和素材总览看大图。每套都附 SVG 原稿、透明 PNG 表情和 PNG 壁纸。
 
+![三十六枚小表情，从上到下是小海豹、鸭鸭老师和仓鼠邮差](skills/milky-doodles/references/stickers.png)
+
 ## 轮到你画了
 
-把解压后的 `milky-doodles` 文件夹交给能读文件、运行 Node.js 的 AI，试着对它说一句话。
+把解压后的 `cocoa-crayons` 或 `milky-doodles` 文件夹交给能读文件、运行 Node.js 的 AI，试着对它说一句话。
+
+> 用可可蜡笔画一只在海边开花店的小鸭。风把花瓣全吹走了，它用翅膀按着最后一朵。
 
 > 用奶色铅笔画一套小水獭聊天主题。它总想把贝壳装进肚皮上的口袋，可它根本没有口袋。想要奶紫色的河水，杏色的气泡。
 
-[使用说明](skills/milky-doodles/README.md)里写了怎么描述小动物的长相、动作和配色。[SKILL.md](skills/milky-doodles/SKILL.md) 里是给 AI 的画法。
-
-![三十六枚小表情，从上到下是小海豹、鸭鸭老师和仓鼠邮差](skills/milky-doodles/references/stickers.png)
+[可可蜡笔](skills/cocoa-crayons/README.md)和[奶色铅笔](skills/milky-doodles/README.md)各有一份使用说明，给 AI 的画法都写在各自的 `SKILL.md` 里。

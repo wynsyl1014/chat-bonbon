@@ -1,0 +1,306 @@
+{
+  "slug": "lemon-town",
+  "files": [
+    {
+      "id": "s0",
+      "folder": "表情",
+      "label": "来啦",
+      "file": "表情/来啦.svg",
+      "png": "表情/来啦.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s1",
+      "folder": "表情",
+      "label": "马上送到",
+      "file": "表情/马上送到.svg",
+      "png": "表情/马上送到.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s2",
+      "folder": "表情",
+      "label": "五分酸",
+      "file": "表情/五分酸.svg",
+      "png": "表情/五分酸.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s3",
+      "folder": "表情",
+      "label": "十分酸",
+      "file": "表情/十分酸.svg",
+      "png": "表情/十分酸.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s4",
+      "folder": "表情",
+      "label": "给你留的",
+      "file": "表情/给你留的.svg",
+      "png": "表情/给你留的.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s5",
+      "folder": "表情",
+      "label": "掉金豆",
+      "file": "表情/掉金豆.svg",
+      "png": "表情/掉金豆.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s6",
+      "folder": "表情",
+      "label": "等回音",
+      "file": "表情/等回音.svg",
+      "png": "表情/等回音.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s7",
+      "folder": "表情",
+      "label": "写给你",
+      "file": "表情/写给你.svg",
+      "png": "表情/写给你.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s8",
+      "folder": "表情",
+      "label": "好耶",
+      "file": "表情/好耶.svg",
+      "png": "表情/好耶.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s9",
+      "folder": "表情",
+      "label": "送你花",
+      "file": "表情/送你花.svg",
+      "png": "表情/送你花.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s10",
+      "folder": "表情",
+      "label": "谁在挠痒痒",
+      "file": "表情/谁在挠痒痒.svg",
+      "png": "表情/谁在挠痒痒.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "s11",
+      "folder": "表情",
+      "label": "收摊啦",
+      "file": "表情/收摊啦.svg",
+      "png": "表情/收摊啦.png",
+      "width": 512,
+      "height": 448,
+      "view": "0 0 128 112"
+    },
+    {
+      "id": "left",
+      "folder": "头像",
+      "label": "柠檬小狗",
+      "file": "头像/柠檬小狗.svg",
+      "png": "头像/柠檬小狗.png",
+      "width": 400,
+      "height": 400,
+      "view": "-40 -40 80 80"
+    },
+    {
+      "id": "right",
+      "folder": "头像",
+      "label": "送蜜小蜂",
+      "file": "头像/送蜜小蜂.svg",
+      "png": "头像/送蜜小蜂.png",
+      "width": 400,
+      "height": 400,
+      "view": "-40 -40 80 80"
+    },
+    {
+      "id": "wall",
+      "folder": "壁纸",
+      "label": "柠檬镇",
+      "file": "壁纸/柠檬镇.svg",
+      "png": "壁纸/柠檬镇.png",
+      "width": 1206,
+      "height": 2622,
+      "view": "0 0 402 874"
+    },
+    {
+      "id": "show",
+      "folder": "壁纸",
+      "label": "柠檬汽水车",
+      "file": "壁纸/柠檬汽水车.svg",
+      "png": "壁纸/柠檬汽水车.png",
+      "width": 1080,
+      "height": 474,
+      "view": "0 0 360 158"
+    },
+    {
+      "id": "back",
+      "folder": "控件",
+      "label": "返回",
+      "file": "控件/返回.svg",
+      "width": 132,
+      "height": 132,
+      "view": "-22 -22 44 44"
+    },
+    {
+      "id": "menu",
+      "folder": "控件",
+      "label": "更多",
+      "file": "控件/更多.svg",
+      "width": 132,
+      "height": 132,
+      "view": "-22 -22 44 44"
+    },
+    {
+      "id": "mic",
+      "folder": "控件",
+      "label": "语音",
+      "file": "控件/语音.svg",
+      "width": 132,
+      "height": 132,
+      "view": "-22 -22 44 44"
+    },
+    {
+      "id": "plus",
+      "folder": "控件",
+      "label": "表情加号",
+      "file": "控件/表情加号.svg",
+      "width": 132,
+      "height": 132,
+      "view": "-22 -22 44 44"
+    },
+    {
+      "id": "send",
+      "folder": "控件",
+      "label": "发送",
+      "file": "控件/发送.svg",
+      "width": 132,
+      "height": 132,
+      "view": "-22 -22 44 44"
+    },
+    {
+      "id": "plate",
+      "folder": "控件",
+      "label": "双人名牌",
+      "file": "控件/双人名牌.svg",
+      "width": 624,
+      "height": 162,
+      "view": "-104 -27 208 54"
+    },
+    {
+      "id": "paper",
+      "folder": "控件",
+      "label": "底纸",
+      "file": "控件/底纸.svg",
+      "width": 1296,
+      "height": 324,
+      "view": "0 0 432 108"
+    },
+    {
+      "id": "quote",
+      "folder": "控件",
+      "label": "引用",
+      "file": "控件/引用.svg",
+      "width": 84,
+      "height": 84,
+      "view": "-14 -14 28 28"
+    },
+    {
+      "id": "think",
+      "folder": "控件",
+      "label": "想一想",
+      "file": "控件/想一想.svg",
+      "width": 324,
+      "height": 168,
+      "view": "-54 -28 108 56"
+    },
+    {
+      "id": "bubbleA",
+      "folder": "气泡",
+      "label": "鲜奶嫩叶",
+      "file": "气泡/鲜奶嫩叶.svg",
+      "width": 672,
+      "height": 186,
+      "view": "-9 -18 224 62"
+    },
+    {
+      "id": "tipA",
+      "folder": "气泡",
+      "label": "双叶",
+      "file": "气泡/双叶.svg",
+      "width": 138,
+      "height": 72,
+      "view": "-5 -17 46 24"
+    },
+    {
+      "id": "cornerA",
+      "folder": "气泡",
+      "label": "小柠檬",
+      "file": "气泡/小柠檬.svg",
+      "width": 150,
+      "height": 132,
+      "view": "-25 -22 50 44"
+    },
+    {
+      "id": "bubbleB",
+      "folder": "气泡",
+      "label": "柠檬蜂蜜",
+      "file": "气泡/柠檬蜂蜜.svg",
+      "width": 672,
+      "height": 186,
+      "view": "-9 -18 224 62"
+    },
+    {
+      "id": "tipB",
+      "folder": "气泡",
+      "label": "垂耳朵",
+      "file": "气泡/垂耳朵.svg",
+      "width": 138,
+      "height": 72,
+      "view": "-5 -17 46 24"
+    },
+    {
+      "id": "cornerB",
+      "folder": "气泡",
+      "label": "柠檬花",
+      "file": "气泡/柠檬花.svg",
+      "width": 150,
+      "height": 132,
+      "view": "-25 -22 50 44"
+    },
+    {
+      "file": "素材合看.svg",
+      "png": "theme-sheet.png",
+      "width": 1432,
+      "height": 1748
+    }
+  ]
+}

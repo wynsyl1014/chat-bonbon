@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:__INK__;--paper:__PAPER__;--sugar:__TINT__;--rule:__RULE__}
+body{margin:0;background:#f2eadf;color:var(--ink);font:15px/1.5 ui-rounded,"PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;padding:0;border:none;background:transparent;margin:0}
+button,a{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active:not(.wall),a:active{transform:scale(.96)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+input:focus{outline:none}
+[hidden]{display:none!important}
+svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg:not(.store){width:100%;height:100%;pointer-events:none}
+.store{position:absolute;width:0;height:0;overflow:hidden}
+main{width:min(100%,480px);height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;margin:auto;background:var(--paper);container-type:inline-size}
+header,footer,.tools{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;isolation:isolate}
+header{padding:calc(env(safe-area-inset-top) + 9px) 14px 8px;border-bottom:1px solid var(--rule)}
+.paper,.bubble>svg,.input>svg,.plate>svg{position:absolute;inset:0;z-index:-1}
+svg.paper{overflow:hidden}
+.key{height:44px;width:44px;flex:none}
+.plate{position:relative;width:min(208px,59cqw);height:54px;isolation:isolate;display:grid;place-items:center}
+.plate span{max-width:min(89px,24cqw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:660;font-size:16px;letter-spacing:.045em}
+.channel{position:relative;min-height:0;flex:1;overflow:hidden}
+.wall{position:absolute;left:0;width:100%;height:217.413cqw;bottom:-20.9cqw;pointer-events:none}
+.wall:disabled{visibility:hidden}
+.scenery{position:absolute;inset:0;pointer-events:none}
+.scenery svg.scene{position:absolute;width:89.56cqw;height:auto;left:5.22cqw;bottom:1.4cqw}
+.sky{position:absolute;inset:0 0 43cqw;opacity:.49}
+.sky svg{position:absolute;width:12cqw;height:auto;transform:translate(-50%,-50%)}
+.solo .scenery{visibility:hidden}
+main.solo .channel{overflow:visible}
+main.solo :is(header,form,#log){visibility:hidden}
+main.solo .wall{position:fixed;inset:0;height:100%;z-index:7;pointer-events:auto;background:var(--paper)}
+#log,#book,#tray{scrollbar-width:none;overscroll-behavior:contain}
+#log::-webkit-scrollbar,#book::-webkit-scrollbar,#tray::-webkit-scrollbar{display:none}
+#log{position:absolute;inset:0;overflow-y:auto;padding:0 23px 43cqw;scroll-padding-top:16px}
+#log.live,.talking #log{padding-bottom:28px}
+#log.live .intro{min-height:auto}
+.channel.talking .scenery{opacity:.23}
+.intro{min-height:calc(100% - 5px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.stamp{margin:16px auto 1px;display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:.05em;font-size:11.5px;color:var(--ink);font-weight:500}
+.stamp svg{width:18px;height:18px}
+.stamp svg:last-child{transform:scaleX(-1)}
+.row{display:flex;align-items:center}
+#log>.row{margin-top:24px}
+.row.B{justify-content:flex-end}
+.bubble{display:block;font-size:14px;line-height:20px;font-weight:450;letter-spacing:.015em;position:relative;isolation:isolate;white-space:pre-wrap;overflow-wrap:anywhere;min-width:67px;max-width:85%;padding:8px 15px}
+.bubble svg.trim{width:22px;height:20px;top:auto;bottom:-6px;left:-7px}
+.B .bubble svg.trim{width:24px;left:-9px}
+.sticker svg{width:clamp(96px,14dvh,124px);height:auto}
+.opening{margin-top:-9px}
+.sound{margin-top:12px}
+.play{display:flex;align-items:center;gap:18px;justify-content:space-between;min-width:90px;font:600 14px/20px ui-rounded,system-ui,sans-serif}
+.play i{height:17px;display:flex;align-items:center;gap:2px}
+.play b{display:block;width:2px;height:var(--v);border-radius:2px;background:var(--ink)}
+@keyframes sound{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.play.active b{animation:sound .22s ease-in-out infinite alternate;animation-delay:var(--d)}
+form{flex:none}
+footer{gap:5px;padding:12px 10px max(18px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+.input{position:relative;flex:1;min-width:0;isolation:isolate}
+.input input{display:block;height:38px;width:100%;padding:0 40px 0 14px;font-size:16px}
+.input input::placeholder{color:var(--ink);font-size:14px}
+.input svg.mark{inset:auto 7px 4px auto;height:38px;width:30px}
+#tray{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 6px max(12px,env(safe-area-inset-bottom));gap:10px 2px;max-height:40dvh;overflow-y:auto;background:var(--paper);border-top:1px dashed var(--rule)}
+#tray button{min-width:0}
+#tray svg{height:auto}
+#book{position:absolute;inset:0;overflow-y:auto;background:var(--paper);z-index:9;padding-bottom:42px}
+.tools{position:sticky;top:0;z-index:2;padding:calc(env(safe-area-inset-top) + 5px) 17px 5px;background:var(--sugar);border-bottom:1px solid var(--rule)}
+.tools h1{font-size:16px;font-weight:650;margin:0;letter-spacing:.03em}
+.tools small{font-size:12px;color:#84634d}
+.tools button{height:44px;font-size:14px;color:#805135}
+#book h2{font-size:15px;margin:18px 20px 6px}
+.pieces{display:grid;grid-template-columns:repeat(3,1fr);row-gap:14px;padding:0 12px}
+.piece{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px;text-decoration:none;color:var(--ink);font-size:12px}
+.piece svg{max-width:105px;height:86px}
+.piece.wide{grid-column:1/-1}
+.wide svg{max-width:230px;height:67px}
+.piece.mini svg{width:54px;height:58px}.duo .piece.mini svg{width:48px;height:45px}
+.piece.tall{grid-column:1/-1}
+.tall svg{max-width:180px;max-height:none;height:auto;border:1px solid var(--rule)}
+#book .duo{grid-template-columns:1fr 1fr}
+dialog{padding:20px;width:min(310px,86vw);border:1.5px solid #a67958;border-radius:19px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#39200f61}
+dialog input{width:100%;padding:9px 12px;border:1px solid var(--rule);font-size:16px;background:white;border-radius:10px;margin:12px 0}
+dialog div{text-align:right}
+dialog button{padding:6px 10px;color:#875039}
+@media(max-height:780px){.intro{gap:18px}.stamp{margin-top:11px}.sticker svg{width:96px}.sound{margin-top:9px}header{padding-block:calc(env(safe-area-inset-top) + 3px) 3px}footer{padding-block:8px max(10px,env(safe-area-inset-bottom))}}
+@media(max-height:720px){.intro{gap:17px}.stamp{display:none}.intro{padding-top:19px}.sticker svg{width:82px}.sound{margin-top:7px}#log{padding-bottom:40cqw}}
+@media(max-width:355px){#log{padding-inline:16px}.bubble{max-width:94%}footer{gap:1px;padding-inline:4px}.plate span{font-size:14px}}
+@media(min-width:540px){body{min-height:100dvh;display:grid;place-items:center}main{width:402px;height:min(874px,100dvh);border-radius:26px}main.solo .wall{position:absolute;top:50%;transform:translateY(-50%);height:min(874px,100dvh)}}
+@media(prefers-reduced-motion:reduce){.play.active b{animation:none;background:#cf6d49}}
+</style>
+</head>
+<body>
+<svg class="store" aria-hidden="true"><defs>__DEFS__</defs></svg>
+<main aria-label="__TITLE__">
+<header>
+ <svg class="paper" viewBox="0 0 432 108" preserveAspectRatio="xMidYMid slice"><use href="#art-paper"/></svg>
+ <button class="key" id="back" aria-label="单看壁纸"><svg viewBox="-22 -22 44 44"><use href="#art-back"/></svg></button>
+ <button class="plate" id="rename" aria-label="修改备注"><svg viewBox="-104 -27 208 54"><use href="#art-plate"/></svg><span>__TITLE__</span></button>
+ <button class="key" id="more" aria-label="打开素材册"><svg viewBox="-22 -22 44 44"><use href="#art-menu"/></svg></button>
+</header>
+<div class="channel">
+ <div class="scenery" aria-hidden="true"><div class="sky">__SKY__</div><svg class="scene" viewBox="0 0 360 158"><use href="#art-show"/></svg></div>
+ <button disabled class="wall" aria-label="返回聊天"><svg viewBox="0 0 402 874"><use href="#art-wall"/></svg></button>
+ <section id="log" role="log" aria-label="试聊">
+  <div class="intro">
+   <div class="stamp"><svg viewBox="-14 -14 28 28"><use href="#art-quote"/></svg>__TIME__<svg viewBox="-14 -14 28 28"><use href="#art-quote"/></svg></div>
+  </div>
+ </section>
+</div>
+<form id="compose">
+ <footer>
+  <svg class="paper" viewBox="0 0 432 108" preserveAspectRatio="xMidYMid slice"><use href="#art-paper"/></svg>
+  <button class="key" id="mic" type="button" aria-label="插入__SOUND__音效样例"><svg viewBox="-22 -22 44 44"><use href="#art-mic"/></svg></button>
+  <div class="input"><svg class="edge"></svg><input autocomplete="off" aria-label="本地试写" enterkeyhint="send" placeholder="__HINT__"><svg class="mark" viewBox="-16 -19 32 38"><use href="#art-mark"/></svg></div>
+  <button class="key" id="plus" type="button" aria-label="表情" aria-controls="tray" aria-expanded="false"><svg viewBox="-22 -22 44 44"><use href="#art-plus"/></svg></button>
+  <button class="key" aria-label="试发消息" type="submit"><svg viewBox="-22 -22 44 44"><use href="#art-send"/></svg></button>
+ </footer>
+ <section id="tray" aria-label="表情盘" hidden></section>
+</form>
+<article id="book" aria-label="素材册" hidden><div class="tools"><h1>__TITLE__</h1><small>轻点保存 SVG</small><button id="close">回聊天</button></div></article>
+</main>
+<dialog><form method="dialog"><label>聊天备注<input maxlength="20" name="nickname" required></label><div><button formnovalidate value="cancel">取消</button><button value="ok">保存</button></div></form></dialog>
+<script>
+__BRUSH__
+const config=__CONFIG__
+const synth=__SYNTH__
+const art=__ITEMS__
+const $=q=>document.querySelector(q)
+const log=$('#log'), tray=$('#tray'), words=$('#compose input'), book=$('#book')
+const byID=id=>art.find(i=>i.id===id)
+const icon=id=>'<svg aria-hidden="true" viewBox="'+byID(id).view+'"><use href="#art-'+id+'"/></svg>'
+const outlines=new ResizeObserver(entries=>{
+  for(const {target} of entries){
+    const w=target.offsetWidth,h=target.offsetHeight
+    if(w&&h)target.querySelector('.edge').innerHTML=bubble(w,h,target.dataset.side||'input',config.style)
+  }
+})
+outlines.observe($('.input'))
+function message(side,value,kind='words'){
+  const row=document.createElement('div')
+  row.className='row '+side
+  if(kind==='sticker'){
+    row.classList.add('sticker')
+    row.setAttribute('aria-label',byID(value).label)
+    row.innerHTML=icon(value)
+    return row
+  }
+  const sound=kind==='sound'
+  const box=document.createElement(sound?'button':'div')
+  box.className='bubble'
+  box.dataset.side=side
+  box.innerHTML='<svg class="edge" aria-hidden="true"></svg>'
+  if(sound){
+    box.classList.add('play')
+    box.setAttribute('aria-label','播放__SOUND__声')
+    box.innerHTML+='<i>'+[6,11,17,12,7,14,10,5].map((v,i)=>'<b style="--v:'+v+'px;--d:-'+(i%3)*85+'ms"></b>').join('')+'</i>__SECONDS__″'
+    box.onclick=()=>listen(box)
+  }else{
+    if([...value].length<3)box.style.textAlign='center'
+    box.append(value)
+  }
+  row.append(box)
+  outlines.observe(box)
+  return row
+}
+function garnish(row,id){
+  row.firstChild.insertAdjacentHTML('beforeend',icon(id).replace('<svg ','<svg class="trim" '))
+  return row
+}
+const opening=document.createElement('div')
+opening.className='opening'
+const sample=message('A','','sound')
+sample.classList.add('sound')
+opening.append(message('A','s'+config.lead,'sticker'),sample)
+const [first,second,third,last]=config.lines
+$('.intro').append(garnish(message('A',first),'cornerA'),message('B',second),opening,
+  garnish(message('B',third),'cornerB'),message('A',last))
+
+let audio
+async function listen(box){
+  if(box.classList.contains('active'))return
+  audio??=new (window.AudioContext||window.webkitAudioContext)()
+  await audio.resume()
+  const rate=audio.sampleRate,buffer=audio.createBuffer(1,rate*config.seconds,rate)
+  synth(buffer.getChannelData(0),rate,noise(1113))
+  const source=audio.createBufferSource()
+  source.buffer=buffer
+  source.connect(audio.destination)
+  source.onended=()=>box.classList.remove('active')
+  box.classList.add('active')
+  source.start()
+}
+function showTray(show){
+  tray.hidden=!show
+  $('#plus').setAttribute('aria-expanded',String(show))
+  $('.channel').classList.toggle('talking',show||log.classList.contains('live'))
+  if(show||log.classList.contains('live'))log.scrollTop=log.scrollHeight
+}
+function send(value,kind){
+  log.classList.add('live')
+  log.append(message('B',value,kind))
+  showTray(false)
+}
+$('#compose').onsubmit=e=>{
+  e.preventDefault()
+  if(words.value.trim()){
+    send(words.value.trim())
+    words.value=''
+  }else words.focus()
+}
+$('#mic').onclick=()=>send('','sound')
+$('#plus').onclick=()=>showTray(tray.hidden)
+words.onfocus=()=>showTray(false)
+for(const item of art.filter(i=>i.folder==='表情')){
+  const b=document.createElement('button')
+  b.type='button'
+  b.setAttribute('aria-label',item.label)
+  b.innerHTML=icon(item.id)
+  b.onclick=()=>send(item.id,'sticker')
+  tray.append(b)
+}
+const dialog=$('dialog'),nick=$('dialog input'),title=$('.plate span')
+$('#rename').onclick=()=>{nick.value=title.textContent;dialog.returnValue='';dialog.showModal()}
+dialog.onclose=()=>{if(dialog.returnValue==='ok'&&nick.value.trim())title.textContent=nick.value.trim()}
+for(const folder of ['表情','气泡','控件','头像','壁纸']){
+  const section=document.createElement('div'),head=document.createElement('h2')
+  head.textContent=folder
+  section.className='pieces'+(['头像','气泡'].includes(folder)?' duo':'')
+  for(const item of art.filter(i=>i.folder===folder)){
+    const link=document.createElement('a')
+    const id=item.id
+    const size=id==='wall'?'tall':['plate','paper','show','bubbleA','bubbleB'].includes(id)?'wide':['控件','气泡'].includes(folder)&&id!=='think'?'mini':''
+    link.className='piece '+size
+    link.innerHTML=icon(id)+'<span>'+item.label+'</span>'
+    link.download=item.label+'.svg'
+    const data=svg(item.label,$('#art-'+id).innerHTML,item.view,item.width,item.height)
+    link.href=URL.createObjectURL(new Blob([data],{type:'image/svg+xml'}))
+    section.append(link)
+  }
+  book.append(head,section)
+}
+$('#back').onclick=()=>location.hash='wall'
+$('.wall').onclick=$('#close').onclick=()=>location.hash='chat'
+$('#more').onclick=()=>location.hash='book'
+function route(){
+  const solo=location.hash==='#wall'
+  $('main').classList.toggle('solo',solo)
+  $('.wall').disabled=!solo
+  book.hidden=location.hash!=='#book'
+  if(!book.hidden)book.scrollTop=0
+  if(location.hash==='#tray')showTray(true)
+}
+onhashchange=route
+route()
+</script>
+</body>
+</html>
