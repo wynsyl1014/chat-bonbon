@@ -51,3 +51,42 @@ ${group(865,45,12,spark)}
 ${group(739,108,-12,heart)}
 </svg>`
 writeFileSync(new URL('../docs/bonbon.svg',import.meta.url),cover+'\n')
+
+// 首页三枚路牌沿用封面的铅笔、糖纸色和小星星。
+const crayon = color => line('M-8 0 L-8 -43 L0 -58 L8 -43 L8 0 Z',color) +
+  line('M-8 -43 L0 -58 L8 -43 Z','#fff0cd',2.1) +
+  line('M-3 -52 L0 -58 L3 -52 Z',ink,1.8) +
+  line('M-3 -39 L-3 -18','none',2,'#fffefa')
+const pencils = group(-11,19,-24,crayon(pink)) + group(1,21,-3,crayon(butter)) +
+  group(12,18,21,crayon(mint)) +
+  line('M-34 -2 Q-34 -6 -29 -6 L29 -6 Q35 -6 34 -1 L30 23 Q30 29 24 29 L-24 29 Q-30 29 -31 22 Z','#fffdf8') +
+  line('M-32 4 L33 4','none',2.2) + group(0,10,-5,heart)
+const pair = group(-16,-10,-7,
+  line('M-32 0 Q-33 -24 -11 -22 L12 -22 Q35 -22 34 -1 Q34 19 10 18 L-6 18 Q-20 31 -18 17 Q-32 14 -32 0 Z','#cfe9ff') +
+  line('M-6 -1 C-6 -8 4 -8 4 -1 C4 6 -6 5 -6 -1 Z','#fffefa',2.3)) +
+  group(18,10,7,
+    line('M-29 -10 C-28 -27 -22 -29 -12 -19 Q0 -21 11 -19 C22 -29 29 -26 29 -10 C37 8 26 18 14 18 Q18 30 3 19 L-10 19 Q-40 18 -29 -10 Z','#ffdae3') +
+    line('M-13 1 C-13 -5 -5 -5 -5 1 C-5 7 -13 7 -13 1 Z M5 1 C5 -5 13 -5 13 1 C13 7 5 7 5 1 Z','#fffefa',2.3))
+const shop = line('M-32 -6 L-32 28 L33 28 L33 -6 Z','#fffdf8') +
+  line('M-22 27 L-22 11 C-22 0 -4 0 -4 11 L-4 27 Z',mint,2.3) +
+  line('M-10 17 L-10 18','none',3.4) +
+  line('M-40 29 L40 29','none',3) + group(15,13,-7,heart) +
+  line('M-39 -9 L-30 -29 Q-29 -32 -24 -32 L25 -32 Q30 -32 31 -28 L40 -9 Z','#fffef4') +
+  line('M-38 -10 L-29 -30 L-18 -30 L-23 -10 Z M-7 -10 L-6 -31 L6 -31 L8 -10 Z M24 -10 L18 -30 L29 -30 L39 -10 Z',pink,1.4,pink) +
+  [0,1,2,3,4].map(i=>group((i-2)*16,-10,0,line('M-8 0 L8 0 C9 13 -9 13 -8 0 Z',i%2?'#fffef4':pink,2.4))).join('')
+
+function sign(name, label, art, paper, thread, color) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="228" height="142" viewBox="0 0 228 142" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>${label}</title>
+<rect width="228" height="142" rx="25" fill="${paper}"/>
+<rect x="6" y="6" width="216" height="130" rx="20" stroke="${thread}" stroke-width="2" stroke-dasharray="4 6"/>
+${group(114,51,0,art)}
+${group(45,57,-10,spark)}${group(180,33,9,spark)}
+<path d="M55 30h.3 M176 67h.3" stroke="${thread}" stroke-width="6"/>
+<text x="114" y="118" text-anchor="middle" fill="${color}" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="600" letter-spacing="1">${label}</text>
+</svg>`
+  writeFileSync(new URL('../docs/'+name+'.svg',import.meta.url),svg+'\n')
+}
+sign('brushes','画笔盒',pencils,'#fff0ec','#efb9ad','#814e55')
+sign('bubbles','气泡实验室',pair,'#edf9f5','#9dccbb','#40685f')
+sign('themes','主题馆',shop,'#fff6db','#eac489','#775537')
