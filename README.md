@@ -2,6 +2,8 @@
 
 <p align="center"><b>聊天糖果盒</b>　给聊天窗口挑一颗糖。</p>
 
+<p align="center">🍬 盒子里的代码、Skill、主题和素材都可以免费自用、学习和修改。原版和改版都请勿商用或转卖。</p>
+
 <p align="center">
   <a href="#画笔盒"><img src="docs/brushes.svg" width="32%" alt="画笔盒，挑一支画笔跟着画"></a>
   <a href="#气泡实验室"><img src="docs/bubbles.svg" width="32%" alt="气泡实验室，给消息换一对气泡"></a>
