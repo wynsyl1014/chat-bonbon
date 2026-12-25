@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 44 44" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="hatch" width="1.89" height="1.89" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <rect width=".28" height="1.89" fill="#fffdf3" opacity=".135"/>
+    </pattern>
+    <mask id="print" style="mask-type:alpha"><use href="#shapes"/></mask>
+  </defs>
+  <g id="shapes"><ellipse cx="22" cy="11" rx="4.6" ry="4.6" fill="#be584c"/><path stroke="#654535" stroke-width="1.55" d="M22 10Q23 4 28 2.6"/></g>
+  <rect width="100%" height="100%" fill="url(#hatch)" mask="url(#print)"/>
+</svg>

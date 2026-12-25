@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "id": "deer-kissaten",
+  "label": "小鹿喫茶",
+  "controls": {
+    "back": "back.png",
+    "title": "title.png",
+    "manage": "manage.png",
+    "call": "call.png",
+    "stickers": "stickers.png",
+    "more": "more.png",
+    "confirm": "confirm.png",
+    "send": "send.png"
+  },
+  "artwork": {
+    "drawer-photo": "drawer-photo.png",
+    "drawer-files": "drawer-files.png",
+    "drawer-phone": "drawer-phone.png",
+    "drawer-failures": "drawer-failures.png",
+    "drawer-api": "drawer-api.png",
+    "drawer-stop": "drawer-stop.png",
+    "context-star": "context-star.png",
+    "quote-bookmark": "quote-bookmark.png",
+    "summary-icon": "summary-icon.png",
+    "context-paper": "context-paper.png",
+    "thinking-paper": "thinking-paper.png",
+    "file-card-icon": "file-card-icon.png",
+    "file-card-background": "file-card-background.png",
+    "thinking-pudding-working": "thinking-pudding-working.png",
+    "thinking-pudding-done": "thinking-pudding-done.png",
+    "thinking-pudding-base": "thinking-pudding-base.png",
+    "thinking-pudding-move": "thinking-pudding-move.png",
+    "thinking-milk-working": "thinking-milk-working.png",
+    "thinking-milk-done": "thinking-milk-done.png",
+    "thinking-milk-base": "thinking-milk-base.png",
+    "thinking-milk-move": "thinking-milk-move.png",
+    "thinking-bear-working": "thinking-bear-working.png",
+    "thinking-bear-done": "thinking-bear-done.png",
+    "thinking-bear-base": "thinking-bear-base.png",
+    "thinking-bear-move": "thinking-bear-move.png",
+    "thinking-pocket-working": "thinking-pocket-working.png",
+    "thinking-pocket-done": "thinking-pocket-done.png",
+    "thinking-pocket-base": "thinking-pocket-base.png",
+    "thinking-pocket-move": "thinking-pocket-move.png"
+  },
+  "colors": {
+    "ink": "#644939",
+    "input": "#FFFBF3",
+    "surface": "#F7F2EB"
+  },
+  "title": {
+    "width": 184,
+    "height": 44,
+    "capLeft": 68,
+    "capRight": 68,
+    "pixelRatio": 3
+  },
+  "theme": {
+    "thinking": [
+      {
+        "working": "thinking-pudding-working",
+        "settled": "thinking-pudding-done",
+        "motion": {
+          "base": "thinking-pudding-base",
+          "layer": "thinking-pudding-move",
+          "duration": 1.32,
+          "y": -3.6,
+          "rotation": 12,
+          "anchor": [
+            0.5,
+            0.25
+          ]
+        }
+      },
+      {
+        "working": "thinking-milk-working",
+        "settled": "thinking-milk-done",
+        "motion": {
+          "base": "thinking-milk-base",
+          "layer": "thinking-milk-move",
+          "duration": 1.12,
+          "y": 4.1,
+          "opacity": [
+            1,
+            0.18
+          ],
+          "scale": 0.8,
+          "anchor": [
+            0.45,
+            0.25
+          ]
+        }
+      },
+      {
+        "working": "thinking-bear-working",
+        "settled": "thinking-bear-done",
+        "motion": {
+          "base": "thinking-bear-base",
+          "layer": "thinking-bear-move",
+          "duration": 1.56,
+          "y": 5.4,
+          "rotation": 8,
+          "anchor": [
+            0.5,
+            0.35
+          ],
+          "behind": true
+        }
+      },
+      {
+        "working": "thinking-pocket-working",
+        "settled": "thinking-pocket-done",
+        "motion": {
+          "base": "thinking-pocket-base",
+          "layer": "thinking-pocket-move",
+          "duration": 1.68,
+          "y": 3.4,
+          "rotation": -7,
+          "anchor": [
+            0.5,
+            0.42
+          ],
+          "behind": true
+        }
+      }
+    ],
+    "papers": {
+      "thinking-paper": {
+        "mode": "stretch",
+        "scale": 3,
+        "fill": "#FFF8EDE0",
+        "radius": 3,
+        "edge": true
+      },
+      "context-paper": {
+        "mode": "stretch",
+        "scale": 3,
+        "fill": "#FFFAF1E8",
+        "radius": 5,
+        "edge": true
+      }
+    }
+  },
+  "wallpaper": "wallpaper.png",
+  "bubbles": [
+    {
+      "label": "抱到你了 · 大白熊",
+      "side": "left",
+      "file": "left.png",
+      "voiceAccent": {
+        "light": "#B3CADC",
+        "dark": "#7495B1"
+      },
+      "overrides": {
+        "slice": [
+          129,
+          162,
+          54,
+          78
+        ],
+        "caps": [
+          25,
+          32,
+          13,
+          17
+        ],
+        "padding": [
+          22,
+          33,
+          6,
+          17
+        ],
+        "minSize": [
+          72,
+          48
+        ],
+        "naturalSide": "left"
+      }
+    },
+    {
+      "label": "抱到你了 · 绒帽小猫",
+      "side": "right",
+      "file": "right.png",
+      "voiceAccent": {
+        "light": "#BED6F5",
+        "dark": "#89A7D1"
+      },
+      "overrides": {
+        "slice": [
+          93,
+          78,
+          63,
+          126
+        ],
+        "caps": [
+          24,
+          21,
+          16,
+          33
+        ],
+        "padding": [
+          18,
+          18,
+          12,
+          23
+        ],
+        "minSize": [
+          66,
+          48
+        ],
+        "naturalSide": "right"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 44 44" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="hatch" width="1.89" height="1.89" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <rect width=".28" height="1.89" fill="#fffdf3" opacity=".135"/>
+    </pattern>
+    <mask id="print" style="mask-type:alpha"><use href="#shapes"/></mask>
+  </defs>
+  <g id="shapes">
+  <path fill="#926950" d="M3 34V10Q3 8 5 8H14L18 12H38Q40 12 40 14V35Q40 38 37 38H6Q3 38 3 34"/>
+  <g transform="translate(22 16) rotate(7) scale(1)"><rect x="-14" y="-11" width="28" height="22" rx="0.75" fill="#c59b72"/><rect x="-13.2" y="-10.4" width="26.5" height="21" rx="0.5" fill="#fffaf0"/><path stroke="#d8ab83" stroke-width="1.05" d="M-8 -5h10"/><path stroke="#d8ab83" stroke-width="1.05" d="M-8 -2h10"/><path stroke="#d8ab83" stroke-width="1.05" d="M-8 1h10"/><ellipse cx="7.8" cy="-4.5" rx="3.5" ry="3.5" fill="#7696b9"/><path fill="#fffaf0" d="M8-2.5Q3-6 7-6L8-5Q12-7.5 8-2.5"/></g>
+  <path fill="#bf875c" d="M2 20Q2 18 4 18H40Q42 18 42 20L40 36Q40 39 37 39H7Q4 39 4 36Z"/>
+  <path fill="#dfb68a" d="M2 19Q2 17 4 17H16L19 20H42L40 35Q40 37 37 37H7Q4 37 4 35Z"/>
+  <path fill="#fff6e7" d="M14 24H30V33H14Z"/>
+  <path stroke="#7b5843" stroke-width="1.5" d="M17 27H27M17 30H24"/>
+  <path stroke="#53789e" stroke-width="1.6" d="M6 20V14C6 10 11 10 11 14V22C11 25 7.8 25 7.8 22V17"/></g>
+  <rect width="100%" height="100%" fill="url(#hatch)" mask="url(#print)"/>
+</svg>
