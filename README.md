@@ -10,7 +10,7 @@
   <a href="#主题馆"><img src="docs/themes.svg" width="32%" alt="主题馆，带走一整套聊天主题"></a>
 </p>
 
-<p align="center"><b>最近上新</b> <a href="#动态气泡">动态气泡 · 小动物散步</a> · <a href="bubbles/stroll/knit-cat/">绒帽小猫</a> · <a href="bubbles/stroll/pout-cat/">才没有生气</a> · <a href="bubbles/stroll/black-cat/">小黑猫不睡觉</a></p>
+<p align="center"><b>最近上新</b> <a href="themes/deer-kissaten/">小鹿喫茶 · 楼下见</a> · <a href="themes/polar-hug-swift/">抱到你了 · Swift 动画示例</a> · <a href="#动态气泡">小动物散步</a></p>
 
 ## 画笔盒
 
@@ -143,6 +143,18 @@
 ## 主题馆
 
 选一套独立主题，先看聊天里的样子，再翻素材册，挑壁纸、表情和按键。
+
+### [小鹿喫茶 · 楼下见](themes/deer-kissaten/)
+
+窗台上露出一顶蓝帽子。白熊刚看见那颗绒球，戴帽子的小猫已经跑到楼下了。
+
+<p align="center"><a href="themes/deer-kissaten/"><img src="themes/deer-kissaten/hug.gif" width="560" alt="抱到你了。小猫从气泡边跳起来，白熊伸出两只爪子，把它接进怀里。"></a></p>
+
+**[带走整套主题和离线试聊](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.8.0/deer-kissaten.zip)**　｜　**[另取 Swift 动画示例和原画帧](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.8.0/polar-hug-swift.zip)**
+
+[看聊天整屏](themes/deer-kissaten/chat.png) · [翻素材册](themes/deer-kissaten/album.png) · [保存壁纸](themes/deer-kissaten/png/wallpaper.png) · [看 SwiftUI 用法](themes/polar-hug-swift/)
+
+解压主题，打开 `index.html`，点爪印曲奇里的四块动物饼干，换一只猫发消息。白熊会接住刚才说话的那一只。点蓝瓦牛乳店，还能带走鲷鱼烧、卷尾猫书签和四份小点心。
 
 ### <a name="06黑白印花--monochrome-prints"></a>[黑白印花 · Monochrome Prints](themes/monochrome-prints/)
 围巾织短了，两只小羊就再靠近一点。便当里明明只装了两颗饭团，怎么还有一颗会举手？
