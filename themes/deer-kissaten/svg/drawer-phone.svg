@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 44 44" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="hatch" width="1.89" height="1.89" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <rect width=".28" height="1.89" fill="#fffdf3" opacity=".135"/>
+    </pattern>
+    <mask id="print" style="mask-type:alpha"><use href="#shapes"/></mask>
+  </defs>
+  <g id="shapes">
+  <path stroke="#53789e" stroke-width="1.45" d="M35 14Q42 14 41 21c-1 6-6-1-2-1s4 7 1 7-3-3-1-3 4 7 1 7-3-3-1-3 4 8-4 7"/>
+  <rect x="3" y="34" width="33" height="4.3" rx="1.9" fill="#53789e"/>
+  <rect x="9" y="12" width="3.8" height="7" rx="1.2" fill="#53789e"/><rect x="26" y="12" width="3.8" height="7" rx="1.2" fill="#53789e"/>
+  <path fill="#7696b9" d="M3 34Q5 25 8 19Q9 16 12 16H27Q30 16 31 19Q34 25 36 34Z"/>
+  <path fill="#a7bed7" d="M4 32L9 19Q10 17 13 17H26Q29 17 30 19L35 32Z"/>
+  <ellipse cx="19.5" cy="25.6" rx="9.25" ry="8.3" fill="#7696b9"/><ellipse cx="19.5" cy="25" rx="8.85" ry="7.7" fill="#fff6e7"/>
+  <ellipse cx="25.6477598875165" cy="22.904299347816647" rx="1.08" ry="1.08" fill="#53789e"/><ellipse cx="23.425749572048115" cy="20.450662408109746" rx="1.08" ry="1.08" fill="#53789e"/><ellipse cx="20.021092061152096" cy="19.367530959229548" rx="1.08" ry="1.08" fill="#53789e"/><ellipse cx="16.459453557614815" cy="19.98120252647371" rx="1.08" ry="1.08" fill="#53789e"/><ellipse cx="13.81379139354085" cy="22.106806184024016" rx="1.08" ry="1.08" fill="#53789e"/><ellipse cx="12.8811214969632" cy="25.103995634171753" rx="1.08" ry="1.08" fill="#53789e"/><ellipse cx="13.942414270400914" cy="28.069855998540397" rx="1.08" ry="1.08" fill="#53789e"/><ellipse cx="16.677951173738634" cy="30.110910406642603" rx="1.08" ry="1.08" fill="#53789e"/><ellipse cx="20.263641167202437" cy="30.612283348169665" rx="1.08" ry="1.08" fill="#53789e"/><ellipse cx="23.619281314609992" cy="29.422934291300056" rx="1.08" ry="1.08" fill="#53789e"/>
+  <ellipse cx="19.5" cy="25" rx="4.5" ry="3.8" fill="#53789e"/>
+  <path fill="#fffaf0" d="M19.5 27.6C13 23.5 18.3 21.7 19.5 24Q22 21 22.4 24.2Q22.6 25.5 19.5 27.6"/>
+  <path stroke="#7b5843" stroke-width="1.4" d="M24 28.5l2.6 2.5"/>
+  <path fill="#53789e" d="M2 14C2 2 37 2 37 14L36 16Q35 17 28 15L26 11Q19 9 13 11L11 15Q4 17 3 16Z"/>
+  <path fill="#7696b9" d="M2 13Q2 3.7 19.5 3.7T37 13L27.3 12.1L26 10Q19.5 8.3 13 10L11.7 12.1Z"/>
+  <path stroke="#a7bed7" stroke-width="1.6" d="M3 13.1l8-1.2M28 11.9l8 1.2"/></g>
+  <rect width="100%" height="100%" fill="url(#hatch)" mask="url(#print)"/>
+</svg>

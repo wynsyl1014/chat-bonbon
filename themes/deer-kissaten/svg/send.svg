@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 44 44" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="hatch" width="1.89" height="1.89" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <rect width=".28" height="1.89" fill="#fffdf3" opacity=".135"/>
+    </pattern>
+    <mask id="print" style="mask-type:alpha"><use href="#shapes"/></mask>
+  </defs>
+  <g id="shapes"><g transform="translate(22 22) rotate(8) scale(.91) translate(-22 -22)">
+  <path fill="#7696b9" d="M6 2h1 a1 1 0 0 0 2 0 h1h1 a1 1 0 0 0 2 0 h1h1 a1 1 0 0 0 2 0 h1h1 a1 1 0 0 0 2 0 h1h1 a1 1 0 0 0 2 0 h1h1 a1 1 0 0 0 2 0 h1h1 a1 1 0 0 0 2 0 h1h1 a1 1 0 0 0 2 0 h1v1 a1 1 0 0 0 0 2 v1v1 a1 1 0 0 0 0 2 v1v1 a1 1 0 0 0 0 2 v1v1 a1 1 0 0 0 0 2 v1v1 a1 1 0 0 0 0 2 v1v1 a1 1 0 0 0 0 2 v1v1 a1 1 0 0 0 0 2 v1v1 a1 1 0 0 0 0 2 v1v1 a1 1 0 0 0 0 2 v1v1 a1 1 0 0 0 0 2 v1h-1 a1 1 0 0 0 -2 0 h-1h-1 a1 1 0 0 0 -2 0 h-1h-1 a1 1 0 0 0 -2 0 h-1h-1 a1 1 0 0 0 -2 0 h-1h-1 a1 1 0 0 0 -2 0 h-1h-1 a1 1 0 0 0 -2 0 h-1h-1 a1 1 0 0 0 -2 0 h-1h-1 a1 1 0 0 0 -2 0 h-1v-1 a1 1 0 0 0 0 -2 v-1v-1 a1 1 0 0 0 0 -2 v-1v-1 a1 1 0 0 0 0 -2 v-1v-1 a1 1 0 0 0 0 -2 v-1v-1 a1 1 0 0 0 0 -2 v-1v-1 a1 1 0 0 0 0 -2 v-1v-1 a1 1 0 0 0 0 -2 v-1v-1 a1 1 0 0 0 0 -2 v-1v-1 a1 1 0 0 0 0 -2 v-1v-1 a1 1 0 0 0 0 -2 v-1Z"/>
+  <rect x="8.5" y="4.5" width="27" height="35" rx="0" fill="#a7bed7"/>
+  <rect x="8.5" y="4.5" width="27" height="8" rx="0" fill="#53789e"/>
+  <text x="22" y="10.8" fill="#fffaf0" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" font-size="6.4" letter-spacing="1.4">POST</text>
+  <path fill="#654535" d="M12 19h20v14H12Z"/>
+  <path fill="#fff6e7" d="M12 18h20v14H12Z"/>
+  <path fill="#e4c9a7" d="M12 32l10-9 10 9Z"/>
+  <path fill="#fffaf0" d="M12 18h20l-10 9Z"/>
+  <path stroke="#926950" stroke-width="0.82" d="M12 18l10 8.4L32 18"/>
+  <path fill="#be584c" d="M22 29C12 23 20 20 22 24C24 20 32 23 22 29Z"/>
+  <path fill="#fffaf0" d="M14 14l.7 2H17l-2 1-.9 1-1-1-2-1H13ZM29 13l1 2 2 .6-2 .8-.9 1.4-1-1.4-2-.8 2-.6Z"/>
+  <path stroke="#53789e" stroke-width="0.85" d="M14 36H30"/><ellipse cx="11" cy="36" rx="0.94" ry="0.94" fill="#53789e"/><ellipse cx="33" cy="36" rx="0.94" ry="0.94" fill="#53789e"/>
+</g></g>
+  <rect width="100%" height="100%" fill="url(#hatch)" mask="url(#print)"/>
+</svg>
