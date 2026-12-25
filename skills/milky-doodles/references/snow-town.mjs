@@ -72,18 +72,17 @@ function mouseStudy(){
  <radialGradient id="blush"><stop stop-color="#ffc7bb" stop-opacity=".8"/><stop offset="1" stop-color="#ffddd0" stop-opacity="0"/></radialGradient>
  <linearGradient id="cream" x2=".15" y2="1"><stop stop-color="#fffefd"/><stop offset=".78" stop-color="#fffdf9"/><stop offset="1" stop-color="#ffeddf"/></linearGradient>
  </defs>`
- // 耳根接进脸颊，耳朵内侧只留一笔浅色弧线。
- const mouseHead=s('M-64 -20C-92 -32 -85 -79 -50 -83C-32 -86 -17 -76 -12 -61Q0 -63 12 -61C19 -81 44 -92 66 -76C84 -63 89 -33 64 -20C86 0 72 21 46 24Q-4 32 -49 23C-75 19 -85 -2 -64 -20Z',fur,toast,3.4)+
- [-1,1].map(d=>`<g transform="scale(${d} 1)">
- <path fill="url(#peachEar)" d="M24 -58C33 -85 76 -64 58 -31Q46 -50 24 -58Z"/>
-  ${stroke('M24 -58Q46 -50 58 -31','#f0c4ad',1.8)}</g>`).join('')
+ // 左图把耳根封住，中图把同一笔移回粉色内耳，只留一条浅弧。
+ const mouseHead=s('M-64 -20C-92 -32 -85 -79 -50 -83C-32 -86 -17 -76 -12 -61Q0 -63 12 -61C19 -81 44 -92 66 -76C84 -63 89 -33 64 -20C86 0 72 21 46 24Q-4 32 -49 23C-75 19 -85 -2 -64 -20Z',fur,toast,3.4)
+ const innerEar='<path fill="url(#peachEar)" d="M24 -58C33 -85 76 -64 58 -31Q46 -50 24 -58Z"/>'
+ const closedEar=innerEar+l('M12 -61C19 -37 43 -23 64 -20',3.4,toast)
+ const openEar=innerEar+stroke('M24 -58Q46 -50 58 -31','#f0c4ad',1.8)
  const whiskers=stroke('M-59 -10Q-54 -12 -48 -12M-58 -3Q-53 -6 -48 -6M44 -11Q50 -11 55 -8M44 -5Q49 -4 54 -1',toast,1.9)
- function expression(smile){
-   const eyes=smile?stroke('M-33 -17Q-28 -24 -21 -20M10 -20Q16 -24 22 -17',cocoa,3.8):
-   o(-27,-20,5.4,6.15,cocoa)+o(16,-20,5.4,6.15,cocoa)
-   return o(-38,-9,15,9,'url(#blush)')+o(29,-9,16,9,'url(#blush)')+eyes+
+ const eyes=o(-27,-20,5.4,6.15,cocoa)+o(16,-20,5.4,6.15,cocoa)
+ const face=o(-38,-9,15,9,'url(#blush)')+o(29,-9,16,9,'url(#blush)')+eyes+
   o(-5.5,-17,2.8,1.8,cocoa)+stroke('M-5.5 -16L-5.5 -14M-14 -13Q-11 -9 -5.5 -14Q-1 -9 3 -13',cocoa,2.45)+whiskers
- }
+ const closed=mouseHead+mirror(closedEar)+face
+ const head=mouseHead+mirror(openEar)+face
  const scarf=s('M34 28Q64 31 84 17L94 36Q64 51 39 44Z','#a9dbc5',sage,2.8)+
  stroke('M58 29L62 43M74 24L80 39M57 37Q70 35 87 26','#effbee',3.7)+
  stroke('M86 19L92 16M90 26L96 23M93 33L100 29',sage,2.8)+
@@ -92,37 +91,12 @@ function mouseStudy(){
  const pack=s('M77 -23C44 -48 23 -11 42 23Q52 44 76 39C107 50 128 -30 93 -28Q84 -29 77 -23Z','#ff9b98','#994f4d',3.6)+
  l('M75 -20Q76 -32 87 -43',4,toast)+s('M79 -32Q85 -53 108 -49Q103 -29 79 -32Z','#afd5aa',sage,3)+
  stroke('M93 -17Q102 -14 100 -6','#fff0dd',5)
- const paw=o(0,0,8.7,8.05,'#fffdfa','#ae7555',1.9)+stroke('M-3 4L-3 6M1 4L1 6','#efcbb1',1.25)
- const grip=s('M-10 -5Q-15 0 -10 5L14 6Q21 6 21 0Q21 -7 14 -6Z','#ffb8c2','#a36761',1.7)+
-  g(star,14.5,0,.49,-7)
- const bowl=s('M-17 -2C-19 11 10 14 17 0Q0 -10 -17 -2Z','#accee0','#718597',1.8)+
-  o(0,-1,16.5,5.7,'#e4f5ff','#718597',1.25)+l('M-10 -2Q-4 -5 3 -4',1.8,milk)
- const spoonEdge=s('M-16 0Q0 7 16 0C12 11 -12 13 -16 0Z','#b8d9ed','#718597',1.5)+
-  stroke('M-9 4L-5 5','#fff',1.45)
- const crumbs=stroke('M-23 -1L-18 1M-12 4L-10 1','#c08b52',6)+stroke('M-23 -1L-18 1M-12 4L-10 1','#fff0b0',3.6)
  const tail=l('M43 61C81 81 109 61 100 50Q94 44 90 52',4,'#de9f8f')
  const body=tail+s('M-42 66C-57 89 -21 91 -22 72M24 71C24 90 55 89 46 66','#fff0e7',toast,3.2)+
   s('M-57 6C-78 31 -76 70 -37 75Q-3 82 34 76C81 71 74 20 52 6Z','url(#cream)',toast,3.5)
- const courier=g(body+pack+mouseHead+expression(false)+scarf+
+ const courier=g(body+pack+head+scarf+
   s('M-53 34C-76 41 -92 19 -82 11Q-71 3 -56 20Q-48 29 -53 34ZM44 22C69 3 82 27 60 39Q51 44 43 40Q38 32 44 22Z',fur,toast,3.4),0,0,.61,-6)
-
- // 手心由两段定长的手臂带动。长勺和爪子一起转，向里送时只缩短投影。
- function pose(shoulder,upper,fore,depth,action) {
-  const bite=action==='bite',done=action==='done'
-  const head=g(mouseHead+g(expression(bite||done),bite?-5:0,bite?5:0)+(done?crumbs:''),bite?-7:0,bite?5:0,1,bite?-5:-8)
-  const mouse=g(body+head+scarf+s('M38 12C60 3 68 29 48 37Q34 43 28 33Q23 24 38 12Z',fur,toast,3.1),0,0,.61)
-  const rad=Math.PI/180
-  const ex=-38-10*Math.cos(upper*rad),ey=shoulder+10*Math.sin(upper*rad)
-  const px=ex+8*Math.sin(fore*rad),py=ey-8*Math.cos(fore*rad)
-  const d=`M-38 ${shoulder}L${(-38+ex)/2} ${(shoulder+ey)/2}Q${ex} ${ey} ${(ex+px)/2} ${(ey+py)/2}L${px} ${py}`
-  const length=60*Math.cos(depth*rad),shaft=`M0 0L${-length} 0`
-  const rice=done?'':s('M-13 1C-18 -6 -5 -17 5 -13Q16 -11 13 1Z','#ffd565','#b9844e',1.3)+
-   stroke('M-9 -5L-6 -7M-2 -3L2 -2M5 -9L8 -7','#fff5c9',2.5)
-  const spoon=stroke(shaft,'#788597',7)+stroke(shaft,'#d3e9f2',4.2)+grip+
-   g(bowl+rice+spoonEdge,-length,0,1,-160-fore)
-  return mouse+stroke(d,toast,17.5)+stroke(d,fur,14)+g(g(spoon,0,0,1,160)+paw,px,py,1,fore)
- }
- return {mousePaint,courier,pose}
+ return {mousePaint,closed,head,courier}
 }
 
 // 水晶球只取原画的透明球身。三格共用一组定义，每次向前多画一层。
@@ -218,7 +192,7 @@ const splitWrap=s('M-34 -20C-16 -9 10 -10 34 -20Q36 -15 35 -12C19 -5 -18 1 -34 -
  s('M9 -11L21 -14Q20 0 30 2L26 12Q10 10 9 -11Z','#f6acb1','#b56c73',1.9)+
  stroke('M17 6L26 1M20 9L28 5','#fff8e9',2)+
  l('M27 11L26 14M23 11L22 14M20 10L19 13',1.55,'#b56c73')
-const {mousePaint,courier,pose}=mouseStudy()
+const {mousePaint,closed,head,courier}=mouseStudy()
 const text=(x,y,str,size,color,weight=500,anchor='middle')=>
  `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="${size}" font-weight="${weight}">${str}</text>`
 const arrow=l('M-20 1Q-4 5 17 -3M9 -9L19 -4L12 5',2.3,'#d8b497')
@@ -241,10 +215,10 @@ const page=g(courier,803,78,1.15)+g(star,697,62,.86,-12)+g(star,900,91,.63,12)+
   [g(pinkWrap,0,165,3.25),'转弯处只留短折线'],
   [g(rabbit(),0,214,1.45),'爪子压住围巾']
  ])+
- lesson(3,752,'让长勺够到那一口饭','#517e73',[
-  [g(pose(3,-23,-87,0,'lift'),0,170,1.35),'短爪握紧长柄'],
-  [g(pose(22,41,2,55,'bite'),0,166,1.38),'探头，勺子收向嘴边'],
-  [g(pose(16,34,-112,43,'done'),0,166,1.38),'脸上还粘着两粒饭']
+ lesson(3,752,'小田鼠的圆耳朵画到哪里停','#517e73',[
+  [g(closed,0,190,1.25),'耳根画满，像两颗扣子'],
+  [g(head,0,190,1.25),'留一笔浅浅的内耳线'],
+  [g(courier,-10,161,1.56),'缩小看，脸颊还是圆的']
  ])+
  lesson(4,1052,'把雪分到雪人前后','#5a7297',[
   [g(globe(0),0,155,.51),'月光、松树和远雪'],

@@ -16,7 +16,7 @@
 
 还可以一起指定成品格式。比如「请给我独立 SVG 和透明 PNG，再把单字和多行气泡放进聊天里给我看」。
 
-想知道小熊的脚怎么和肚皮连起来，或小田鼠的短爪怎么够到那一口饭？看[雪镇分步图](references/snow-town.png)，跟着[四堂铅笔课](references/snow-town.md)试画。
+想知道小熊的脚怎么和肚皮连起来，或小田鼠的耳根画到哪里就该停笔？看[雪镇分步图](references/snow-town.png)，跟着[四堂铅笔课](references/snow-town.md)试画。
 
 ## 打开三套示例
 
