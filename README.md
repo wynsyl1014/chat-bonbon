@@ -5,12 +5,13 @@
 <p align="center">🍬 盒子里的代码、Skill、主题和素材都可以免费自用、学习和修改。原版和改版都请勿商用或转卖。</p>
 
 <p align="center">
-  <a href="#画笔盒"><img src="docs/brushes.svg" width="32%" alt="画笔盒，挑一支画笔跟着画"></a>
-  <a href="#气泡实验室"><img src="docs/bubbles.svg" width="32%" alt="气泡实验室，给消息换一对气泡"></a>
-  <a href="#主题馆"><img src="docs/themes.svg" width="32%" alt="主题馆，带走一整套聊天主题"></a>
+  <a href="#画笔盒"><img src="docs/brushes.svg" width="23%" alt="画笔盒，挑一支画笔跟着画"></a>
+  <a href="#造型练习册"><img src="docs/sketchbook.svg" width="23%" alt="造型练习册，翻翻我们画过的底稿和试笔"></a>
+  <a href="#气泡实验室"><img src="docs/bubbles.svg" width="23%" alt="气泡实验室，给消息换一对气泡"></a>
+  <a href="#主题馆"><img src="docs/themes.svg" width="23%" alt="主题馆，带走一整套聊天主题"></a>
 </p>
 
-<p align="center"><b>最近上新</b> <a href="themes/deer-kissaten/">小鹿喫茶 · 楼下见</a> · <a href="themes/polar-hug-swift/">抱到你了 · Swift 动画示例</a> · <a href="#动态气泡">小动物散步</a></p>
+<p align="center"><b>最近上新</b> <a href="#造型练习册">造型练习册 · 小布偶看世界</a> · <a href="themes/deer-kissaten/">小鹿喫茶 · 楼下见</a> · <a href="themes/polar-hug-swift/">抱到你了 · Swift 动画示例</a></p>
 
 ## 画笔盒
 
@@ -91,6 +92,22 @@
 > 用奶色铅笔画一套小水獭聊天主题。它总想把贝壳装进肚皮上的口袋，可它根本没有口袋。想要奶紫色的河水，杏色的气泡。
 
 [棉花布印](skills/cotton-prints/README.md)、[可可蜡笔](skills/cocoa-crayons/README.md)和[奶色铅笔](skills/milky-doodles/README.md)各有一份使用说明，给 AI 的画法都写在各自的 `SKILL.md` 里。
+
+<p align="right"><a href="#糖果盒">回到糖果盒 ↑</a></p>
+
+## 造型练习册
+
+我们把画过的底稿、试过的笔，还有改完以后依然舍不得擦掉的那一版，都夹在这里。下回想画了就回来翻翻。你也可以带走喜欢的那一页。
+
+### [小动物的朝向和姿势](skills/animal-poses/)
+
+本来只想给小布偶收一收脖子。两张摆在一起，倒像是蝴蝶又飞高了一点。
+
+<p align="center">
+  <a href="skills/animal-poses/"><img src="skills/animal-poses/sketches/看蝴蝶.png" width="720" alt="小布偶看蝴蝶，左边凑过去闻闻，右边坐在原处举起了爪子"></a>
+</p>
+
+**[把整本和 Skill 一起带走](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.9.0/animal-poses.zip)** · [翻开练习册](skills/animal-poses/) · [二十五个视角](skills/animal-poses/sketches/小布偶看世界.svg) · [猫、柯基和兔子翻个面](skills/animal-poses/#翻个面) · [姿势 Skill](skills/animal-poses/SKILL.md)
 
 <p align="right"><a href="#糖果盒">回到糖果盒 ↑</a></p>
 
