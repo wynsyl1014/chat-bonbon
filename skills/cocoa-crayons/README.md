@@ -20,6 +20,8 @@
 
 想看它把脑袋摆正？装好 Node.js，在 `SKILL.md` 所在目录运行 `node references/penguin.mjs 6 0 > upright.svg`。把最后的 0 换成 -19，画面里的脚还站在原处，脸已经歪过来了。
 
+换一条翻肚皮的猪鼻蛇，头顶着地，尾巴还往橘子那边够。看[翻身的三格对照](references/hognose.png)，沿着虚线找一找喉咙怎么接进肚皮。在画笔目录运行 `node references/hognose.mjs > roll.svg` 可以重画[中间这一格](references/hognose.mjs)。
+
 ## 请 AI 画自己的主角
 
 两个压缩包解开后都有一个 `cocoa-crayons` 文件夹，挑一个就够了。把文件夹放进工具的技能目录，或交给能读文件、运行 Node.js 的 AI，告诉它先读 [SKILL.md](SKILL.md)。

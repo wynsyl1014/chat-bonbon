@@ -18,6 +18,8 @@
 
 想知道小熊的脚怎么和肚皮连起来，或小田鼠的耳根画到哪里就该停笔？看[雪镇分步图](references/snow-town.png)，跟着[四堂铅笔课](references/snow-town.md)试画。
 
+猪鼻蛇歪头拱起了一撮雪。沿着[三格对照](references/hognose.png)里的蓝绿色线，从后脑一直画到颈背。想试下巴那一笔该在哪儿停，在画笔目录运行 `node references/hognose.mjs > turn.svg` 重画[中间这一格](references/hognose.mjs)。
+
 ## 打开三套示例
 
 点主题名看每套的取用方法。下载后，直接打开对应目录里的 `index.html`，看成品时无需安装开发工具。
