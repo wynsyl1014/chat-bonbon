@@ -11,7 +11,7 @@
   <a href="#主题馆"><img src="docs/themes.svg" width="23%" alt="主题馆，带走一整套聊天主题"></a>
 </p>
 
-<p align="center"><b>最近上新</b> <a href="themes/deer-kissaten/">小鹿喫茶 · 楼下见</a> · <a href="themes/polar-hug-swift/">抱到你了 · Swift 动画示例</a> · <a href="#动态气泡">小动物散步</a></p>
+<p align="center"><b>最近上新</b> <a href="#造型练习册">造型练习册 · 小布偶看世界</a> · <a href="themes/deer-kissaten/">小鹿喫茶 · 楼下见</a> · <a href="themes/polar-hug-swift/">抱到你了 · Swift 动画示例</a></p>
 
 ## 画笔盒
 
@@ -107,7 +107,7 @@
   <a href="skills/animal-poses/"><img src="skills/animal-poses/sketches/看蝴蝶.png" width="720" alt="小布偶看蝴蝶，左边凑过去闻闻，右边坐在原处举起了爪子"></a>
 </p>
 
-[翻开练习册](skills/animal-poses/) · [二十五个视角](skills/animal-poses/sketches/小布偶看世界.svg) · [猫、柯基和兔子翻个面](skills/animal-poses/#翻个面) · [姿势 Skill](skills/animal-poses/SKILL.md)
+**[把整本和 Skill 一起带走](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.9.0/animal-poses.zip)** · [翻开练习册](skills/animal-poses/) · [二十五个视角](skills/animal-poses/sketches/小布偶看世界.svg) · [猫、柯基和兔子翻个面](skills/animal-poses/#翻个面) · [姿势 Skill](skills/animal-poses/SKILL.md)
 
 <p align="right"><a href="#糖果盒">回到糖果盒 ↑</a></p>
 

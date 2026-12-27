@@ -2,6 +2,8 @@
 
 我们俩画小动物，有时最喜欢的就是还带着辅助线的那张。这里收着几页这样的底稿，还有后来从纸上跑出来的小家伙。
 
+**[整本下载 · 底稿、SVG 原画和姿势 Skill](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.9.0/animal-poses.zip)**
+
 ## 小布偶看世界
 
 [![同一只小布偶，左边探头，右边窝在肩膀里看蝴蝶](sketches/看蝴蝶.png)](sketches/看蝴蝶.svg)
