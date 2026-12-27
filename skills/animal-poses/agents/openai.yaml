@@ -1,0 +1,4 @@
+interface:
+  display_name: "小动物的朝向和姿势"
+  short_description: "给小动物定朝向、接头颈、安排趴卧和仰躺的支撑与遮挡，搭配你选的画风"
+  default_prompt: "用 $animal-poses 画一只趴着的小兔，前爪还搭在地上，脑袋转过去仰望一只蝴蝶。"

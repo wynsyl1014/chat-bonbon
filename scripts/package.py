@@ -1,4 +1,4 @@
-"""用 Git 跟踪的文件打包到 dist/。可指定一支画笔，如 python3 scripts/package.py cocoa-crayons。"""
+"""用 Git 跟踪的文件打包到 dist/。可指定一个 Skill，如 python3 scripts/package.py animal-poses。"""
 from argparse import ArgumentParser
 from pathlib import Path
 from subprocess import check_output
@@ -56,7 +56,7 @@ def pack(name):
                 bundle.write(skill / "assets/pen.mjs", example + "/source/pen.mjs")
 
 
-skills = ("milky-doodles", "cocoa-crayons", "cotton-prints")
+skills = ("milky-doodles", "cocoa-crayons", "cotton-prints", "animal-poses")
 parser = ArgumentParser(description=__doc__)
 parser.add_argument("skill", nargs="?", choices=skills)
 selected = parser.parse_args().skill

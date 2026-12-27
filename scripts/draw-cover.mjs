@@ -52,7 +52,7 @@ ${group(739,108,-12,heart)}
 </svg>`
 writeFileSync(new URL('../docs/bonbon.svg',import.meta.url),cover+'\n')
 
-// 首页三枚路牌沿用封面的铅笔、糖纸色和小星星。
+// 首页路牌沿用封面的铅笔、糖纸色和小星星。
 const crayon = color => line('M-8 0 L-8 -43 L0 -58 L8 -43 L8 0 Z',color) +
   line('M-8 -43 L0 -58 L8 -43 Z','#fff0cd',2.1) +
   line('M-3 -52 L0 -58 L3 -52 Z',ink,1.8) +
@@ -61,6 +61,15 @@ const pencils = group(-11,19,-24,crayon(pink)) + group(1,21,-3,crayon(butter)) +
   group(12,18,21,crayon(mint)) +
   line('M-34 -2 Q-34 -6 -29 -6 L29 -6 Q35 -6 34 -1 L30 23 Q30 29 24 29 L-24 29 Q-30 29 -31 22 Z','#fffdf8') +
   line('M-32 4 L33 4','none',2.2) + group(0,10,-5,heart)
+const sketchbook = group(0,0,-7,
+  line('M-42 -22 Q-22 -29 0 -20 Q20 -29 41 -23 L42 27 Q22 21 0 30 Q-22 22 -42 27 Z','#c7b6ed') +
+  line('M-38 -26 Q-16 -32 0 -23 Q16 -32 37 -26 L37 20 Q18 16 0 25 Q-16 17 -38 20 Z','#fffdf6',2.3) +
+  line('M0 -22 Q-2 -6 0 24','none',2) +
+  line('M-29 -13 Q-17 -15 -9 -11 M-29 -5 L-10 -4','none',2.3,'#94bfc1') +
+  group(-19,7,9,`<g transform="scale(.63)">${heart}</g>`) +
+  line('M7 -4 Q6 -10 9 -16 Q12 -17 16 -12 Q19 -13 22 -12 Q26 -17 29 -16 Q32 -13 30 -5 C37 12 3 12 7 -4 Z','#ffe8c7',2.2) +
+  line('M14 -2 L14 -1 M24 -2 L24 -1','none',3.3) +
+  line('M9 15 Q15 13 19 13 L19 33 L14 29 L9 34 Z',pink,1.9))
 const pair = group(-16,-10,-7,
   line('M-32 0 Q-33 -24 -11 -22 L12 -22 Q35 -22 34 -1 Q34 19 10 18 L-6 18 Q-20 31 -18 17 Q-32 14 -32 0 Z','#cfe9ff') +
   line('M-6 -1 C-6 -8 4 -8 4 -1 C4 6 -6 5 -6 -1 Z','#fffefa',2.3)) +
@@ -88,5 +97,6 @@ ${group(45,57,-10,spark)}${group(180,33,9,spark)}
   writeFileSync(new URL('../docs/'+name+'.svg',import.meta.url),svg+'\n')
 }
 sign('brushes','画笔盒',pencils,'#fff0ec','#efb9ad','#814e55')
+sign('sketchbook','造型练习册',sketchbook,'#f4effe','#cbb9e9','#695380')
 sign('bubbles','气泡实验室',pair,'#edf9f5','#9dccbb','#40685f')
 sign('themes','主题馆',shop,'#fff6db','#eac489','#775537')
