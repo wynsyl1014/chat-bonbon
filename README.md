@@ -58,6 +58,8 @@
 ### <a name="01奶色铅笔--milky-doodles"></a>[奶色铅笔 · Milky Doodles](skills/milky-doodles/)
 鸭鸭老师走上讲台，小海豹吹出一颗星星，仓鼠邮差摸了摸自己鼓鼓的左脸颊。三套聊天主题，都用[同一支 SVG 铅笔](skills/milky-doodles/assets/pen.mjs)画出来。
 
+> 灵感说明：早期笔触探索参考过微信中流传的手绘表情包，主要观察柔软毛边线条、低饱和配色与逐帧手绘质感；没有沿用具体角色、动作与构图，原作者暂未确认。
+
 **[整盒下载 · 一个 Skill 和三套完整主题](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.1.0/milky-doodles.zip)**　｜　[跟着画](skills/milky-doodles/README.md)　｜　[看 36 枚表情](skills/milky-doodles/references/stickers.png)
 
 <p align="center">
@@ -119,6 +121,8 @@
 
 **小动物散步**　白猫走到楼下，灰白猫坐下来生闷气。黑猫问了一声「睡了吗」，自己先睡着了。
 
+> 灵感说明：小动物沿气泡活动的构思参考了 QQ 个性气泡；本站版本重新制作了三只小猫的动作、动图与网页组件。
+
 <p align="center"><a href="bubbles/stroll/"><img src="bubbles/stroll/black-cat/black-cat.gif" width="600" alt="小黑猫不睡觉 · 扑光点、踩星星、打瞌睡"></a></p>
 
 **[三只小猫一起下载 · 试聊、动图与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.7.0/bonbon-stroll.zip)**　｜　[五种动作与单套下载](bubbles/stroll/)
@@ -127,6 +131,8 @@
 
 ### <a name="05耳朵软糖--果冻硅胶"></a>[耳朵软糖 · 果冻硅胶](bubbles/jelly/)
 小猫发了一个「。」。等了一会儿，小熊回了两个「。。」。
+
+> 灵感说明：猫耳气泡的基础形态参考了 QQ 个性气泡；兔耳、熊耳、三色材质、表情与网页实现为后续扩展设计。
 
 <p align="center">
   <a href="bubbles/jelly/dots.png"><img src="bubbles/jelly/dots.png" width="660" alt="耳朵软糖 · 奶白、海盐蓝和柔桃粉的猫耳、兔耳、熊耳气泡，里面只有一个或两个句号"></a>

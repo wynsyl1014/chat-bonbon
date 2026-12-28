@@ -2,6 +2,8 @@
 
 耳朵长在消息的左上角，四只小脚在下沿倒腾。写得越长，猫也跟着变长。
 
+> 灵感说明：小动物沿气泡活动的构思参考了 QQ 个性气泡；本站版本重新制作了三只小猫的动作、动图与网页组件。
+
 **[整组下载 · 三只猫的离线试聊、动图与源码](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.7.0/bonbon-stroll.zip)**　｜　[回到气泡实验室](https://github.com/wynsyl1014/chat-bonbon/tree/main/bubbles)
 
 解压后打开最外层的 `index.html`，点一只小猫就能试聊。用浏览器返回键再挑一只。消息只留在当前页面。打开系统的「减少动态效果」时，点播放开始。

@@ -6,6 +6,8 @@
 
 小猫刚才踩了一下键盘。过了几秒，又把另一只爪子搭了上来。
 
+> 灵感说明：猫耳气泡的基础形态参考了 QQ 个性气泡；兔耳、熊耳、三色材质、表情与网页实现为后续扩展设计。
+
 <p align="center"><a href="dots.png"><img src="dots.png" width="660" alt="猫耳、兔耳、熊耳，奶白、海盐蓝、柔桃粉，每款都有一个句号和两个句号"></a></p>
 
 **[下载耳朵软糖 · 九款 ZIP](https://github.com/wynsyl1014/chat-bonbon/releases/download/v0.5.0/bonbon-jelly.zip)**　｜　[看短句合照](phrases.png)　｜　[单拿网页样式](jelly.css)　｜　[挑一件透明素材](assets/)
